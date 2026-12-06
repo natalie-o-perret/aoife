@@ -278,6 +278,9 @@ body.docs {
   border: 0;
   background: var(--panel);
 }
+.docs-example iframe[data-ready="codeblock"] {
+  min-block-size: 0;
+}
 .docs-source-note {
   padding: 12px 12px 0;
   font-size: 12px;

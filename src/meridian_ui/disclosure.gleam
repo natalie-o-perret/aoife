@@ -26,7 +26,7 @@ pub fn toggle(
 /// Native details keep keyboard behaviour and expansion without a mount.
 pub fn summary(label: String, attrs: List(Attribute(msg))) -> Element(msg) {
   h.summary(
-    [a.class("meridian-disclosure-toggle"), ..attrs],
+    [a.class("button meridian-disclosure-toggle"), ..attrs],
     label_content(label),
   )
 }

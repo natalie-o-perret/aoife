@@ -23,7 +23,7 @@ pub fn view(
 ) -> Element(msg) {
   h.nav([a.class("meridian-mega-menu"), a.aria_label(label), ..attrs], [
     h.details([], [
-      disclosure.summary(label, [a.class("button")]),
+      disclosure.summary(label, []),
       h.div(
         [a.class("meridian-mega-columns")],
         list.map(columns, fn(column) {
