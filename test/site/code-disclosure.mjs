@@ -17,6 +17,22 @@ export async function codeDisclosure(page, open) {
   const radius = await sectionToggle.evaluate(
     (node) => getComputedStyle(node).borderRadius,
   );
+  const filled = await page
+    .locator(".docs-example .docs-section-bar")
+    .evaluate((bar) => {
+      const width = (selector) =>
+        bar.querySelector(selector).getBoundingClientRect().width;
+      const style = getComputedStyle(bar);
+      const inner =
+        bar.clientWidth -
+        parseFloat(style.paddingInlineStart) -
+        parseFloat(style.paddingInlineEnd);
+      return (
+        width(".docs-toggle") >=
+        inner - width("#standalone-preview") - parseFloat(style.columnGap) - 1
+      );
+    });
+  expect(filled, "Live example hover must fill its header bar").toBe(true);
   const source = await viewer.getAttribute("data-code-source");
 
   for (const expanded of [false, true]) {

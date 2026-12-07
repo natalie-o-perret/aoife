@@ -259,6 +259,7 @@ body.docs {
   gap: 10px;
 }
 .docs-section-bar h2 {
+  flex: 1 1 auto;
   font-size: 14px;
 }
 .docs-section-bar a {
