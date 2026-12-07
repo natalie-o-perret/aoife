@@ -39,6 +39,20 @@ export async function layoutChecks(browser, base) {
       });
       if (width > 800) {
         await expect(drawer).toBeVisible();
+        const theme = root.getByRole("button", {
+          name: "Toggle preview theme",
+          exact: true,
+        });
+        await theme.focus();
+        await page.keyboard.press("Escape");
+        await page.evaluate(
+          () =>
+            new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            ),
+        );
+        await expect(menu).toHaveAttribute("aria-expanded", "true");
+        await expect(theme).toBeFocused();
         const openWidth = (await main.boundingBox()).width;
         await menu.click();
         await expect(drawer).toBeHidden();

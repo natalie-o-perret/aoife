@@ -47,7 +47,7 @@ pub fn view(
             decode.at(["key"], decode.string)
               |> decode.then(fn(key) {
                 case key {
-                  "Escape" -> decode.success(on_close)
+                  "Escape" if modal -> decode.success(on_close)
                   _ -> decode.failure(on_close, "Escape")
                 }
               }),
