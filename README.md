@@ -98,11 +98,16 @@ families live in their own modules:
 Give icon-only buttons an `aria-label`. Give inputs and selects a visible or
 accessible label. Tooltips are supplementary descriptions, not accessible names.
 Checkboxes stay native, including the `indeterminate` property and forced-colour
-fallback. Selects use native keyboard behaviour, with styled pickers where supported.
+fallback. Mounted single selects use native styled pickers where supported, or a
+themed listbox in Firefox, Zen and other browsers without customisable selects.
+The original select still owns values, native validation and form submission.
+Arrow keys, typeahead, Home/End, Enter, Escape and Tab work in the fallback.
+Multiple/listbox selects and unmounted controls keep their native UI.
 
 `field.option` accepts elements such as a badge. Supporting browsers display that
-content in both the picker and selected value. Other browsers keep native text
-labels. Keep option content non-interactive and avoid IDs because it is cloned
+content in both the picker and selected value. Other browsers show plain text
+labels. Supply a `label` attribute for rich options' native text fallback.
+Keep option content non-interactive and avoid IDs because it is cloned
 into the selected value.
 `select.view_with` accepts an `fn(select.Option) -> Element(msg)` callback for the
 same custom content, including tags. Search still uses the option's label, form

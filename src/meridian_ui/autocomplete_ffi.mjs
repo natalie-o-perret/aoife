@@ -20,6 +20,12 @@ export function setupAutocompletes(root, signal) {
   const view = doc.defaultView;
   if (typeof view.HTMLElement?.prototype.showPopover !== "function")
     return () => {};
+  const nativePicker = view.CSS.supports("appearance", "base-select");
+  const fallbackSelect = (input) =>
+    !nativePicker &&
+    input?.matches?.("select") &&
+    !input.multiple &&
+    input.size <= 1;
   const ready = new Map();
   const attrs = [
     "list",
@@ -30,7 +36,8 @@ export function setupAutocompletes(root, signal) {
     "aria-activedescendant",
   ];
   const owned = (input) =>
-    input?.matches?.("input[data-meridian-autocomplete]") &&
+    (input?.matches?.("input[data-meridian-autocomplete]") ||
+      fallbackSelect(input)) &&
     input.closest(".meridian-ui") === root;
   const usable = (input) =>
     owned(input) &&
@@ -58,7 +65,10 @@ export function setupAutocompletes(root, signal) {
   const activate = (index) => {
     if (!current || !current.options.length) return;
     current.index = (index + current.options.length) % current.options.length;
-    for (const [offset, option] of [...current.popup.children].entries()) {
+    for (const option of current.popup.querySelectorAll(
+      "[data-suggestion-index]",
+    )) {
+      const offset = Number(option.dataset.suggestionIndex);
       option.setAttribute("aria-selected", String(offset === current.index));
       if (offset === current.index) {
         current.input.setAttribute("aria-activedescendant", option.id);
@@ -70,7 +80,17 @@ export function setupAutocompletes(root, signal) {
     if (!current || !usable(current.input)) return;
     const { input, options } = current;
     if (!options[index]) return;
-    input.value = options[index].value;
+    if (fallbackSelect(input)) {
+      const option = input.options[options[index].index];
+      if (
+        !option ||
+        option.value !== options[index].value ||
+        option.matches(":disabled") ||
+        option.closest("[hidden]")
+      )
+        return close();
+      input.selectedIndex = options[index].index;
+    } else input.value = options[index].value;
     input.dispatchEvent(new view.Event("input", { bubbles: true }));
     input.dispatchEvent(new view.Event("change", { bubbles: true }));
     close();
@@ -79,58 +99,85 @@ export function setupAutocompletes(root, signal) {
   const render = () => {
     if (!current) return;
     const { input, popup, status } = current;
-    const list = doc.getElementById(input.dataset.meridianAutocomplete);
+    const select = fallbackSelect(input);
+    const list = select
+      ? input
+      : doc.getElementById(input.dataset.meridianAutocomplete);
     if (!usable(input) || !input.isConnected || !list) return close();
-    const options = matchingSuggestions(
-      [...list.options].map((option) => ({
+    const choices = [...list.options]
+      .filter((option) => !select || !option.closest("[hidden]"))
+      .map((option) => ({
         value: option.value,
-        label: option.label,
-        disabled: option.disabled,
-      })),
-      input.value,
-    );
+        label: option.label || option.textContent.trim(),
+        disabled: option.matches(":disabled"),
+        group: select ? (option.closest("optgroup")?.label ?? "") : "",
+        index: option.index,
+      }));
+    const visible = select
+      ? choices
+      : matchingSuggestions(choices, input.value);
+    const options = visible.filter((option) => !option.disabled);
     if (
       input.hasAttribute("data-meridian-pages") &&
       options.length === 1 &&
       options[0].value === input.value
     )
       return close();
-    const key = JSON.stringify([input.value, options]);
+    const key = JSON.stringify([input.value, input.selectedIndex, visible]);
     if (current.key === key) return;
     current.key = key;
     current.options = options;
     current.index = -1;
     input.removeAttribute("aria-activedescendant");
+    let enabledIndex = 0;
     popup.replaceChildren(
-      ...options.map((option, index) => {
+      ...visible.map((option, index) => {
         const row = element("div", "meridian-autocomplete-option");
         row.id = `${popup.id}-${index}`;
-        row.dataset.suggestionIndex = String(index);
+        if (option.disabled) row.setAttribute("aria-disabled", "true");
+        else row.dataset.suggestionIndex = String(enabledIndex++);
         row.setAttribute("role", "option");
         row.setAttribute("aria-selected", "false");
         row.append(
-          element("span", "meridian-autocomplete-value", option.value),
+          element(
+            "span",
+            "meridian-autocomplete-value",
+            select ? option.label : option.value,
+          ),
         );
-        if (option.label && option.label !== option.value)
+        const description = select
+          ? option.group
+          : option.label !== option.value
+            ? option.label
+            : "";
+        if (description)
           row.append(
-            element("span", "meridian-autocomplete-description", option.label),
+            element("span", "meridian-autocomplete-description", description),
           );
         return row;
       }),
     );
-    if (!options.length) {
+    if (!visible.length) {
       const empty = element(
         "div",
         "meridian-autocomplete-empty",
-        "No matching suggestions",
+        select ? "No available options" : "No matching suggestions",
       );
       empty.setAttribute("role", "option");
       empty.setAttribute("aria-disabled", "true");
       popup.append(empty);
     }
     status.textContent = options.length
-      ? `${options.length} suggestions available. Use Up and Down to choose.`
-      : "No matching suggestions.";
+      ? `${options.length} ${select ? "options" : "suggestions"} available. Use Up and Down to choose.`
+      : select
+        ? "No available options."
+        : "No matching suggestions.";
+    if (select) {
+      const selected = options.findIndex(
+        (option) => option.index === input.selectedIndex,
+      );
+      if (selected >= 0) activate(selected);
+    }
     popup.style.inlineSize = `${input.getBoundingClientRect().width}px`;
     if (popup.matches(":popover-open"))
       positionOverlay(popup, input, view, true);
@@ -146,7 +193,10 @@ export function setupAutocompletes(root, signal) {
     popup.id = `${root.id}-autocomplete-${++next}`;
     popup.setAttribute("popover", "manual");
     popup.setAttribute("role", "listbox");
-    popup.setAttribute("aria-label", "Suggestions");
+    popup.setAttribute(
+      "aria-label",
+      fallbackSelect(input) ? "Options" : "Suggestions",
+    );
     popup.dir = view.getComputedStyle(input).direction;
     const status = element("span", "sr-only");
     status.setAttribute("role", "status");
@@ -161,19 +211,60 @@ export function setupAutocompletes(root, signal) {
       const row = event.target.closest("[data-suggestion-index]");
       if (row) choose(Number(row.dataset.suggestionIndex));
     });
-    (input.closest("dialog") ?? root).append(popup, status);
+    (input.closest("dialog, [popover]") ?? root).append(popup, status);
     render();
     if (current?.popup !== popup) return;
     input.setAttribute("aria-controls", popup.id);
     input.setAttribute("aria-expanded", "true");
     popup.showPopover();
     positionOverlay(popup, input, view, true);
+    if (current.index >= 0) activate(current.index);
   };
+  root.addEventListener(
+    "pointerdown",
+    (event) => {
+      const input = event.target.closest?.("select");
+      if (!fallbackSelect(input) || !usable(input)) return;
+      event.preventDefault();
+      input.focus({ preventScroll: true });
+      if (current?.input === input) close();
+      else open(input);
+    },
+    { signal },
+  );
+  root.addEventListener(
+    "click",
+    (event) => {
+      if (!fallbackSelect(event.target) || !usable(event.target)) return;
+      event.preventDefault();
+      if (event.detail === 0) {
+        event.target.focus({ preventScroll: true });
+        if (current?.input === event.target) close();
+        else open(event.target);
+      }
+    },
+    { signal },
+  );
+  root.addEventListener("reset", () => queueMicrotask(render), { signal });
+  for (const type of ["beforetoggle", "close"])
+    root.addEventListener(
+      type,
+      (event) => {
+        if (
+          current &&
+          (type === "close" || event.newState === "closed") &&
+          event.target.contains(current.input)
+        )
+          close();
+      },
+      { signal, capture: true },
+    );
   for (const type of ["input", "compositionend"])
     root.addEventListener(
       type,
       (event) => {
         if (owned(event.target) && !event.isComposing) {
+          if (fallbackSelect(event.target)) return render();
           if (event.target.value.trim()) open(event.target);
           else close();
         }
@@ -226,32 +317,75 @@ export function setupAutocompletes(root, signal) {
       const input = event.target;
       if (!usable(input) || event.isComposing || event.ctrlKey || event.metaKey)
         return;
+      const select = fallbackSelect(input);
+      const wasOpen = current?.input === input;
+      if (
+        select &&
+        (event.key === "F4" ||
+          (event.altKey && ["ArrowDown", "ArrowUp"].includes(event.key)) ||
+          (!wasOpen && ["Enter", " "].includes(event.key)))
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.key === "ArrowUp" || (wasOpen && event.key === "F4")) close();
+        else open(input);
+        return;
+      }
       if (["ArrowDown", "ArrowUp"].includes(event.key)) {
         open(input);
         if (!current) return;
         event.preventDefault();
         event.stopPropagation();
-        activate(
-          current.index < 0
-            ? event.key === "ArrowDown"
-              ? 0
-              : current.options.length - 1
-            : current.index + (event.key === "ArrowDown" ? 1 : -1),
-        );
+        const step = event.key === "ArrowDown" ? 1 : -1;
+        let target = current.index + step;
+        if (current.index < 0)
+          target = step > 0 ? 0 : current.options.length - 1;
+        else if (!wasOpen && select) target = current.index;
+        activate(target);
       } else if (current?.input === input) {
         if (event.key === "Escape") {
           event.preventDefault();
           event.stopPropagation();
           close();
-        } else if (event.key === "Enter" && current.index >= 0) {
+        } else if (
+          (event.key === "Enter" || (select && event.key === " ")) &&
+          (select || current.index >= 0)
+        ) {
           event.preventDefault();
           event.stopPropagation();
           choose(current.index);
-        } else if (["Home", "End"].includes(event.key) && current.index >= 0) {
+        } else if (
+          ["Home", "End"].includes(event.key) &&
+          (select || current.index >= 0)
+        ) {
           event.preventDefault();
           event.stopPropagation();
           activate(event.key === "Home" ? 0 : current.options.length - 1);
         } else if (event.key === "Tab") close();
+        else if (select && event.key.length === 1 && !event.altKey) {
+          event.preventDefault();
+          event.stopPropagation();
+          const now = Date.now();
+          current.search =
+            now - (current.typed ?? 0) < 700
+              ? (current.search ?? "") + event.key
+              : event.key;
+          current.typed = now;
+          const query = normalise(current.search);
+          const repeated = [...query].every((letter) => letter === query[0]);
+          const from = repeated ? current.index + 1 : 0;
+          for (let offset = 0; offset < current.options.length; offset++) {
+            const index = (from + offset) % current.options.length;
+            if (
+              normalise(current.options[index].label).startsWith(
+                repeated ? query[0] : query,
+              )
+            ) {
+              activate(index);
+              break;
+            }
+          }
+        }
       }
     },
     { signal, capture: true },
@@ -296,11 +430,12 @@ export function setupAutocompletes(root, signal) {
     for (const [input, original] of ready)
       if (!input.isConnected || !owned(input)) restore(input, original);
     for (const input of root.querySelectorAll(
-      "input[data-meridian-autocomplete]",
+      "input[data-meridian-autocomplete], select",
     )) {
       if (
         !owned(input) ||
-        !doc.getElementById(input.dataset.meridianAutocomplete)
+        (!fallbackSelect(input) &&
+          !doc.getElementById(input.dataset.meridianAutocomplete))
       )
         continue;
       if (!ready.has(input)) {
@@ -309,7 +444,8 @@ export function setupAutocompletes(root, signal) {
           attrs.map((name) => [name, input.getAttribute(name)]),
         );
         input.setAttribute("role", "combobox");
-        input.setAttribute("aria-autocomplete", "list");
+        if (!fallbackSelect(input))
+          input.setAttribute("aria-autocomplete", "list");
         input.setAttribute("aria-expanded", "false");
       }
       input.removeAttribute("list");

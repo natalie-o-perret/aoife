@@ -2833,6 +2833,10 @@
     border-radius: var(--radius-small, 8px);
     cursor: pointer;
   }
+  .meridian-autocomplete-option[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
   .meridian-autocomplete-value {
     font-weight: 650;
   }
@@ -3577,7 +3581,12 @@
     animation: meridian-fade-in 80ms ease-out;
   }
 
-  /* shortcut: older browsers keep native menus, use a combobox if identical menus become required. */
+  select:is(:open, [aria-expanded="true"]) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+  /* Mounted single selects use the themed listbox when the native picker cannot be styled. */
   @supports (appearance: base-select) {
     select > button.select-button {
       display: contents;
@@ -3603,11 +3612,6 @@
       transition:
         transform 220ms var(--ease-out),
         color 180ms;
-    }
-    select:open {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
     }
     select:open::picker-icon {
       color: var(--accent);

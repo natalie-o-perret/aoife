@@ -96,6 +96,7 @@ pub fn select_templates_keep_native_values_and_filtered_selection_test() {
     )
     |> element.to_string
   html |> string.contains("value=\"design\"") |> should.be_true
+  html |> string.contains("label=\"Design &lt;team&gt;\"") |> should.be_true
   html |> string.contains("selected") |> should.be_true
   html |> string.contains("hidden") |> should.be_true
   html |> string.contains("badge-accent") |> should.be_true

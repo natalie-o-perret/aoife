@@ -131,6 +131,7 @@ fn picker() -> Element(msg) {
 
 /// Rich option content should be non-interactive and contain no IDs.
 /// Browsers clone it into the selected value where supported.
+/// Supply a label attribute for the plain-text fallback when children contain markup.
 pub fn option(
   attrs: List(Attribute(msg)),
   children: List(Element(msg)),

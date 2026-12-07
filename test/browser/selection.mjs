@@ -4,6 +4,122 @@ import { expect } from "playwright/test";
 export async function selection(page, scenario) {
   await page.waitForFunction(() => window.meridianReady);
   const form = page.locator("#primary-form");
+  if (!(await page.evaluate(() => CSS.supports("appearance", "base-select")))) {
+    const picker = form.getByRole("combobox", {
+      name: "Primary owner",
+      exact: true,
+    });
+    await picker.click();
+    const popup = page.getByRole("listbox", { name: "Options", exact: true });
+    await expect(popup).toBeVisible();
+    await expect(picker).toBeFocused();
+    await popup.getByRole("option", { name: "Blair", exact: true }).click();
+    await expect(picker).toHaveValue("two");
+    await expect(popup).toHaveCount(0);
+    assert.equal(
+      await form.evaluate((node) => new FormData(node).get("primary-owner")),
+      "two",
+    );
+    await picker.click();
+    await picker.press("Home");
+    await picker.press("Escape");
+    await expect(picker).toHaveValue("two");
+    await expect(picker).toBeFocused();
+    await picker.click();
+    await picker.press("Home");
+    await picker.press("Enter");
+    await expect(picker).toHaveValue("");
+    await picker.selectOption("one");
+    await picker.click();
+    await picker.press("b");
+    await picker.press("Enter");
+    await expect(picker).toHaveValue("two");
+    await picker.selectOption("one");
+    await picker.press("Alt+ArrowUp");
+    await expect(popup).toHaveCount(0);
+    await form.evaluate((node) => {
+      const fixture = document.createElement("form");
+      fixture.id = "fallback-form";
+      fixture.setAttribute("aria-label", "Fallback form");
+      fixture.innerHTML =
+        '<select name="choice" aria-label="Fallback choice" required><option value="">Choose one</option><option value="same">First</option><option value="same">Second</option><optgroup label="Locked" disabled><option value="locked">Unavailable</option></optgroup><option value="hidden" hidden>Hidden</option><option value="literal"></option></select>';
+      fixture.querySelector('option[value="literal"]').textContent =
+        "<b>Literal</b>";
+      node.closest(".meridian-ui").append(fixture);
+    });
+    const choice = page.getByRole("combobox", {
+      name: "Fallback choice",
+      exact: true,
+    });
+    await expect(choice).toHaveAttribute("aria-expanded", "false");
+    assert.equal(await choice.evaluate((node) => node.checkValidity()), false);
+    await choice.click();
+    await expect(
+      popup.getByRole("option", { name: /Unavailable/ }),
+    ).toHaveAttribute("aria-disabled", "true");
+    await expect(
+      popup.getByRole("option", { name: "Hidden", exact: true }),
+    ).toHaveCount(0);
+    await expect(
+      popup.getByRole("option", { name: "<b>Literal</b>", exact: true }),
+    ).toBeVisible();
+    await expect(popup.locator("b")).toHaveCount(0);
+    await choice.press("End");
+    await choice.press("ArrowUp");
+    await choice.press("Enter");
+    assert.equal(await choice.evaluate((node) => node.selectedIndex), 2);
+    assert.equal(
+      await choice.evaluate((node) => new FormData(node.form).get("choice")),
+      "same",
+    );
+    assert.equal(await choice.evaluate((node) => node.checkValidity()), true);
+    await choice.evaluate((node) => {
+      for (let index = 0; index < 40; index++)
+        node.add(new Option(`Item ${index}`, `long-${index}`));
+    });
+    await choice.selectOption("long-39");
+    await choice.click();
+    await expect(popup.getByRole("option").last()).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    assert.equal(await popup.evaluate((node) => node.scrollTop > 0), true);
+    await choice.evaluate((node) => node.form.reset());
+    await expect(choice).toHaveValue("");
+    await expect(popup.getByRole("option").first()).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    assert.equal(await choice.evaluate((node) => node.checkValidity()), false);
+    await choice.evaluate((node) => {
+      const parent = document.createElement("div");
+      parent.id = "fallback-parent";
+      parent.setAttribute("popover", "auto");
+      parent.innerHTML =
+        '<select id="nested-choice" aria-label="Nested choice"><option value="a">Alpha</option><option value="b">Beta</option></select>';
+      node.form.append(parent);
+      parent.showPopover();
+    });
+    const nested = page.locator("#nested-choice");
+    await expect(nested).toHaveAttribute("aria-expanded", "false");
+    await nested.click();
+    await popup.getByRole("option", { name: "Beta", exact: true }).click();
+    await expect(nested).toHaveValue("b");
+    assert.equal(
+      await page
+        .locator("#fallback-parent")
+        .evaluate((node) => node.matches(":popover-open")),
+      true,
+    );
+    await nested.click();
+    await page
+      .locator("#fallback-parent")
+      .evaluate((node) => node.hidePopover());
+    await expect(popup).toHaveCount(0);
+    await expect(nested).toHaveAttribute("aria-expanded", "false");
+    await page.locator("#fallback-form").evaluate((node) => node.remove());
+    await expect(popup).toHaveCount(0);
+  }
   await form.locator(".meridian-select-button").evaluate((group) => {
     window.selectionAnimations = [];
     group.addEventListener("change", (event) => {

@@ -213,8 +213,10 @@ are manual by default and require a half-width drag to change slides. Rich-text
 HTML export runs in the browser. These limits are part of the components'
 documented behaviour, not hidden catalogue-only substitutions.
 Rich select templates render where customisable native selects are supported.
-Other engines retain text labels, native values and keyboard behaviour. FileTree
-renders caller-owned entries without filesystem access or file mutations.
+Mounted single selects use themed text-label menus in other engines, retaining
+native values, constraints and keyboard navigation. Multiple/listbox selects stay
+native. FileTree renders caller-owned entries without filesystem access or file
+mutations.
 Tree, TreeSelect, FileTree and TreeTable share `tree.appearance` for independent
 dashed lines, boxed +/- toggles and expand/collapse animation. Reduced motion
 disables animation regardless of that setting.

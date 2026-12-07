@@ -75,6 +75,7 @@ pub fn view_with(
                 field.option(
                   [
                     a.value(option.value),
+                    a.attribute("label", option.label),
                     a.selected(True),
                     a.hidden(True),
                     a.disabled(option.disabled),
@@ -89,6 +90,7 @@ pub fn view_with(
                 field.option(
                   [
                     a.value(option.value),
+                    a.attribute("label", option.label),
                     a.selected(option.value == value),
                     a.disabled(option.disabled),
                   ],
