@@ -35,8 +35,9 @@ export async function appearanceChecks(page, open) {
   await button.click();
   await expect(popup).toBeInViewport({ ratio: 1 });
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
-  const violations = await popup.evaluate(async (node) =>
-    (
+  const violations = await popup.evaluate(async (node) => {
+    await Promise.all(node.getAnimations().map((motion) => motion.finished));
+    return (
       await axe.run(node, {
         runOnly: {
           type: "tag",
@@ -46,8 +47,8 @@ export async function appearanceChecks(page, open) {
     ).violations.map(({ id, nodes }) => ({
       id,
       nodes: nodes.map((node) => node.failureSummary),
-    })),
-  );
+    }));
+  });
   assert.deepEqual(violations, []);
   await page.mouse.click(
     page.viewportSize().width / 2,

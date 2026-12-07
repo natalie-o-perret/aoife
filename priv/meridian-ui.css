@@ -1316,6 +1316,19 @@
     margin: 0;
     padding: 16px;
   }
+  /* Translate, not scale: positioning reads the popup's rendered width to detect zoom.
+     Autocomplete lists re-render while typing, so they open instantly. */
+  .meridian-popover:not(.meridian-autocomplete-popup):popover-open {
+    transition:
+      opacity 160ms,
+      translate 200ms var(--ease-out);
+  }
+  @starting-style {
+    .meridian-popover:not(.meridian-autocomplete-popup):popover-open {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
   .meridian-drawer {
     position: fixed;
     inset-block: 0;
