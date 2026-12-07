@@ -119,6 +119,30 @@ export async function selection(page, scenario) {
     await expect(nested).toHaveAttribute("aria-expanded", "false");
     await page.locator("#fallback-form").evaluate((node) => node.remove());
     await expect(popup).toHaveCount(0);
+    await form.evaluate((node) => {
+      const frame = document.createElement("iframe");
+      frame.title = "Embedded selection";
+      frame.src = location.href;
+      node.closest(".meridian-ui").append(frame);
+    });
+    const embeddedPicker = page
+      .frameLocator('iframe[title="Embedded selection"]')
+      .locator("#primary-form")
+      .getByRole("combobox", { name: "Primary owner", exact: true });
+    await expect(embeddedPicker).toHaveAttribute("aria-expanded", "false");
+    await picker.click();
+    await embeddedPicker.click();
+    await expect(embeddedPicker).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(embeddedPicker).toHaveValue("two");
+    await picker.click();
+    await embeddedPicker.evaluate((node) => node.click());
+    await expect(embeddedPicker).toBeFocused();
+    await page.keyboard.press("Escape");
+    await page
+      .locator('iframe[title="Embedded selection"]')
+      .evaluate((node) => node.remove());
   }
   await form.locator(".meridian-select-button").evaluate((group) => {
     window.selectionAnimations = [];

@@ -226,6 +226,8 @@ export function setupAutocompletes(root, signal) {
       const input = event.target.closest?.("select");
       if (!fallbackSelect(input) || !usable(input)) return;
       event.preventDefault();
+      // Firefox needs its embedded window active before the select can take focus.
+      view.focus();
       input.focus({ preventScroll: true });
       if (current?.input === input) close();
       else open(input);
@@ -238,6 +240,7 @@ export function setupAutocompletes(root, signal) {
       if (!fallbackSelect(event.target) || !usable(event.target)) return;
       event.preventDefault();
       if (event.detail === 0) {
+        view.focus();
         event.target.focus({ preventScroll: true });
         if (current?.input === event.target) close();
         else open(event.target);
