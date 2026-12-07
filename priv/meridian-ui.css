@@ -3978,7 +3978,8 @@
   }
 }
 @media (forced-colors: none) {
-  @supports not selector(::-webkit-scrollbar) {
+  /* Firefox 154 reports selector(::-webkit-scrollbar) as supported but never renders it. */
+  @supports (-moz-appearance: none) {
     :where(.meridian-ui, .meridian-ui *, .meridian-page) {
       scrollbar-width: thin;
       scrollbar-color: var(--scrollbar-thumb) transparent;
