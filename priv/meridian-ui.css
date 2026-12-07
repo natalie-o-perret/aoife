@@ -1317,14 +1317,17 @@
     padding: 16px;
   }
   /* Translate, not scale: positioning reads the popup's rendered width to detect zoom.
-     Autocomplete lists re-render while typing, so they open instantly. */
-  .meridian-popover:not(.meridian-autocomplete-popup):popover-open {
+     Typed autocomplete lists re-render while typing, so they open instantly.
+     Firefox select listboxes match the native base-select picker motion. */
+  .meridian-popover:not(.meridian-autocomplete-popup):popover-open,
+  .meridian-select-popup:popover-open {
     transition:
       opacity 160ms,
       translate 200ms var(--ease-out);
   }
   @starting-style {
-    .meridian-popover:not(.meridian-autocomplete-popup):popover-open {
+    .meridian-popover:not(.meridian-autocomplete-popup):popover-open,
+    .meridian-select-popup:popover-open {
       opacity: 0;
       translate: 0 -6px;
     }

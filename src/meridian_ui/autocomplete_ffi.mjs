@@ -197,6 +197,7 @@ export function setupAutocompletes(root, signal) {
       "aria-label",
       fallbackSelect(input) ? "Options" : "Suggestions",
     );
+    popup.classList.toggle("meridian-select-popup", fallbackSelect(input));
     popup.dir = view.getComputedStyle(input).direction;
     const status = element("span", "sr-only");
     status.setAttribute("role", "status");
