@@ -45,14 +45,18 @@ test("stylesheet URLs carry their exact content version", async () => {
   }
 });
 
-test("the built catalogue has one compiled live example and exact source for all 104 entries", async () => {
-  assert.equal(entries.length, 104);
-  assert.equal(new Set(entries.map((entry) => entry.id)).size, 104);
+test("the built catalogue has one compiled live example and exact source for all 105 entries", async () => {
+  assert.equal(entries.length, 105);
+  assert.equal(new Set(entries.map((entry) => entry.id)).size, 105);
   assert.equal(
     entries.filter((entry) => entry.status === "Platform").length,
     5,
   );
   assert.equal(entries.filter((entry) => entry.group === "Advanced").length, 4);
+  assert.equal(
+    entries.find((entry) => entry.id === "applayout").group,
+    "Layout",
+  );
   for (const entry of entries) {
     assert.match(entry.id, /^[a-z]+$/);
     assert.match(entry.family, /^[a-z_]+$/);

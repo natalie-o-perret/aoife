@@ -9,6 +9,7 @@ import { polishChecks } from "./polish.mjs";
 import { propertyChecks, propertyInteractions } from "./properties.mjs";
 import { feedbackChecks } from "./feedback.mjs";
 import { refinements } from "./refinements.mjs";
+import { layoutChecks } from "./layouts.mjs";
 
 const require = createRequire(import.meta.url);
 const entries = JSON.parse(await readFile("dist/catalogue.json", "utf8"));
@@ -619,6 +620,7 @@ try {
   for (const name of browsers) {
     const browser = await engines[name].launch();
     try {
+      await layoutChecks(browser, base);
       for (const scenario of scenarios) {
         const context = await browser.newContext({
           viewport: { width: scenario.width, height: 1000 },

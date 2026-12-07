@@ -10,3 +10,12 @@ pub fn mount(
   on_system_theme: fn(Bool) -> Nil,
   on_desktop: fn() -> Nil,
 ) -> fn() -> Nil
+
+/// Mount interactions and report both mobile and desktop viewport changes.
+/// The viewport callback receives `True` at 800px or below. Disposal matches `mount`.
+@external(javascript, "./meridian_ui/browser_ffi.mjs", "mountResponsive")
+pub fn mount_responsive(
+  id: String,
+  on_system_theme: fn(Bool) -> Nil,
+  on_mobile: fn(Bool) -> Nil,
+) -> fn() -> Nil

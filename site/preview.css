@@ -13,6 +13,19 @@ html {
   padding: 16px;
   background: var(--panel);
 }
+.demo-root:has(.app-layout) {
+  padding: 0;
+}
+.demo-root .app-layout {
+  min-height: 420px;
+}
+.demo-root .app-layout nav {
+  display: grid;
+}
+.demo-root .app-layout nav .button {
+  justify-content: start;
+  border-radius: 0;
+}
 .demo-stack,
 .demo-field {
   display: flex;

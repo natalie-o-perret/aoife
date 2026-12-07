@@ -68,6 +68,11 @@ const zone = () =>
   ]);
 
 const definitions = {
+  applayout: [
+    text("title", "Application title", "Application", "Workspace"),
+    flag("open", "Drawer open", true),
+    flag("footer", "Show footer", true),
+  ],
   formvalidation: [
     text("email", "Email value", "", "person@example.com"),
     number("minimum", "Minimum password length", 10, 8, 64, 16),

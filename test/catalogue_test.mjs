@@ -7,12 +7,12 @@ const document = await readFile(
   "utf8",
 );
 
-test("the coverage ledger accounts for all 96 core entries without duplicate routes", async () => {
+test("the coverage ledger accounts for all 97 core entries without duplicate routes", async () => {
   const core = document.split("## Core\n")[1].split("## Advanced\n")[0];
   const sections = [
     ...core.matchAll(/^### (.+) \((\d+)\)\n([\s\S]*?)(?=^### |$(?![\s\S]))/gm),
   ];
-  assert.equal(sections.length, 10);
+  assert.equal(sections.length, 11);
   const routes = [];
   for (const [, name, count, body] of sections) {
     const entries = [
@@ -30,9 +30,9 @@ test("the coverage ledger accounts for all 96 core entries without duplicate rou
       }
     }
   }
-  assert.equal(routes.length, 96);
-  assert.equal(new Set(routes).size, 96);
-  assert.equal([...core.matchAll(/\| Base\s+\|/g)].length, 91);
+  assert.equal(routes.length, 97);
+  assert.equal(new Set(routes).size, 97);
+  assert.equal([...core.matchAll(/\| Base\s+\|/g)].length, 92);
   assert.equal([...core.matchAll(/\| Platform\s+\|/g)].length, 5);
 });
 

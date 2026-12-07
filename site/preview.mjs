@@ -1,4 +1,7 @@
-import { mount } from "../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
+import {
+  mount,
+  mountResponsive,
+} from "../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
 import { validateProperties } from "./catalogue-properties.mjs";
 import { responsiveFrames } from "./preview-frames.mjs";
 import { applyPalette, validColour, validPrimary } from "./palette.mjs";
@@ -30,14 +33,21 @@ const settings = () => {
     document.documentElement.dir = direction;
   const root = document.getElementById("demo-root");
   if (root) {
-    for (const [name, value] of [
-      ["theme", theme],
-      ["style", style],
-      ["meridianRipples", String(ripple)],
-    ])
-      if (root.dataset[name] !== value) root.dataset[name] = value;
-    applySurface(root, surface);
-    applyPalette(root, primary, secondary);
+    for (const target of [root, ...root.querySelectorAll(".app-layout")]) {
+      for (const [name, value] of [
+        ["theme", theme],
+        ["style", style],
+        ["meridianRipples", String(ripple)],
+      ])
+        if (target.dataset[name] !== value) target.dataset[name] = value;
+      applySurface(target, surface);
+      applyPalette(target, primary, secondary);
+    }
+    document
+      .getElementById("layout-demo")
+      ?.dispatchEvent(
+        new CustomEvent("meridian-layout-theme", { detail: theme === "dark" }),
+      );
   }
 };
 const notify = (data) => {
@@ -116,13 +126,29 @@ try {
   );
   module.start(id);
   settings();
-  disposers.push(
-    mount(
-      "demo-root",
-      () => {},
-      () => {},
-    ),
-  );
+  if (id === "applayout") {
+    disposers.push(
+      mountResponsive(
+        "layout-demo",
+        () => {},
+        (mobile) => {
+          document
+            .getElementById("layout-demo")
+            ?.dispatchEvent(
+              new CustomEvent("meridian-layout-viewport", { detail: mobile }),
+            );
+        },
+      ),
+    );
+  } else {
+    disposers.push(
+      mount(
+        "demo-root",
+        () => {},
+        () => {},
+      ),
+    );
+  }
   if (id === "inputmask") {
     const { mount } =
       await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/mask_ffi.mjs");

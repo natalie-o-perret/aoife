@@ -35,7 +35,15 @@ export function focusNavigation(id) {
   });
 }
 
-export function mount(id, onSystemTheme, onDesktop) {
+export function isMobile() {
+  return matchMedia("(max-width: 800px)").matches;
+}
+
+export function mountResponsive(id, onSystemTheme, onViewport) {
+  return mount(id, onSystemTheme, () => {}, onViewport);
+}
+
+export function mount(id, onSystemTheme, onDesktop, onViewport) {
   const root = document.getElementById(id);
   if (!root) throw new Error(`Meridian UI root not found: ${id}`);
   mounted.get(root)?.();
@@ -49,6 +57,7 @@ export function mount(id, onSystemTheme, onDesktop) {
   mobile?.addEventListener(
     "change",
     (event) => {
+      onViewport?.(event.matches);
       if (!event.matches) onDesktop();
     },
     { signal },

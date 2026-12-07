@@ -66,7 +66,7 @@ for (const line of ledger.split("\n")) {
     description: coverage.replace(/^`[^`]+`, /, "").replaceAll("`", ""),
   });
 }
-assert.equal(entries.filter((entry) => entry.section === "Core").length, 96);
+assert.equal(entries.filter((entry) => entry.section === "Core").length, 97);
 assert.equal(entries.filter((entry) => entry.group === "Advanced").length, 4);
 assert.equal(
   entries.filter((entry) => entry.section === "Additional controls").length,

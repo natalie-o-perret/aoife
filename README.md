@@ -6,7 +6,7 @@ A small styled UI package for Lustre 5.7, extracted from the
 or [see the original dashboard](https://natalie-o-perret.github.io/spa-dashboards/gleam-lustre/).
 The API is experimental and the package is not published to Hex.
 
-The library includes 96 core entries, four advanced widgets, FilterService,
+The library includes 97 core entries, four advanced widgets, FilterService,
 FormValidation, CodeBlock and Icons. Components share Meridian's design and native browser semantics, with
 optional open-source engines for richer widgets.
 [Component catalogue](COMPONENTS.md) lists their APIs and limits.
@@ -566,12 +566,26 @@ app. Removing the root also disposes its listeners, pending tooltip timer and
 tooltip element. Mounting the same root again replaces its previous listeners.
 Browser hooks target the JavaScript browser runtime, not SSR or Shadow DOM.
 
+### Clipped app-bar layout
+
+The catalogue's **Layout** category contains `meridian_ui/app_layout`. Its app bar
+spans the full width, with an animated drawer beneath it. The drawer pushes the
+main content on desktop and overlays it on mobile. The bar remains interactive
+inside the mobile navigation focus scope. Motion respects reduced-motion settings.
+
+Use `app_layout.view(id, dark, open, mobile, on_close, attrs, content)` with the
+same `shell.Content` slots and menu buttons. Initialise `mobile` with
+`app_layout.is_mobile()`, then use `meridian_ui.mount_responsive` in place of
+`mount` to update it on both sides of the 800px breakpoint. The app owns open
+state. Close the drawer on mobile navigation, and return focus with
+`shell.focus_menu(id)`. Existing `shell.view` and `mount` behaviour is unchanged.
+
 ## Check it
 
 ### Component catalogue
 
 The GitHub Pages catalogue includes live examples and copyable Gleam source for
-all 104 entries. Its getting-started page covers the Git dependency, stylesheet,
+all 105 entries. Its getting-started page covers the Git dependency, stylesheet,
 themed root and interaction mount. Search the collapsible navigation, open a component's deep link,
 or cycle Light, Dark and System themes with the dashboard's icon control. RTL
 previews work independently. Preview and source sections collapse without losing

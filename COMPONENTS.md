@@ -7,12 +7,18 @@ defaults apply in an application and in the [live catalogue](https://natalie-o-p
 - **Base**: a Meridian component with the behaviour described below.
 - **Platform**: an existing HTML or Lustre feature, demonstrated without a wrapper.
 
-The catalogue contains **104 entries**: **96 core entries**, **four advanced widgets**,
+The catalogue contains **105 entries**: **97 core entries**, **four advanced widgets**,
 FilterService, FormValidation, CodeBlock and Icons. The examples are compiled against the library.
 Applications own business data, persistence, authorisation, formatting policies and
 server-side validation. Optional engines are bundled locally, not loaded from a CDN.
 
 ## Core
+
+### Layout (1)
+
+| Component                                     | Status | Meridian coverage                                                                                                                            |
+| --------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| [AppLayout](src/meridian_ui/app_layout.gleam) | Base   | `meridian_ui/app_layout`, full-width app bar, animated clipped drawer, desktop push and mobile overlay, RTL, focus return and reduced motion |
 
 ### Form (30)
 

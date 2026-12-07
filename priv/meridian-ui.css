@@ -4038,6 +4038,158 @@
     overflow: hidden;
   }
 }
+:where(.meridian-ui.app-layout) {
+  --appbar-height: 64px;
+  --drawer-width: 280px;
+  display: grid;
+  grid-template-columns: 0 minmax(0, 1fr);
+  grid-template-rows: var(--appbar-height) 1fr auto;
+  grid-template-areas: "topbar topbar" "drawer main" "drawer footer";
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--bg);
+  transition: grid-template-columns 240ms cubic-bezier(0.4, 0, 0.2, 1);
+  &.drawer-open {
+    grid-template-columns: var(--drawer-width) minmax(0, 1fr);
+  }
+  .sidebar {
+    display: contents;
+  }
+  .topbar {
+    grid-area: topbar;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px;
+    background: var(--panel);
+    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+  }
+  .topbar-start {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .menu-button,
+  .menu-glyph {
+    display: inline-flex;
+  }
+  .close-glyph,
+  .drawer-close,
+  .drawer-backdrop {
+    display: none;
+  }
+  .drawer-panel {
+    grid-area: drawer;
+    position: sticky;
+    top: var(--appbar-height);
+    align-self: start;
+    width: var(--drawer-width);
+    height: calc(100dvh - var(--appbar-height));
+    overflow-y: auto;
+    background: var(--sidebar);
+    box-shadow: 1px 0 4px rgb(0 0 0 / 16%);
+    visibility: hidden;
+    transform: translateX(-100%);
+    z-index: 30;
+    transition:
+      transform 240ms cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 240ms;
+  }
+  &:dir(rtl) .drawer-panel {
+    transform: translateX(100%);
+  }
+  &.drawer-open .drawer-panel {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px;
+  }
+  main {
+    grid-area: main;
+    min-width: 0;
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding: 24px;
+  }
+  .site-footer {
+    grid-area: footer;
+    padding: 0 24px 20px;
+    color: var(--muted);
+  }
+  .skip-link {
+    position: fixed;
+    top: 8px;
+    inset-inline-start: 8px;
+    z-index: 50;
+    padding: 12px;
+    background: var(--panel);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+  @media (max-width: 800px) {
+    &,
+    &.drawer-open {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "topbar" "main" "footer";
+    }
+    .topbar {
+      padding-inline: 12px;
+    }
+    .drawer-panel {
+      position: fixed;
+      inset-inline-start: 0;
+      bottom: 0;
+      width: min(var(--drawer-width), 88vw);
+      overscroll-behavior: contain;
+    }
+    .drawer-close {
+      display: inline-flex;
+    }
+    .drawer-backdrop {
+      display: block;
+      position: fixed;
+      inset: var(--appbar-height) 0 0;
+      z-index: 20;
+      background: rgb(0 0 0 / 45%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 180ms ease,
+        visibility 0s linear 180ms;
+    }
+    &.menu-open .drawer-backdrop {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+    main {
+      padding: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .drawer-panel,
+    .drawer-backdrop {
+      transition: none;
+    }
+  }
+}
+:root:has(.meridian-ui.app-layout.menu-open) {
+  overflow: hidden;
+}
 @keyframes meridian-fade-in {
   from {
     opacity: 0;
