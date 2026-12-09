@@ -16,44 +16,51 @@ export async function benchmark(page) {
         (node) => node.textContent.trim() === label,
       );
     const results = [];
+    const selected = '[role="tab"][aria-selected="true"]';
     for (let iteration = 0; iteration < 21; iteration++) {
       const actions = [
         [
           "increment",
-          () => button("Increment").click(),
+          button("Increment"),
           () => document.querySelector('output[aria-label="Count"]').value,
         ],
         [
           "tab-key",
-          () => {
-            const tab = document.querySelector(
-              '[role="tab"][aria-selected="true"]',
-            );
-            const key =
-              getComputedStyle(tab).direction === "rtl"
-                ? "ArrowLeft"
-                : "ArrowRight";
-            tab.dispatchEvent(
-              new KeyboardEvent("keydown", { key, bubbles: true }),
-            );
-          },
-          () => document.querySelector('[role="tab"][aria-selected="true"]').id,
+          document.querySelector(selected),
+          () => document.querySelector(selected).id,
         ],
         [
           "dialog-open",
-          () => button("Open dialog").click(),
+          button("Open dialog"),
           () => document.querySelector("dialog").open,
         ],
         [
           "dialog-close",
-          () => button("Confirm").click(),
+          button("Confirm"),
           () => document.querySelector("dialog").open,
         ],
       ];
-      for (const [action, run, read] of actions) {
+      for (const [action, target, read] of actions) {
+        target.scrollIntoView({
+          block: "center",
+          inline: "nearest",
+          behavior: "instant",
+        });
+        await frame();
+        const bounds = target.getBoundingClientRect();
+        if (bounds.top >= innerHeight || bounds.bottom <= 0)
+          throw new Error(`${action} must be visible before measuring paint`);
         const before = read();
         const start = performance.now();
-        run();
+        if (action === "tab-key") {
+          const key =
+            getComputedStyle(target).direction === "rtl"
+              ? "ArrowLeft"
+              : "ArrowRight";
+          target.dispatchEvent(
+            new KeyboardEvent("keydown", { key, bubbles: true }),
+          );
+        } else target.click();
         let changed = false;
         for (let attempt = 0; attempt < 10 && !changed; attempt++) {
           await frame();
