@@ -1,0 +1,37 @@
+<div
+  class="meridian-tab-list"
+  role="tablist"
+  [attr.aria-label]="label()"
+  [attr.aria-orientation]="orientation()"
+>
+  @for (item of items(); track item.value) {
+  <button
+    meridianButton
+    class="meridian-tab"
+    role="tab"
+    [id]="tabId(id(), item.value)"
+    [attr.aria-controls]="panelId(id(), item.value)"
+    [attr.aria-selected]="active() === item.value"
+    [tabIndex]="active() === item.value ? 0 : -1"
+    [disabled]="item.disabled ?? false"
+    (click)="valueChange.emit(item.value)"
+    (keydown)="navigate($event)"
+  >
+    {{ item.label }}
+  </button>
+  }
+</div>
+<div class="meridian-tab-panels">
+  @for (item of items(); track item.value) {
+  <section
+    class="meridian-tab-panel"
+    role="tabpanel"
+    tabindex="0"
+    [id]="panelId(id(), item.value)"
+    [attr.aria-labelledby]="tabId(id(), item.value)"
+    [hidden]="active() !== item.value"
+  >
+    <ng-container [ngTemplateOutlet]="item.content" />
+  </section>
+  }
+</div>
