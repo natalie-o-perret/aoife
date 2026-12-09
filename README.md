@@ -320,10 +320,12 @@ disclosures, overlays and menus. Commit emitted actions to the latest model.
   navigation uses native details and links. Construct link destinations with
   `url.parse`, which rejects executable URL schemes.
 - Trees share expansion/selection state with tree selects and tree tables. Tree
-  branches animate expansion and collapse unless reduced motion is requested.
+  branches use a short expand/collapse animation unless reduced motion is requested.
+  Double-click a branch label to toggle it. Rows do not select browser text.
   Pass `tree.appearance(lines, boxed_toggles, animated)` as attributes to Tree,
   TreeSelect, FileTree or TreeTable to configure dashed lines, tiny +/- boxes and
-  animation independently. These options default to enabled.
+  animation independently. These options default to enabled. Dashed guides also
+  connect top-level files and folders.
   `tree.view_with` accepts a node-render callback for custom non-interactive
   content. Include its visible label for keyboard typeahead and accessible naming.
   Tree tables retain native table navigation and disclosure buttons.

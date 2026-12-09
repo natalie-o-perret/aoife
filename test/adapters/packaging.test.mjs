@@ -19,6 +19,13 @@ test("packed adapters install, import, render and typecheck outside the workspac
   for (const pkg of packages) {
     assert.ok(pkg.files.some((file) => file.path === "dist/index.d.ts"));
     assert.ok(pkg.files.every((file) => !file.path.startsWith("src/")));
+    assert.ok(
+      pkg.files.every(
+        (file) =>
+          !file.path.startsWith("dist/runtime/") || file.path.endsWith(".mjs"),
+      ),
+      "npm runtime must not contain Erlang files or compiler caches",
+    );
   }
   const dependencies = Object.fromEntries(
     packages.map((pkg) => [pkg.name, `file:${join(directory, pkg.filename)}`]),

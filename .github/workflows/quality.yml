@@ -78,4 +78,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: ${{ matrix.suite.build }}
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node --test test/browser/tree-interactions.mjs test/browser/tab-appearance.mjs
+        if: matrix.suite.name == 'Library core'
       - run: npm run ${{ matrix.suite.script }}

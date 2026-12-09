@@ -1,5 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import {
+  cp,
+  mkdir,
+  readFile,
+  readdir,
+  stat,
+  writeFile,
+} from "node:fs/promises";
 import { relative } from "node:path";
 import { elementTypes } from "./element-types.mjs";
 
@@ -19,7 +26,9 @@ export async function buildElements(outdir) {
       const directory = `${compiled}/${entry.name}`;
       await cp(directory, `${outdir}/runtime/${entry.name}`, {
         recursive: true,
-        filter: (path) => {
+        filter: async (path) => {
+          if (!(await stat(path)).isDirectory() && !path.endsWith(".mjs"))
+            return false;
           const local = relative(directory, path);
           return (
             entry.name !== "meridian_ui" ||

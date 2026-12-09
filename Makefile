@@ -16,6 +16,7 @@ format-check:
 
 browser-check:
 	gleam test
+	node --test test/browser/tree-interactions.mjs test/browser/tab-appearance.mjs
 	npm run test:browser
 	npm run build:site
 	npm run test:site:browser

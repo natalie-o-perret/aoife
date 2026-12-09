@@ -48,7 +48,7 @@ export function setupTrees(root, signal) {
           opacity: expanded ? 1 : 0,
         },
       ],
-      { duration: 120, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
+      { duration: 80, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
     );
     state.animation = animation;
     animation.onfinish = () => {
@@ -92,6 +92,26 @@ export function setupTrees(root, signal) {
   };
   let typed = "";
   let time = 0;
+  root.addEventListener(
+    "dblclick",
+    (event) => {
+      const row = event.target.closest?.(".meridian-tree-row");
+      const item = row?.closest('[role="treeitem"]');
+      if (
+        !item ||
+        !owned(item) ||
+        item.getAttribute("aria-disabled") === "true" ||
+        event.target.closest("[data-tree-expand]")
+      )
+        return;
+      const toggle = row.querySelector("[data-tree-expand]");
+      if (toggle) {
+        event.preventDefault();
+        toggle.click();
+      }
+    },
+    { signal },
+  );
   root.addEventListener(
     "click",
     (event) => {

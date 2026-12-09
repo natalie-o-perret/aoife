@@ -914,6 +914,13 @@
   .meridian-tab:focus-visible {
     outline-offset: -3px;
   }
+  .meridian-tabs:not([data-orientation="vertical"]) > .meridian-tab-list {
+    padding-block-end: 0;
+    scrollbar-width: none;
+  }
+  .meridian-tabs:not([data-orientation="vertical"]) .meridian-tab {
+    border-block-end: 0;
+  }
   .meridian-tab-panels,
   .meridian-tab-panel {
     min-inline-size: 0;
@@ -2136,9 +2143,10 @@
     box-shadow: none;
   }
   .meridian-tree [role="group"] {
+    --tree-connector-start: -9px;
+    --tree-connector-width: 17px;
     margin-inline-start: 16px;
-    padding-inline-start: 8px;
-    border-inline-start: var(--tree-line-width, 1px) dashed var(--border);
+    padding-inline-start: 9px;
   }
   [data-tree-lines="false"] {
     --tree-line-width: 0px;
@@ -2146,28 +2154,39 @@
   [data-tree-boxes="false"] {
     --tree-box-colour: transparent;
   }
-  .meridian-tree
-    [role="group"]
-    > [role="treeitem"]
-    > .meridian-tree-row::before {
+  .meridian-tree-row::before {
     content: "";
     position: absolute;
     inset-block-start: 50%;
-    inset-inline-start: -9px;
+    inset-inline-start: var(--tree-connector-start, 0px);
     /* Reach the toggle box, centred in its 32px slot. */
-    inline-size: 17px;
+    inline-size: var(--tree-connector-width, 8px);
     border-block-start: var(--tree-line-width, 1px) dashed var(--border);
+    pointer-events: none;
   }
   /* Leaves have no box, so the connector runs on to the icon. */
-  .meridian-tree
-    [role="group"]
-    > [role="treeitem"]
-    > .meridian-tree-row:has(> .meridian-tree-spacer)::before {
+  .meridian-tree-row:has(> .meridian-tree-spacer)::before {
     inline-size: 41px;
   }
   .meridian-tree [role="treeitem"] {
+    position: relative;
     border-radius: var(--radius-small, 8px);
     outline-offset: -2px;
+  }
+  .meridian-tree [role="treeitem"]:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: var(--tree-connector-start, 0px);
+    inset-block: -4px 0;
+    border-inline-start: var(--tree-line-width, 1px) dashed var(--border);
+    pointer-events: none;
+  }
+  .meridian-tree [role="treeitem"]:last-child > .meridian-tree-row::before {
+    inset-block-start: -4px;
+    inset-block-end: 50%;
+    border-block-start: 0;
+    border-inline-start: var(--tree-line-width, 1px) dashed var(--border);
+    border-block-end: var(--tree-line-width, 1px) dashed var(--border);
   }
   .meridian-tree-row {
     position: relative;
@@ -2175,6 +2194,7 @@
     align-items: center;
     min-block-size: 40px;
     border-radius: var(--radius-small, 8px);
+    user-select: none;
   }
   .meridian-tree [aria-disabled="false"] > .meridian-tree-row:hover {
     background: var(--accent-soft);
