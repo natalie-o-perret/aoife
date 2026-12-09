@@ -1448,6 +1448,10 @@
     background: var(--bg);
     cursor: default;
   }
+  /* Horizontal slides pick a score, vertical swipes still scroll the page. */
+  .meridian-rating-options {
+    touch-action: pan-y;
+  }
   .meridian-rating-choice {
     position: relative;
     display: inline-flex;

@@ -18,7 +18,7 @@ export async function feedbackChecks(page, open) {
     2,
   );
   await page.getByRole("tab", { name: "Helpers", exact: true }).click();
-  await expect(page.locator("#helpers-code")).toContainText("pub fn start(");
+  await expect(page.locator("#helpers-code")).toContainText("pub fn define(");
   await expect(page.locator(".docs-source .meridian-code-viewer")).toHaveCount(
     3,
   );

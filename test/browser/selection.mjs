@@ -233,6 +233,20 @@ export async function selection(page, scenario) {
   await expect(
     quality.getByRole("radio", { name: "1 star", exact: true }),
   ).toBeChecked();
+  // Sliding over the stars picks the one under the pointer, even when they wrap.
+  const choices = quality.locator(".meridian-rating-choice");
+  await quality.scrollIntoViewIfNeeded();
+  const from = await choices.nth(0).boundingBox();
+  const to = await choices.nth(3).boundingBox();
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, {
+    steps: 8,
+  });
+  await page.mouse.up();
+  await expect(
+    quality.getByRole("radio", { name: "4 stars", exact: true }),
+  ).toBeChecked();
   const otp = form.getByLabel("Verification code", { exact: true });
   await otp.fill("001234");
   assert.equal(await otp.evaluate((el) => el.checkValidity()), true);

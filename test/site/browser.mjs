@@ -139,7 +139,7 @@ async function interactions(page) {
   await expect(page.locator("#module-code")).toContainText("fn update(");
   await pasteCode(page, await readFile("dist/source/feedback.gleam", "utf8"));
   await page.getByRole("tab", { name: "Helpers", exact: true }).click();
-  await expect(page.locator("#helpers-code")).toContainText("pub fn start(");
+  await expect(page.locator("#helpers-code")).toContainText("pub fn define(");
   await pasteCode(page, await readFile("dist/source/common.gleam", "utf8"));
   const exampleTab = page.getByRole("tab", { name: "Example", exact: true });
   await exampleTab.click();

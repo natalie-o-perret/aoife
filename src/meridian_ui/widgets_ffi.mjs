@@ -14,6 +14,7 @@ import { setupCarousels } from "./carousel_ffi.mjs";
 import { setupPagination } from "./pagination_ffi.mjs";
 import { setupCodeViewers } from "./code_viewer_ffi.mjs";
 import { setupAutocompletes } from "./autocomplete_ffi.mjs";
+import { setupRatingDrag } from "./rating_drag_ffi.mjs";
 
 export function keyDestination(key, index, count, orientation, rtl = false) {
   if (!count) return -1;
@@ -58,6 +59,7 @@ export function setupWidgets(root, signal) {
   const syncDatePickers = setupDatePickers(root, signal);
   const syncColourPickers = setupColourPickers(root, signal);
   const syncPagination = setupPagination(root, signal);
+  setupRatingDrag(root, signal);
   const syncCodeViewers = setupCodeViewers(root, signal);
   const syncAutocompletes = setupAutocompletes(root, signal);
   setupUploads(root, signal);
