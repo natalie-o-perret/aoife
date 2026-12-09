@@ -2,6 +2,12 @@
   "name": "meridian-ui-browser-checks",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/core",
+    "adapters/react",
+    "adapters/vue",
+    "adapters/angular"
+  ],
   "scripts": {
     "build:icons": "node scripts/build-icons.mjs",
     "check:icons": "node scripts/build-icons.mjs --check",
@@ -11,9 +17,21 @@
     "test:site": "node --test test/site/build.mjs",
     "test:site:browser": "node test/site/browser.mjs",
     "build:engines": "node scripts/build-engines.mjs",
-    "check:engines": "node scripts/build-engines.mjs --check"
+    "check:engines": "node scripts/build-engines.mjs --check",
+    "build:core": "node scripts/build-core.mjs",
+    "build:adapters": "node scripts/build-adapters.mjs",
+    "typecheck:adapters": "tsc -p adapters/react/tsconfig.json --noEmit && tsc -p adapters/vue/tsconfig.json --noEmit && ngc -p adapters/angular/tsconfig.json",
+    "test:adapters": "node --test test/adapters/*.test.mjs",
+    "test:adapters:browser": "node test/adapters/browser.mjs",
+    "build:adapter-examples": "node scripts/build-adapter-examples.mjs",
+    "serve:adapters": "node scripts/serve-adapters.mjs"
   },
   "devDependencies": {
+    "@angular/common": "21.2.27",
+    "@angular/compiler": "21.2.27",
+    "@angular/compiler-cli": "21.2.27",
+    "@angular/core": "21.2.27",
+    "@angular/platform-browser": "21.2.27",
     "@fullcalendar/core": "6.1.22",
     "@fullcalendar/daygrid": "6.1.22",
     "@fullcalendar/interaction": "6.1.22",
@@ -40,6 +58,14 @@
     "prosemirror-state": "1.4.4",
     "prosemirror-tables": "1.8.5",
     "prosemirror-view": "1.42.8",
-    "rrule": "2.8.1"
+    "rrule": "2.8.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "rxjs": "7.8.2",
+    "typescript": "5.9.3",
+    "vue": "3.5.47",
+    "shadow-cljs": "3.6.0"
   }
 }

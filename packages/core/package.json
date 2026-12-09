@@ -1,0 +1,20 @@
+{
+  "name": "@meridian-ui/core",
+  "version": "0.1.0",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./legacy": {
+      "types": "./dist/legacy.d.ts",
+      "import": "./dist/legacy.js"
+    },
+    "./styles.css": "./dist/meridian-ui.css",
+    "./fonts/*": "./dist/fonts/*"
+  }
+}
