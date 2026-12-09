@@ -53,19 +53,22 @@ node dist/test.cjs
 For live development, run `clojure -M:dev -m shadow.cljs.devtools.cli watch example`.
 Serve the repository root and visit `/examples/adapters/reagent/`.
 The example uses `reagent.dom.client` and React 18's `createRoot` API for both versions.
-Run the identical example acceptance checks from the repository root:
+Build and verify both versions with the shared gallery from the repository root:
 
 ```sh
-FRAMEWORK=reagent node examples/adapters/react/browser.mjs
-node adapters/reagent/test/browser.mjs
+ADAPTER=reagent,reagent2 npm run build:adapter-examples
+ADAPTER=reagent,reagent2 npm run test:adapters:browser
+npm run serve:adapters
 ```
 
 `deps.edn` keeps the compiler and test sources in the dev alias. The Reagent 2
 alias overrides only the Reagent version. Shadow resolves npm packages from the
 root workspace. The node-test target bundles ESM dependencies rather than trying
 to require the ESM-only React package.
-Use the React README's browser-path and viewport environment variables for these
-checks too. Set `REAGENT_VERSION=1.3.0` or `2.0.1` to label benchmark evidence.
+The gallery preserves separate compiled outputs for each version. The shared
+browser suite also checks controlled typing, caret position, checkbox state,
+refs and events in each version. `BROWSER=chromium` selects one engine.
+Samples and screenshots stay in `test-results/adapters/`.
 
 ## Limits
 

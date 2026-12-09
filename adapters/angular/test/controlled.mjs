@@ -14,10 +14,18 @@ export async function controlled(page) {
   await page.keyboard.press("Escape");
   await page.getByLabel("Close intents").filter({ hasText: "2" }).waitFor();
   assert.equal(await modal.isVisible(), true);
+  await page.getByRole("button", { name: "Native close" }).click();
+  await page.getByLabel("Close intents").filter({ hasText: "3" }).waitFor();
+  assert.ok(
+    await page
+      .locator("#controlled-dialog")
+      .evaluate((node) => node.open && node.matches(":modal")),
+    "ignored native close intents preserve the controlled open state",
+  );
   await page.getByRole("button", { name: "Accept dialog" }).click();
   await page.getByRole("button", { name: "Native close" }).click();
   await modal.waitFor({ state: "hidden" });
-  await page.getByLabel("Close intents").filter({ hasText: "3" }).waitFor();
+  await page.getByLabel("Close intents").filter({ hasText: "4" }).waitFor();
   await open.click();
   await modal.waitFor();
   await page.getByRole("button", { name: "Close Controlled dialog" }).click();

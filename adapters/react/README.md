@@ -56,23 +56,19 @@ opener focus on browsers that do not focus clicked buttons, such as Safari.
 From the repository root after `npm ci --ignore-scripts`:
 
 ```sh
-npm run build:core
-npx tsc -p adapters/react/tsconfig.json
-npx esbuild adapters/react/src/index.ts --bundle --packages=external --format=esm --platform=neutral --target=es2022 --outfile=adapters/react/dist/index.js
-npx tsc --noEmit --jsx react-jsx --module nodenext --moduleResolution nodenext --strict --skipLibCheck --target ES2022 adapters/react/test/consumer.tsx examples/adapters/react/main.tsx
-node --test adapters/react/test/*.test.mjs
-npx esbuild examples/adapters/react/main.tsx --bundle --format=esm --outfile=examples/adapters/react/dist/main.js
-node examples/adapters/react/browser.mjs
+npm run typecheck:adapters
+npm run test:adapters
+ADAPTER=react npm run build:adapter-examples
+ADAPTER=react npm run test:adapters:browser
+npm run serve:adapters
 ```
 
-The focused browser checks use Playwright Chromium. Set
-`CHROMIUM_EXECUTABLE_PATH` to an existing native browser when needed. `WIDTH=320
-MOBILE=1` exercises narrow touch mode. Serve the repository root and visit
-`/examples/adapters/react/` to use the example yourself.
-The example checker records cold/warm programmatic click-to-paint samples under
-its ignored `dist/` directory, with a 100ms p95 budget and no previous baseline.
-Touch-mode acceptance also exercises real emulated taps. Hardware input latency
-and real-device behaviour are not measured by this script.
+The shared browser suite uses Chromium, Firefox and WebKit. `BROWSER=chromium`
+selects one engine. It covers native refs/forms, controlled intents, cleanup,
+desktop/narrow layouts and emulated portrait/landscape taps. Initial in-page
+click/key-to-paint samples and screenshots stay in `test-results/adapters/`, with
+a 100ms p95 budget and no previous baseline. Hardware input latency and real-device
+behaviour are not measured.
 
 ## Limits
 

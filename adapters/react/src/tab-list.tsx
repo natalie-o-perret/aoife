@@ -25,6 +25,7 @@ export function TabList({
       aria-label={label}
       aria-orientation={orientation}
       onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         const direction =
           getComputedStyle(event.currentTarget).direction === "rtl"
             ? "rtl"

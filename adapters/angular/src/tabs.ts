@@ -49,6 +49,13 @@ export class Tabs {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected navigate(event: KeyboardEvent): void {
+    if (
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    )
+      return;
     const root = this.element.nativeElement;
     const direction =
       root.ownerDocument.defaultView?.getComputedStyle(root).direction;

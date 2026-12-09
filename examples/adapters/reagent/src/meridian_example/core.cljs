@@ -11,7 +11,7 @@
 (defonce root (atom nil))
 
 (defn example []
-  [ui/root {:theme @theme :style {:min-height "100vh" :padding "1rem"}}
+  [ui/root {:theme @theme :class "example"}
    [ui/card {:style {:max-width "42rem" :margin "auto"}}
     [:h1 "Meridian Reagent"]
     [ui/button {:on-click #(swap! theme {"light" "dark" "dark" "light"})}

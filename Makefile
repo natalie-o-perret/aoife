@@ -1,4 +1,4 @@
-.PHONY: check format-check browser-check site-check
+.PHONY: check format-check browser-check site-check adapter-check
 
 check: format-check
 	gleam format --check src test examples/catalogue/src
@@ -7,6 +7,7 @@ check: format-check
 	gleam test
 	node --test test/*_test.mjs
 	npm run check:engines
+	$(MAKE) adapter-check
 	$(MAKE) site-check
 
 format-check:
@@ -17,7 +18,13 @@ browser-check:
 	npm run test:browser
 	npm run build:site
 	npm run test:site:browser
+	npm run build:adapter-examples
+	npm run test:adapters:browser
 
 site-check:
 	npm run build:site
 	npm run test:site
+
+adapter-check:
+	npm run typecheck:adapters
+	npm run test:adapters

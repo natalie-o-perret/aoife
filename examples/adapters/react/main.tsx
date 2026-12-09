@@ -9,7 +9,7 @@ export function Example() {
   const [count, setCount] = useState(0);
   const [showWidgets, setShowWidgets] = useState(true);
   return (
-    <Root theme={theme} style={{ minHeight: "100vh", padding: "1rem" }}>
+    <Root theme={theme} className="example">
       <Card style={{ maxWidth: "42rem", margin: "auto" }}>
         <h1>Meridian React</h1>
         <Button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>

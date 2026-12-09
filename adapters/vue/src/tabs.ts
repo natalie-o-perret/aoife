@@ -17,7 +17,13 @@ export const Tabs = defineComponent<
   (props, { attrs, emit }) => {
     const root = ref<HTMLDivElement>();
     const onKeydown = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      )
+        return;
       const direction = root.value!.ownerDocument.defaultView!.getComputedStyle(
         root.value!,
       ).direction;

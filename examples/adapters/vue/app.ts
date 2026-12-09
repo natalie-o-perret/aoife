@@ -11,7 +11,7 @@ export const App = defineComponent(() => {
       {
         theme: dark.value ? "dark" : "light",
         appearance: "rounded",
-        style: { padding: "24px", minHeight: "100dvh" },
+        class: "example",
       },
       () => [
         h("h1", "Meridian Vue"),

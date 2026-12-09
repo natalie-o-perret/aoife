@@ -25,6 +25,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(
       onCancel,
       onClose,
       className,
+      style,
       children,
       ...props
     },
@@ -47,6 +48,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(
         ref={element}
         id={id}
         className={classes("meridian-dialog", className)}
+        style={{ inset: 0, margin: "auto", ...style }}
         aria-labelledby={`${id}-title`}
         onCancel={(event) => {
           onCancel?.(event);

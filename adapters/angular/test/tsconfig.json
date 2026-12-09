@@ -1,0 +1,4 @@
+{
+  "extends": "../../../examples/adapters/angular/tsconfig.json",
+  "include": ["*.ts"]
+}

@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.example {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+}
+.example > * {
+  max-width: 860px;
+  margin-inline: auto;
+}
+.example .panel {
+  margin-bottom: 20px;
+}
+.example label {
+  display: block;
+  margin-block: 12px;
+}
+.example input:not([type="checkbox"]),
+.example select,
+.example textarea {
+  max-width: 100%;
+}
+.example output {
+  display: inline-block;
+  margin-inline: 12px;
+}
+.example .meridian-message {
+  margin-top: 16px;
+}
+.example dialog {
+  max-width: min(520px, calc(100vw - 32px));
+}
+@media (max-width: 500px) {
+  .example {
+    padding: 12px;
+  }
+}

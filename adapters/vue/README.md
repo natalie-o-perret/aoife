@@ -76,19 +76,17 @@ Run from the repository root with its pinned Node/dependency versions:
 
 ```sh
 npm ci --ignore-scripts
-npm run build:core
-npm exec -- tsc -p adapters/vue/tsconfig.json
+npm run build:adapters
 npm exec -- tsc -p adapters/vue/test/tsconfig.json
 npm exec -- tsc -p examples/adapters/vue/tsconfig.json
-node adapters/vue/test/build.mjs
 node --test adapters/vue/test/*.test.mjs
-node adapters/vue/test/browser.mjs
-node adapters/vue/test/benchmark.mjs
-node adapters/vue/test/serve.mjs
+ADAPTER=vue npm run build:adapter-examples
+ADAPTER=vue npm run test:adapters:browser
+npm run serve:adapters
 ```
 
-The fixture builder emits adapter JS and the working example into ignored `dist/`
-directories. The server prints the example URL. Browser scripts accept `BROWSER`
-(comma-separated chromium/firefox/webkit) and `CHROMIUM_EXECUTABLE` for a native
-Chromium installation. Benchmarks report initial cold/warm measurements against
-the contract's 100ms p95 budget. There is no earlier adapter baseline.
+The shared builder emits packages and examples into ignored `dist/` directories.
+The browser suite accepts `BROWSER` (comma-separated chromium/firefox/webkit).
+It also runs the Vue-specific native-ref, form-data, controlled-intent and system
+theme cleanup checks. Benchmark samples and screenshots stay in `test-results/`.
+The initial p95 budget is 100ms. There is no earlier adapter baseline.

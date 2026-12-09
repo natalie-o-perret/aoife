@@ -7,11 +7,12 @@ import {
 import { bootstrapApplication } from "@angular/platform-browser";
 import { Button, Dialog, Message, Root } from "@meridian-ui/angular";
 import { ControlledTabs } from "./controlled-tabs";
+import { FormsFixture } from "./forms-fixture";
 
 @Component({
   selector: "angular-test",
   standalone: true,
-  imports: [Button, Dialog, Message, Root, ControlledTabs],
+  imports: [Button, Dialog, Message, Root, ControlledTabs, FormsFixture],
   template: `
     <main>
       <button meridianButton (click)="show.set(!show())">Toggle fixture</button>
@@ -45,6 +46,7 @@ import { ControlledTabs } from "./controlled-tabs";
             </form>
           </dialog>
           <controlled-tabs />
+          <bound-controls />
         </div>
       }
     </main>

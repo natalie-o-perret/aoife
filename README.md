@@ -1,10 +1,11 @@
 # Meridian UI
 
-A small styled UI package for Lustre 5.7, extracted from the
+A shared CSS/JavaScript foundation with Lustre, React, Reagent, Vue and Angular
+integrations, extracted from the
 [Meridian dashboard](https://github.com/natalie-o-perret/spa-dashboards/tree/main/gleam-lustre).
 [Explore the component catalogue](https://natalie-o-perret.github.io/gleam-lustre-meridian-ui/)
 or [see the original dashboard](https://natalie-o-perret.github.io/spa-dashboards/gleam-lustre/).
-The API is experimental and the package is not published to Hex.
+The APIs are experimental. The Gleam and npm packages are not published yet.
 
 The library includes 97 core entries, four advanced widgets, FilterService,
 FormValidation, CodeBlock and Icons. Components share Meridian's design and native browser semantics, with
@@ -16,7 +17,37 @@ Gleam's standard library. Optional masks, charts, calendars and rich-text editin
 use locally bundled open-source engines. There are no CDN imports or runtime npm
 installs. See [engine licence notices](src/meridian_ui/internal/vendor/LICENCES.md).
 
-## Use it
+## Frameworks
+
+Everything lives in this repository. `priv/meridian-ui.css` and the existing vanilla
+JavaScript are the shared foundation, not separate framework-specific themes.
+
+| Integration        | Package or source                                  | Coverage                                                                  |
+| ------------------ | -------------------------------------------------- | ------------------------------------------------------------------------- |
+| Lustre 5.7         | Root Gleam package                                 | Full existing catalogue                                                   |
+| Vanilla JavaScript | `@meridian-ui/core` and `@meridian-ui/core/legacy` | Shared helpers and existing DOM interactions                              |
+| React 18           | `@meridian-ui/react`                               | Root, Button, Input, Textarea, Select, Card, Badge, Message, Dialog, Tabs |
+| Reagent 1.3 / 2.0  | `adapters/reagent`                                 | Hiccup wrappers around the React components                               |
+| Vue 3.5            | `@meridian-ui/vue`                                 | Same initial components as React                                          |
+| Angular 21         | `@meridian-ui/angular`                             | Native-control directives, Dialog and Tabs                                |
+
+The new adapters own their DOM through their framework. State, form values and
+networking stay in the application. They do not run the legacy DOM enhancer over
+framework-owned elements. Additional catalogue widgets are not wrapped yet.
+
+See [framework setup and local packages](docs/frameworks.md), the adapter READMEs,
+and the runnable examples in `examples/adapters/`.
+
+```sh
+npm ci --ignore-scripts
+npm run build:adapter-examples
+npm run serve:adapters
+```
+
+The Reagent examples need Java 21 and Clojure CLI, and download their ClojureScript dependencies
+on the first build. npm consumers do not need Gleam, Java or ClojureScript.
+
+## Use with Lustre
 
 Add a Git dependency to your app's `gleam.toml`:
 

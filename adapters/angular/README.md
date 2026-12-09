@@ -62,22 +62,24 @@ From the repository root with Node 24:
 
 ```sh
 npm ci --ignore-scripts
-npm run build:core
-npm run build --workspace @meridian-ui/angular
-npx ngc -p examples/adapters/angular/tsconfig.json
-npm run build:example --workspace @meridian-ui/angular
-npm test --workspace @meridian-ui/angular
+npm run typecheck:adapters
+npm run test:adapters
+ADAPTER=angular npm run build:adapter-examples
+ADAPTER=angular npm run test:adapters:browser
+npm run serve:adapters
 ```
 
 The library emits partial Angular declarations and `.d.ts` files to `dist/`.
 Angular applications link the library through their normal build.
 The demo imports `@angular/compiler` for JIT linking only and bootstraps zonelessly.
-Serve `examples/adapters/angular/dist/` with any static server.
+The shared server prints the example gallery URL.
 Browser tests need Playwright's matching Chromium, Firefox and WebKit binaries.
 `BROWSER=chromium` selects a focused run. Full runs include desktop, narrow RTL,
 touch portrait and touch landscape, with reduced motion and a 100ms p95 budget.
-Measurements start before the first interaction, with 1 cold and 30 warm samples
+Measurements start on a fresh page, with 1 cold and 20 warm samples
 per action. Raw samples, environment details and screenshots go in ignored
-`test-results/angular-*` files. These are initial measurements, not a speed-up.
+`test-results/adapters/` files. These are initial measurements, not a speed-up.
+Additional fixtures verify ReactiveFormsModule, native form data, controlled
+intents, hidden panel state and system-theme cleanup.
 Touch is emulated, not real-device testing. Firefox supports touch events here
 but not full mobile viewport emulation.

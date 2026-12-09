@@ -7,7 +7,7 @@ import { Widgets } from "./widgets";
   standalone: true,
   imports: [Button, Root, Widgets],
   template: `
-    <main meridianRoot [theme]="theme()" appearance="rounded">
+    <main meridianRoot class="example" [theme]="theme()" appearance="rounded">
       <h1>Meridian Angular</h1>
       <button
         meridianButton

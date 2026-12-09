@@ -20,6 +20,7 @@ test("controlled dialogs and rich tab panels are SSR-safe", () => {
   assert.ok(dialog.includes('aria-labelledby="dialog-title"'));
   assert.ok(dialog.includes('aria-label="Close Example"'));
   assert.ok(!dialog.includes(" open="));
+  assert.ok(dialog.includes('style="inset:0;margin:auto"'));
   const tabs = renderToString(
     h(Tabs, {
       id: "tabs",

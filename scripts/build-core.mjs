@@ -1,7 +1,8 @@
 import { build } from "esbuild";
-import { cp, mkdir } from "node:fs/promises";
+import { cp, mkdir, rm } from "node:fs/promises";
 
 const outdir = "packages/core/dist";
+await rm(outdir, { recursive: true, force: true });
 await mkdir(outdir, { recursive: true });
 await build({
   entryPoints: {
@@ -10,11 +11,9 @@ await build({
   },
   outdir,
   bundle: true,
-  splitting: true,
   format: "esm",
   platform: "neutral",
   target: "es2022",
-  chunkNames: "chunks/[name]-[hash]",
   minify: true,
   legalComments: "external",
 });

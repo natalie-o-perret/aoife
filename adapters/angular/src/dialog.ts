@@ -7,6 +7,7 @@ import {
   inject,
   input,
   output,
+  signal,
 } from "@angular/core";
 import { syncDialog } from "@meridian-ui/core";
 import { Button } from "./button.js";
@@ -17,6 +18,7 @@ import { Button } from "./button.js";
   imports: [Button],
   host: {
     class: "meridian-dialog",
+    style: "inset: 0; margin: auto",
     "[attr.id]": "id()",
     "[attr.aria-labelledby]": "id() + '-title'",
     "(cancel)": "requestClose($event)",
@@ -44,9 +46,11 @@ export class Dialog {
   readonly openChange = output<boolean>();
   private readonly element = inject<ElementRef<HTMLDialogElement>>(ElementRef);
   private opener: HTMLElement | null = null;
+  private readonly nativeCloseVersion = signal(0);
 
   constructor() {
     afterRenderEffect(() => {
+      this.nativeCloseVersion();
       const dialog = this.element.nativeElement;
       if (this.open() && !dialog.open) {
         const active = dialog.ownerDocument.activeElement;
@@ -74,6 +78,10 @@ export class Dialog {
   }
 
   protected closed(): void {
-    if (this.open()) this.openChange.emit(false);
+    if (this.open()) {
+      this.openChange.emit(false);
+      // Restore controlled state even when the caller refuses a native close.
+      this.nativeCloseVersion.update((version) => version + 1);
+    }
   }
 }

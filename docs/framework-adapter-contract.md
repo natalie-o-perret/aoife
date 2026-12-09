@@ -61,8 +61,6 @@ The example exposes the same accessible interactions for one shared browser suit
 
 No framework-specific palette. No duplicate stylesheet. Native attrs remain native.
 Source and test files stay below 100 physical lines, split by component responsibility.
-Root package/lock/build scripts and common browser checks have one coordinator.
-Editing agents use isolated clones and only their assigned adapter/example paths.
 
 New adapter interactions have no baseline. The initial benchmark budget is p95
 100ms for click/key to painted update with reduced motion, measured in the page.

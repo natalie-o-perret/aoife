@@ -3,11 +3,6 @@
   "version": "0.1.0",
   "type": "module",
   "sideEffects": false,
-  "scripts": {
-    "build": "ngc -p tsconfig.json",
-    "build:example": "node ../../examples/adapters/angular/build.mjs",
-    "test": "node --test test/browser.test.mjs"
-  },
   "files": [
     "dist"
   ],
