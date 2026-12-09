@@ -5,15 +5,30 @@ import { block, expression } from "./example-clojure.mjs";
 import { list, print, vector } from "./clojure-print.mjs";
 import { scriptSource } from "./example-script.mjs";
 
-const catalogue = "./build/dev/javascript";
+// Public @meridian-ui/core entry points for the compiled Lustre modules.
+const lustre = {
+  "lustre/lustre/attribute.mjs": "attribute",
+  "lustre/lustre/effect.mjs": "effect",
+  "lustre/lustre/element.mjs": "element",
+  "lustre/lustre/element/html.mjs": "html",
+  "lustre/lustre/element/keyed.mjs": "keyed",
+  "lustre/lustre/element/svg.mjs": "svg",
+  "lustre/lustre/event.mjs": "event",
+};
 
-// Compiled Gleam imports, mapped to the packages an application installs.
-function packagePath(specifier, family) {
+// Compiled Gleam imports, mapped to what an application imports.
+function packagePath(specifier) {
   const path = posix.join("meridian_catalogue/catalogue", specifier);
-  if (path === "gleam.mjs") return "@meridian-ui/core/runtime/prelude.mjs";
+  if (["gleam.mjs", "meridian_catalogue/gleam.mjs"].includes(path))
+    return "@meridian-ui/core/gleam/prelude";
   const component = /^meridian_ui\/meridian_ui\/(\w+)\.mjs$/.exec(path);
   if (component) return `@meridian-ui/core/components/${component[1]}`;
-  if (path.startsWith("meridian_catalogue/")) return `${catalogue}/${path}`;
+  if (lustre[path]) return `@meridian-ui/core/${lustre[path]}`;
+  const stdlib = /^gleam_stdlib\/gleam\/(.+)\.mjs$/.exec(path);
+  if (stdlib) return `@meridian-ui/core/gleam/${stdlib[1]}`;
+  // Catalogue helpers are example code that lives beside the example.
+  const local = /^meridian_catalogue\/(.+)\.mjs$/.exec(path);
+  if (local) return `./${local[1]}`;
   return `@meridian-ui/core/runtime/${path}`;
 }
 
@@ -93,7 +108,7 @@ export async function exampleSources(compiled, family, name) {
   const named = new Map();
   for (const item of file.statements) {
     if (!ts.isImportDeclaration(item)) continue;
-    const path = packagePath(item.moduleSpecifier.text, family);
+    const path = packagePath(item.moduleSpecifier.text);
     const bindings = item.importClause.namedBindings;
     if (ts.isNamespaceImport(bindings)) {
       if (names.has(bindings.name.text))
@@ -103,7 +118,7 @@ export async function exampleSources(compiled, family, name) {
         if (names.has(element.name.text) && !skipped.has(element.name.text))
           named.set(element.name.text, path);
   }
-  const own = `${catalogue}/meridian_catalogue/catalogue/${family}.mjs`;
+  const own = `./catalogue/${family}`;
   for (const [found, item] of top)
     if (item !== fn && exported(item) && names.has(found))
       named.set(found, own);
@@ -113,13 +128,23 @@ export async function exampleSources(compiled, family, name) {
   );
   const byPath = Map.groupBy(named, ([, path]) => path);
   const script = [
-    ...(lists ? ['import { list } from "@meridian-ui/core/data";'] : []),
+    // Gleam's own list module may already be called `list`.
+    ...(lists
+      ? [
+          names.has("$list")
+            ? 'import { list as listOf } from "@meridian-ui/core/data";'
+            : 'import { list } from "@meridian-ui/core/data";',
+        ]
+      : []),
     ...modules.map(([alias, path]) => `import * as ${alias} from "${path}";`),
     ...[...byPath].map(
       ([path, items]) =>
         `import { ${items.map(([item]) => item).join(", ")} } from "${path}";`,
     ),
-    ...parts.map((item) => `\n${scriptSource(item)}`),
+    ...parts.map(
+      (item) =>
+        `\n${scriptSource(item, names.has("$list") ? "listOf" : "list")}`,
+    ),
   ].join("\n");
   const kebab = (value) => value.replaceAll("_", "-");
   const requires = [

@@ -137,6 +137,7 @@ await cp("site", output, {
 });
 await cp("priv/meridian-ui.css", `${output}/meridian-ui.css`);
 await cp("priv/fonts", `${output}/fonts`, { recursive: true });
+await cp("priv/icon-packs", `${output}/icon-packs`, { recursive: true });
 await writeFile(`${output}/catalogue.json`, JSON.stringify(entries));
 for (const [file, source] of sources)
   await writeFile(`${output}/source/${file}`, source);
@@ -266,6 +267,7 @@ let notices = await readFile(
 );
 notices += `\n\n# Manrope\n\n${await readFile("priv/fonts/OFL.txt", "utf8")}`;
 notices += `\n\n${await readFile("priv/ICON-NOTICES.md", "utf8")}`;
+notices += `\n\n${await readFile("priv/icon-packs/NOTICES.md", "utf8")}`;
 for (const item of await readdir(`${project}/build/packages`, {
   withFileTypes: true,
 })) {

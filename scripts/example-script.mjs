@@ -28,12 +28,12 @@ export const failure = (node) =>
   )?.text ?? "Pattern match failed";
 
 // Readable script: data.list(...) for Gleam lists, short module aliases and expression arrows.
-function simplify(context) {
+const simplify = (listName) => (context) => {
   const visit = (node) => {
     const items = listItems(node);
     if (items)
       return factory.createCallExpression(
-        factory.createIdentifier("list"),
+        factory.createIdentifier(listName),
         undefined,
         [
           factory.createArrayLiteralExpression(
@@ -69,11 +69,11 @@ function simplify(context) {
     return ts.visitEachChild(node, visit, context);
   };
   return (node) => ts.visitNode(node, visit);
-}
+};
 
 /** The compiled example function, rewritten for JavaScript and TypeScript readers. */
-export function scriptSource(fn) {
-  const [result] = ts.transform(fn, [simplify]).transformed;
+export function scriptSource(fn, listName = "list") {
+  const [result] = ts.transform(fn, [simplify(listName)]).transformed;
   return ts
     .createPrinter({ removeComments: true })
     .printNode(ts.EmitHint.Unspecified, result, fn.getSourceFile());

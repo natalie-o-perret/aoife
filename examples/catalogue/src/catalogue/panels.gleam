@@ -203,7 +203,10 @@ pub fn splitter_example(model: Model) -> Element(Msg) {
     common.number(model.props, "maximum", 85),
     model.percent,
     Resize,
-    [],
+    case common.flag(model.props, "grip", False) {
+      True -> [splitter.grip()]
+      False -> []
+    },
     [h.p([], [h.text("Files")])],
     [h.p([], [h.text("Drag the divider or focus it and use the arrow keys.")])],
   )

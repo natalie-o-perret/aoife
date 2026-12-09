@@ -416,6 +416,7 @@ const definitions = {
     orientation(),
     number("minimum", "Minimum 1st pane (%)", 15, 0, 40, 25),
     number("maximum", "Maximum 1st pane (%)", 85, 60, 100, 75),
+    flag("grip", "Grip handle"),
   ],
   stepper: [
     flag("complete", "First step complete"),
@@ -838,6 +839,7 @@ const definitions = {
     ),
   ],
   icons: [
+    choice("pack", "Icon pack", "meridian", ["meridian", "tabler", "emoji"]),
     choice("style", "Icon treatment", "auto", [
       "auto",
       "outline",
@@ -913,6 +915,14 @@ export function propertiesFor(id) {
           [property.name]: property.alternate,
         },
       })),
+      ...(id === "icons"
+        ? [
+            {
+              name: "Emoji pack",
+              values: { ...defaults, pack: "emoji", query: "cat" },
+            },
+          ]
+        : []),
       ...(id === "applayout"
         ? ["documentation", "settings"].map((variant) => ({
             name: `${variant[0].toUpperCase()}${variant.slice(1)} layout`,

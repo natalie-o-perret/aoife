@@ -26,6 +26,15 @@
       "types": "./dist/types/*.d.ts",
       "import": "./dist/runtime/meridian_ui/meridian_ui/*.mjs"
     },
+    "./attribute": "./dist/runtime/lustre/lustre/attribute.mjs",
+    "./effect": "./dist/runtime/lustre/lustre/effect.mjs",
+    "./element": "./dist/runtime/lustre/lustre/element.mjs",
+    "./html": "./dist/runtime/lustre/lustre/element/html.mjs",
+    "./keyed": "./dist/runtime/lustre/lustre/element/keyed.mjs",
+    "./svg": "./dist/runtime/lustre/lustre/element/svg.mjs",
+    "./event": "./dist/runtime/lustre/lustre/event.mjs",
+    "./gleam/prelude": "./dist/runtime/prelude.mjs",
+    "./gleam/*": "./dist/runtime/gleam_stdlib/gleam/*.mjs",
     "./runtime/*": "./dist/runtime/*",
     "./styles.css": "./dist/meridian-ui.css",
     "./fonts/*": "./dist/fonts/*"

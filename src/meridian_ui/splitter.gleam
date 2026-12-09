@@ -13,6 +13,11 @@ pub fn clamp(value: Int, minimum: Int, maximum: Int) -> Int {
 }
 
 /// Controlled two-pane sizing. The caller commits `on_change` percentages.
+/// Add to the splitter's attrs to draw a visible grip on the divider.
+pub fn grip() -> Attribute(msg) {
+  a.data("grip", "true")
+}
+
 pub fn view(
   id: String,
   label: String,
@@ -82,7 +87,7 @@ pub fn view(
               |> decode.map(on_change),
           ),
         ],
-        [],
+        [h.span([a.class("meridian-splitter-grip"), a.aria_hidden(True)], [])],
       ),
       h.div(
         [

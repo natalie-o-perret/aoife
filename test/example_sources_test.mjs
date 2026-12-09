@@ -43,10 +43,7 @@ test("compiled examples become readable script and ClojureScript", async () => {
     script,
     /import \* as badge from "@meridian-ui\/core\/components\/badge";/,
   );
-  assert.match(
-    script,
-    /import \{ Pick \} from ".*\/catalogue\/feedback\.mjs";/,
-  );
+  assert.match(script, /import \{ Pick \} from "\.\/catalogue\/feedback";/);
   assert.match(script, /^function tone\(model\)/m);
   assert.match(script, /list\(\[h\.text\("a"\)\]\)/);
   assert.match(script, /\(var0\) => new Pick\(var0\)/);

@@ -479,6 +479,15 @@ These infrastructure glyphs are Meridian illustrations, not official service log
 Icon data lives in `priv/icons/`, grouped by domain. Run `npm run build:icons` after
 editing it. The generated flat `Icon` API and existing glyph order stay stable.
 
+For anything else, `meridian_ui/icon_pack` adds about 6,900 Tabler line icons and
+3,100 colour Fluent emoji by name: `icon_pack.view(icon_pack.Tabler, "rocket", [])`
+or `icon_pack.labelled(icon_pack.Emoji, "cat", "Cat", [])`. Link
+`icon-packs/tabler.css` or `icon-packs/emoji.css` from `priv/` beside the main
+stylesheet. Each icon is its own SVG file, so a page only downloads the icons it
+shows. Line icons follow the text colour. `npm run build:icon-packs` regenerates
+them from the pinned Iconify packages, and `priv/icon-packs/NOTICES.md` keeps the
+MIT notices.
+
 Set `data-style` on the themed root to `rounded`, `square`, `playful` or `fantasy`.
 Rounded is the default. Controls, panels and icons share the preset.
 Button variants, grouped action buttons, chip remove buttons and the catalogue's

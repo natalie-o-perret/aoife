@@ -3,6 +3,7 @@
 check: format-check
 	gleam format --check src test examples/catalogue/src
 	npm run check:icons
+	npm run check:icon-packs
 	gleam check
 	gleam test
 	node --test test/*_test.mjs

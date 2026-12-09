@@ -107,8 +107,9 @@
   box-sizing: border-box;
   font-family: var(--font, "Manrope", ui-sans-serif, system-ui, sans-serif);
   font-size: 14px;
+  /* Manrope's thin regular weight breaks up on low-DPI screens, so body text uses 500. */
+  font-weight: 500;
   line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
   color: var(--ink);
 
   * {
@@ -131,7 +132,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   button,
-  select {
+  select,
+  input[type="search"]::-webkit-search-cancel-button {
     cursor: pointer;
   }
   button,
@@ -710,6 +712,23 @@
     accent-color: var(--accent);
     cursor: pointer;
   }
+  /* Pack icons are masks over the text colour, or images for colour emoji.
+     Each pack stylesheet supplies the image per icon. */
+  .meridian-pack-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    vertical-align: -0.25em;
+    background: currentColor;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    forced-color-adjust: none;
+  }
+  .meridian-pack-icon[data-colour] {
+    background: transparent center / contain no-repeat;
+  }
   .meridian-slider-field {
     position: relative;
     display: block;
@@ -885,8 +904,9 @@
     background: transparent;
     overflow-wrap: anywhere;
   }
+  /* Only the underline marks the tab, so its ends stay square. */
   .meridian-tab[aria-selected="true"] {
-    border-color: var(--accent);
+    border-block-end-color: var(--accent);
     border-block-end-width: 3px;
     color: var(--accent);
     background: var(--accent-soft);
@@ -994,6 +1014,40 @@
   }
   .meridian-splitter-handle:is(:hover, :focus-visible)::after {
     background: var(--accent);
+  }
+  .meridian-splitter-grip {
+    display: none;
+  }
+  /* Optional grip: a dotted pill over the divider that's easy to find and grab. */
+  .meridian-splitter[data-grip="true"]
+    > .meridian-splitter-handle
+    > .meridian-splitter-grip {
+    position: absolute;
+    display: block;
+    inline-size: 10px;
+    block-size: 36px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background:
+      radial-gradient(circle, var(--muted) 1.2px, transparent 1.6px) center /
+        4px 6px repeat-y,
+      var(--panel);
+    box-shadow: var(--shadow);
+    transition: border-color 120ms;
+  }
+  .meridian-splitter[data-orientation="vertical"][data-grip="true"]
+    > .meridian-splitter-handle
+    > .meridian-splitter-grip {
+    inline-size: 36px;
+    block-size: 10px;
+    background:
+      radial-gradient(circle, var(--muted) 1.2px, transparent 1.6px) center /
+        6px 4px repeat-x,
+      var(--panel);
+  }
+  .meridian-splitter-handle:is(:hover, :focus-visible)
+    > .meridian-splitter-grip {
+    border-color: var(--accent);
   }
   .meridian-splitter-handle[aria-disabled="true"] {
     opacity: 0.5;
@@ -1207,6 +1261,11 @@
     opacity: 0.35;
     cursor: not-allowed;
   }
+  /* Unavailable days don't react to hover, or they'd fade into unreadable accent. */
+  .meridian-picker-popup [aria-disabled="true"]:hover {
+    color: inherit;
+    background: transparent;
+  }
   .meridian-picker-calendar [aria-current="date"] {
     border-color: var(--accent);
   }
@@ -1214,6 +1273,14 @@
   .meridian-picker-months [aria-pressed="true"] {
     color: var(--on-accent);
     background: var(--accent);
+  }
+  /* Hover darkens chosen days instead of swapping in the pale hover fill. */
+  .meridian-picker-calendar
+    [aria-selected="true"]
+    > button:hover:not(:disabled),
+  .meridian-picker-months [aria-pressed="true"]:hover:not(:disabled) {
+    color: var(--on-accent);
+    background: color-mix(in srgb, var(--accent) 85%, var(--ink));
   }
   .meridian-picker-months {
     display: grid;
@@ -4188,6 +4255,8 @@
     text-transform: uppercase;
   }
   .drawer-panel nav {
+    display: grid;
+    gap: 4px;
     padding-inline: 8px;
   }
   .drawer-panel nav :is(a, button) {

@@ -4,6 +4,7 @@ import gleam/int
 import gleam/list
 import gleam/string
 import lustre/attribute as a
+import lustre/effect
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
@@ -18,6 +19,7 @@ import meridian_ui/file_upload
 import meridian_ui/focus_trap
 import meridian_ui/gallery
 import meridian_ui/icon
+import meridian_ui/icon_pack
 import meridian_ui/inplace
 import meridian_ui/message
 import meridian_ui/meter_group
@@ -41,6 +43,7 @@ pub type Model {
     terminal: terminal.Model,
     files: List(file_upload.File),
     errors: List(String),
+    pack_names: #(String, List(String)),
     props: common.Properties,
   )
 }
@@ -58,6 +61,7 @@ pub type Msg {
   Terminal(terminal.Action)
   Files(file_upload.Selection)
   Properties(common.Properties)
+  PackNames(String, List(String))
 }
 
 pub fn start(component: String) {
@@ -65,7 +69,7 @@ pub fn start(component: String) {
 }
 
 pub fn example(component: String) {
-  common.define(
+  common.define_with_effect(
     Model(
       False,
       "Project Meridian",
@@ -77,9 +81,10 @@ pub fn example(component: String) {
       terminal.Model("", [], [], -1),
       [],
       [],
+      #("", []),
       dict.new(),
     ),
-    update,
+    fn(model, msg) { #(update(model, msg), pack_names(model, msg)) },
     Properties,
     fn(model) {
       case component {
@@ -108,8 +113,38 @@ pub fn example(component: String) {
   )
 }
 
+// Exhaustive packs only fetch their name index when the icons page picks one.
+fn pack_names(model: Model, msg: Msg) -> effect.Effect(Msg) {
+  case msg {
+    Properties(props) -> {
+      let pack =
+        common.property(props, "pack", common.property(model.props, "pack", ""))
+      case
+        { pack == "tabler" || pack == "emoji" } && pack != model.pack_names.0
+      {
+        True ->
+          effect.from(fn(dispatch) {
+            load(
+              "./icon-packs/" <> pack <> ".txt",
+              fn(text) {
+                dispatch(PackNames(pack, string.split(string.trim(text), "\n")))
+              },
+              fn() { Nil },
+            )
+          })
+        False -> effect.none()
+      }
+    }
+    _ -> effect.none()
+  }
+}
+
+@external(javascript, "../catalogue_docs_ffi.mjs", "load")
+fn load(path: String, loaded: fn(String) -> Nil, failed: fn() -> Nil) -> Nil
+
 fn update(model: Model, msg: Msg) -> Model {
   case msg {
+    PackNames(pack, names) -> Model(..model, pack_names: #(pack, names))
     Properties(props) ->
       Model(
         ..model,
@@ -250,6 +285,64 @@ pub fn animate_on_scroll_example(model: Model) -> Element(Msg) {
 }
 
 pub fn icons_example(model: Model) -> Element(Msg) {
+  case common.property(model.props, "pack", "meridian") {
+    "tabler" -> pack_icons(model, icon_pack.Tabler, "tabler")
+    "emoji" -> pack_icons(model, icon_pack.Emoji, "emoji")
+    _ -> curated_icons(model)
+  }
+}
+
+fn icon_size(model: Model) -> List(a.Attribute(Msg)) {
+  let size = int.to_string(common.number(model.props, "size", 32)) <> "px"
+  [
+    a.style("color", case common.property(model.props, "colour", "accent") {
+      "ink" -> "var(--ink)"
+      "muted" -> "var(--muted)"
+      _ -> "var(--accent)"
+    }),
+    a.style("inline-size", size),
+    a.style("block-size", size),
+  ]
+}
+
+fn pack_icons(model: Model, pack: icon_pack.Pack, id: String) -> Element(Msg) {
+  let query = common.property(model.props, "query", "") |> string.lowercase
+  let #(loaded, names) = model.pack_names
+  let matches = list.filter(names, string.contains(_, query))
+  // shortcut: shows the first 240 matches, add paging if people browse whole packs.
+  let shown = list.take(matches, 240)
+  common.stack([
+    h.p([a.role("status")], [
+      h.text(case loaded == id {
+        False -> "Loading the icon pack..."
+        True ->
+          int.to_string(list.length(shown))
+          <> " of "
+          <> int.to_string(list.length(matches))
+          <> " matches, "
+          <> int.to_string(list.length(names))
+          <> " icons in the pack"
+      }),
+    ]),
+    h.div(
+      [a.class("demo-icon-grid")],
+      list.map(
+        case loaded == id {
+          True -> shown
+          False -> []
+        },
+        fn(name) {
+          h.div([], [
+            icon_pack.view(pack, name, icon_size(model)),
+            h.span([], [h.text(name)]),
+          ])
+        },
+      ),
+    ),
+  ])
+}
+
+fn curated_icons(model: Model) -> Element(Msg) {
   let query = common.property(model.props, "query", "") |> string.lowercase
   let category = common.property(model.props, "category", "all")
   let icons =
@@ -287,22 +380,7 @@ pub fn icons_example(model: Model) -> Element(Msg) {
                   value -> value
                 },
               ),
-              a.style(
-                "color",
-                case common.property(model.props, "colour", "accent") {
-                  "ink" -> "var(--ink)"
-                  "muted" -> "var(--muted)"
-                  _ -> "var(--accent)"
-                },
-              ),
-              a.style(
-                "inline-size",
-                int.to_string(common.number(model.props, "size", 32)) <> "px",
-              ),
-              a.style(
-                "block-size",
-                int.to_string(common.number(model.props, "size", 32)) <> "px",
-              ),
+              ..icon_size(model)
             ],
           ),
           h.span([], [h.text(icon.name(glyph))]),

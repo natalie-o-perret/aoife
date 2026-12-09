@@ -180,6 +180,14 @@ try {
       ),
     );
   }
+  // Pack stylesheets map icon names to their lazily loaded SVG files.
+  if (id === "icons")
+    for (const pack of ["tabler", "emoji"]) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = `./icon-packs/${pack}.css`;
+      document.head.append(link);
+    }
   if (id === "inputmask") {
     const { mount } =
       await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/mask_ffi.mjs");

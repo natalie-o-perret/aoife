@@ -100,16 +100,16 @@ export class Counter {
 /** How an application starts this example with its framework host. */
 export function mountSnippet(entry, technology) {
   const file = hostFile(technology).split("/").at(-1);
-  const module = `meridian_catalogue/catalogue/${entry.family}.mjs`;
+  const module = `./catalogue/${entry.family}`;
   if (technology === "reagent")
     return `(ns app.core
-  (:require ["./build/dev/javascript/${module}" :as ${entry.family}]
+  (:require ["${module}" :as ${entry.family}]
             [meridian-catalogue.reagent :as catalogue]))
 
 (def dispose
   (catalogue/start (js/document.getElementById "app")
                    (${entry.family}/example "${entry.id}")))`;
-  return `import { example } from "./build/dev/javascript/${module}";
+  return `import { example } from "${module}";
 import { start } from "./${file.replace(/\.\w+$/, "")}";
 
 const dispose = ${technology === "angular" ? "await " : ""}start(
