@@ -1,0 +1,7 @@
+{:paths ["src"]
+ :deps {reagent/reagent {:mvn/version "1.3.0"}}
+ :aliases
+ {:dev {:extra-paths ["test"]
+        :extra-deps {thheller/shadow-cljs {:mvn/version "3.6.0"}
+                     meridian-ui/reagent-example {:local/root "../../examples/adapters/reagent"}}}
+  :reagent2 {:override-deps {reagent/reagent {:mvn/version "2.0.1"}}}}}
