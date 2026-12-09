@@ -1111,6 +1111,13 @@
     padding: 16px;
     border-block-end: 1px solid var(--border);
   }
+  @media (min-width: 801px) and (pointer: fine) {
+    .meridian-dialog:not(.meridian-drawer) > .meridian-dialog-header {
+      cursor: move;
+      user-select: none;
+      touch-action: none;
+    }
+  }
   .meridian-dialog-header > h2 {
     flex: 1;
     min-inline-size: 0;
@@ -4269,11 +4276,16 @@
     padding-inline: calc(var(--drawer-text) - 9px);
     border-radius: var(--radius-small, 8px);
   }
-  .drawer-panel nav :is(a, button):not(:hover, [aria-current="page"]) {
+  /* Hover is a light tint, the current page a full fill in bold. */
+  .drawer-panel nav :is(a, button):not([aria-current="page"]) {
     background: transparent;
+  }
+  .drawer-panel nav :is(a, button):not([aria-current="page"]):hover {
+    background: color-mix(in srgb, var(--accent-soft) 50%, transparent);
   }
   .drawer-panel nav [aria-current="page"] {
     background: var(--accent-soft);
+    font-weight: 750;
   }
   main {
     grid-area: main;

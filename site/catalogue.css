@@ -147,7 +147,10 @@ body.docs {
   color: var(--accent);
 }
 .docs-nav-link:hover,
-.docs-start-link:hover,
+.docs-start-link:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 50%, transparent);
+}
 .docs-nav-link[aria-current],
 .docs-start-link[aria-current] {
   color: var(--accent);
@@ -361,11 +364,14 @@ body.docs {
   gap: 8px;
   min-inline-size: 0;
 }
+/* The checkbox sits right before its own label, so each pair reads as one. */
 .docs-controls > label:has(> .selection-checkbox) {
   cursor: pointer;
   display: flex;
+  flex-direction: row-reverse;
+  gap: 10px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   min-block-size: 36px;
 }
 .docs-example-selector {

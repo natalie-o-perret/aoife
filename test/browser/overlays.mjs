@@ -14,6 +14,22 @@ export async function overlays(page, scenario) {
     exact: true,
   });
   await expect(input).toBeFocused();
+  if (scenario.width > 800) {
+    // Desktop dialogs move with their header, and stay on screen.
+    const header = modal.locator(":scope > .meridian-dialog-header");
+    const before = await modal.boundingBox();
+    // Grab the title: the close button sits at the start in RTL.
+    const grip = await header.locator("h2").boundingBox();
+    const [x, y] = [grip.x + grip.width / 2, grip.y + grip.height / 2];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, y + 40, { steps: 6 });
+    await page.mouse.up();
+    const after = await modal.boundingBox();
+    assert.ok(Math.abs(after.x - before.x - 60) <= 1, "dialog moves sideways");
+    assert.ok(Math.abs(after.y - before.y - 40) <= 1, "dialog moves down");
+    await input.focus();
+  }
   await input.fill("Retained é <项目>");
   const date = modal.getByLabel("Project date", { exact: true });
   await date.click();
