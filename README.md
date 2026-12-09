@@ -8,8 +8,10 @@ or [see the original dashboard](https://natalie-o-perret.github.io/spa-dashboard
 The APIs are experimental. The Gleam and npm packages are not published yet.
 
 The library includes 97 core entries, four advanced widgets, FilterService,
-FormValidation, CodeBlock and Icons. Components share Meridian's design and native browser semantics, with
-optional open-source engines for richer widgets.
+FormValidation, CodeBlock and Icons, plus about 10,000 pack icons. Components share
+Meridian's design and native browser semantics, with optional open-source engines
+for richer widgets. Every catalogue entry runs in Lustre, vanilla JavaScript,
+React, Reagent, Vue and Angular.
 [Component catalogue](COMPONENTS.md) lists their APIs and limits.
 
 No Tailwind, remote fonts or icon assets are required. Applications use Lustre and
@@ -22,20 +24,26 @@ installs. See [engine licence notices](src/meridian_ui/internal/vendor/LICENCES.
 Everything lives in this repository. `priv/meridian-ui.css` and the existing vanilla
 JavaScript are the shared foundation, not separate framework-specific themes.
 
-| Integration        | Package or source                                  | Coverage                                                                  |
+| Integration        | Package or source                                  | Native components                                                         |
 | ------------------ | -------------------------------------------------- | ------------------------------------------------------------------------- |
-| Lustre 5.7         | Root Gleam package                                 | Full existing catalogue                                                   |
+| Lustre 5.7         | Root Gleam package                                 | Full catalogue                                                            |
 | Vanilla JavaScript | `@meridian-ui/core` and `@meridian-ui/core/legacy` | Shared helpers and existing DOM interactions                              |
 | React 18           | `@meridian-ui/react`                               | Root, Button, Input, Textarea, Select, Card, Badge, Message, Dialog, Tabs |
 | Reagent 1.3 / 2.0  | `adapters/reagent`                                 | Hiccup wrappers around the React components                               |
 | Vue 3.5            | `@meridian-ui/vue`                                 | Same initial components as React                                          |
 | Angular 21         | `@meridian-ui/angular`                             | Native-control directives, Dialog and Tabs                                |
 
-The new adapters own their DOM through their framework. State, form values and
-networking stay in the application. They do not run the legacy DOM enhancer over
-framework-owned elements. Additional catalogue widgets are not wrapped yet.
-An explicit shared-tree `View` boundary exposes canonical builders without taking
-over framework-owned children. See [shared component trees](docs/frameworks.md#shared-component-trees).
+Every adapter also has `View`, a shared-tree boundary that renders any of the 105
+catalogue components from `@meridian-ui/core/components/*` builders. The framework
+owns state and lifecycle, and Meridian owns the DOM inside the view. Gleam effects
+run through `runEffect`. The catalogue's technology selector shows each example
+running this way, with its code, host and mount snippet in that language. See
+[shared component trees](docs/frameworks.md#shared-component-trees) and
+[catalogue in every framework](docs/frameworks.md#catalogue-in-every-framework).
+
+The native adapters own their DOM through their framework. State, form values and
+networking stay in the application. Never run the legacy DOM enhancer over
+framework-owned elements.
 
 See [framework setup and local packages](docs/frameworks.md), the adapter READMEs,
 and the runnable examples in `examples/adapters/`.
