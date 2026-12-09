@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { chromium, firefox, webkit } from "playwright";
+import { expect } from "playwright/test";
 import { serve } from "../browser/server.mjs";
 
 const server = await serve("examples/adapters/dist");
@@ -72,13 +73,15 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           );
           await page.keyboard.press("Escape");
           await dialog.waitFor({ state: "hidden" });
-          assert.equal(
-            await page
-              .locator("dialog.meridian-dialog")
-              .evaluate((el) => el.style.translate),
-            "",
-            `${adapter}: closing resets the offset`,
-          );
+          await expect
+            .poll(
+              () =>
+                page
+                  .locator("dialog.meridian-dialog")
+                  .evaluate((el) => el.style.translate),
+              { message: `${adapter}: closing resets the offset` },
+            )
+            .toBe("");
         }
         const show = page.getByRole("checkbox", {
           name: "Show widgets",

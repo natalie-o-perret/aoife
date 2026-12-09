@@ -56,6 +56,10 @@ const treeAppearance = [
   flag("lines", "Dashed tree lines", true),
   flag("boxed", "Boxed +/- toggles", true),
   flag("animate", "Expand/collapse animation", true),
+  choice("toggleGlyphs", "Toggle glyphs", "signs", ["signs", "arrows"]),
+  number("toggleBoxSize", "Toggle box size (px)", 16, 8, 24, 12),
+  number("toggleBorder", "Toggle border width (px)", 1, 0, 3, 2),
+  flag("toggleAccent", "Accent-coloured toggles"),
 ];
 const zone = () =>
   choice("zone", "Time zone", "disabled", [
@@ -610,6 +614,7 @@ const definitions = {
   ],
   filetree: [
     label("Project files"),
+    flag("fileTypeIcons", "Custom file-type icons"),
     flag("multiple", "Multiple selection"),
     flag("empty", "Empty tree"),
     flag("expanded", "Expanded folders", true),
@@ -821,6 +826,25 @@ const definitions = {
       "Document text",
       "Make room for your next idea.",
       "Write your own project notes.",
+    ),
+  ],
+  codeeditor: [
+    choice("language", "Language", "typescript", [
+      "typescript",
+      "javascript",
+      "json",
+      "clojure",
+      "plaintext",
+    ]),
+    flag("readonly", "Read-only"),
+    flag("lineNumbers", "Line numbers", true),
+    flag("wordWrap", "Word wrap"),
+    flag("minimap", "Minimap"),
+    text(
+      "value",
+      "Code",
+      'const greeting = "Hello, Meridian";\nconsole.log(greeting);\n',
+      '{"project":"Meridian","ready":true}',
     ),
   ],
   codeblock: [

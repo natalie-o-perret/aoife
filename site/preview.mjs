@@ -208,6 +208,11 @@ try {
       await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/editor_ffi.mjs");
     disposers.push(mount("project-notes"));
   }
+  if (id === "codeeditor") {
+    const { mount } =
+      await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/code_editor_ffi.mjs");
+    disposers.push(mount("project-code"));
+  }
   const root = document.getElementById("demo-root");
   // The layout example toggles its own theme. Its colours depend on the panel.
   const layoutThemes = new MutationObserver((records) => {
