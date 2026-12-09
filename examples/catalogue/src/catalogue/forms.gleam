@@ -76,7 +76,11 @@ pub type Msg {
 }
 
 pub fn start(component: String) {
-  common.start(
+  common.start_example(example(component))
+}
+
+pub fn example(component: String) {
+  common.define(
     Model(
       case component {
         "datepicker" -> "2026-11-05"

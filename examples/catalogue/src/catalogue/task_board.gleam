@@ -24,8 +24,12 @@ pub type Msg {
   Add
 }
 
-pub fn start(_component: String) {
-  common.start(
+pub fn start(component: String) {
+  common.start_example(example(component))
+}
+
+pub fn example(_component: String) {
+  common.define(
     Model(
       [
         task_board.Column("todo", "To do", [

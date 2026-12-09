@@ -3,6 +3,45 @@ import { watchSystemTheme } from "./theme_ffi.mjs";
 import { setupWidgets } from "./widgets_ffi.mjs";
 
 const mounted = new WeakMap();
+// Attributes that change widget behaviour. Widgets also write other attributes,
+// so watching everything would wake them on their own writes.
+export const widgetAttributes = [
+  "aria-selected",
+  "hidden",
+  "inert",
+  "disabled",
+  "selected",
+  "multiple",
+  "size",
+  "label",
+  "data-meridian-keys",
+  "data-open",
+  "data-meridian-trap",
+  "data-meridian-block",
+  "data-meridian-inplace",
+  "data-value",
+  "data-context-x",
+  "data-context-y",
+  "data-timeout",
+  "data-code-source",
+  "data-language",
+  "data-meridian-autocomplete",
+  "data-meridian-page",
+  "data-tree-animate",
+  "min",
+  "max",
+  "step",
+  "required",
+  "readonly",
+  "type",
+  "value",
+  "data-meridian-picker",
+  "data-meridian-picker-range",
+  "data-meridian-range",
+  "alpha",
+  "colorspace",
+  "open",
+];
 const controls = (root) =>
   [
     ...root.querySelectorAll(
@@ -39,29 +78,8 @@ export function isMobile() {
   return matchMedia("(max-width: 800px)").matches;
 }
 
-export function mountResponsive(id, onSystemTheme, onViewport) {
-  return mount(id, onSystemTheme, () => {}, onViewport);
-}
-
-export function mount(id, onSystemTheme, onDesktop, onViewport) {
-  const root = document.getElementById(id);
-  if (!root) throw new Error(`Meridian UI root not found: ${id}`);
-  mounted.get(root)?.();
-  const view = root.ownerDocument.defaultView;
-  const controller = new view.AbortController();
-  const { signal } = controller;
-  const removeTooltips = setupTooltips(root, signal);
-  const stopTheme = watchSystemTheme(onSystemTheme, view);
-  const syncWidgets = setupWidgets(root, signal);
-  const mobile = view.matchMedia?.("(max-width: 800px)");
-  mobile?.addEventListener(
-    "change",
-    (event) => {
-      onViewport?.(event.matches);
-      if (!event.matches) onDesktop();
-    },
-    { signal },
-  );
+// Keep Tab inside the open mobile menu of a shell or app layout root.
+function trapMenu(root, mobile, signal) {
   root.addEventListener(
     "keydown",
     (event) => {
@@ -89,6 +107,46 @@ export function mount(id, onSystemTheme, onDesktop, onViewport) {
     },
     { signal },
   );
+}
+
+/** Report mobile viewport changes and trap the mobile menu without the full enhancer. */
+export function watchViewport(id, onViewport) {
+  const root = document.getElementById(id);
+  if (!root) throw new Error(`Meridian UI root not found: ${id}`);
+  const view = root.ownerDocument.defaultView;
+  const controller = new view.AbortController();
+  const mobile = view.matchMedia("(max-width: 800px)");
+  mobile.addEventListener("change", (event) => onViewport(event.matches), {
+    signal: controller.signal,
+  });
+  trapMenu(root, mobile, controller.signal);
+  return () => controller.abort();
+}
+
+export function mountResponsive(id, onSystemTheme, onViewport) {
+  return mount(id, onSystemTheme, () => {}, onViewport);
+}
+
+export function mount(id, onSystemTheme, onDesktop, onViewport) {
+  const root = document.getElementById(id);
+  if (!root) throw new Error(`Meridian UI root not found: ${id}`);
+  mounted.get(root)?.();
+  const view = root.ownerDocument.defaultView;
+  const controller = new view.AbortController();
+  const { signal } = controller;
+  const removeTooltips = setupTooltips(root, signal);
+  const stopTheme = watchSystemTheme(onSystemTheme, view);
+  const syncWidgets = setupWidgets(root, signal);
+  const mobile = view.matchMedia?.("(max-width: 800px)");
+  mobile?.addEventListener(
+    "change",
+    (event) => {
+      onViewport?.(event.matches);
+      if (!event.matches) onDesktop();
+    },
+    { signal },
+  );
+  trapMenu(root, mobile, signal);
   // Lustre applications have no unmount effect, so also dispose removed roots.
   const observer = new view.MutationObserver((records) => {
     if (!root.isConnected) dispose();
@@ -99,43 +157,7 @@ export function mount(id, onSystemTheme, onDesktop, onViewport) {
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: [
-      "aria-selected",
-      "hidden",
-      "inert",
-      "disabled",
-      "selected",
-      "multiple",
-      "size",
-      "label",
-      "data-meridian-keys",
-      "data-open",
-      "data-meridian-trap",
-      "data-meridian-block",
-      "data-meridian-inplace",
-      "data-value",
-      "data-context-x",
-      "data-context-y",
-      "data-timeout",
-      "data-code-source",
-      "data-language",
-      "data-meridian-autocomplete",
-      "data-meridian-page",
-      "data-tree-animate",
-      "min",
-      "max",
-      "step",
-      "required",
-      "readonly",
-      "type",
-      "value",
-      "data-meridian-picker",
-      "data-meridian-picker-range",
-      "data-meridian-range",
-      "alpha",
-      "colorspace",
-      "open",
-    ],
+    attributeFilter: widgetAttributes,
   });
   function dispose() {
     if (signal.aborted) return;

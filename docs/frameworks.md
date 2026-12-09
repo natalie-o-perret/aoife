@@ -6,7 +6,7 @@ Reagent source live alongside it in this repository.
 
 ## Build local npm packages
 
-Use the Node version from `.nvmrc`. From the repository root:
+Use the Node version from `.nvmrc` and Gleam 1.19.2 or newer. From the repository root:
 
 ```sh
 npm ci --ignore-scripts
@@ -78,6 +78,63 @@ const dispose = mount(
 See `examples/adapters/vanilla/` for the markup and caller-owned updates. Never
 mount the legacy enhancer over React, Vue, Angular or Reagent-owned children.
 
+## Shared component trees
+
+Each adapter also exposes `View` for canonical component trees. The framework owns
+an empty host and application state. Meridian owns the host's descendants and
+their interactions. This is an explicit DOM boundary, not a second set of native
+framework components. Do not pass framework children into it or mount the legacy
+enhancer over it. Include a `.meridian-ui` root inside the tree for widget behaviour.
+
+```tsx
+import { useState } from "react";
+import { View } from "@meridian-ui/react";
+import { list, node, properties, text } from "@meridian-ui/core/data";
+import { primary } from "@meridian-ui/core/components/button";
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+  const tree = node<number>("section", { className: "meridian-ui" }, [
+    primary(
+      properties({ onClick: () => count + 1 }),
+      list([text(String(count))]),
+    ),
+  ]);
+  return <View tree={tree} onMessage={setCount} />;
+}
+```
+
+Builders retain Gleam's argument order. Use `list`, `Some` and `none` from
+`@meridian-ui/core/data` for canonical values. Declarations come from the compiler.
+Event callbacks receive the browser event and return a message for caller state.
+
+- Vue: supply `tree` and handle `message`. Use `shallowRef` for compiled values.
+- Angular: import `View`, then use
+  `<meridian-view [tree]="tree()" (message)="changed($event)" />`.
+- Reagent: use `[ui/view {:tree tree :on-message changed}]` with JavaScript trees.
+- Vanilla: `mountView(host, tree, onMessage)` from `@meridian-ui/core/view` returns
+  `update(tree)` and `dispose()`. The host must be empty and unowned.
+
+The caller handles business logic. Gleam `update` functions return Lustre effects:
+pass them to `runEffect(effect, dispatch, root)` from `@meridian-ui/core/view`.
+Paint effects run after the next frame. Unmounting disposes the renderer and widget
+resources. `View` renders an empty host during SSR. Use native adapters when
+server-rendered component markup is needed.
+
+## Catalogue in every framework
+
+The catalogue's technology selector runs every example through a small host in
+`examples/catalogue/hosts/`. Each host keeps the example model in its framework:
+a closure for vanilla JavaScript, React state, a Vue `shallowRef`, an Angular
+signal or a Reagent atom. The page shows that host, how to mount it and the
+example view in the selected language.
+
+Example views come from the compiled Gleam definitions. The site build rewrites
+that JavaScript into readable script and ClojureScript, so they can't drift from
+the running example. A Gleam construct the translator doesn't know fails the build.
+`npm run test:site:technologies` checks that each host renders the same DOM as
+Lustre, before and after a preset, for all 105 entries.
+
 ## Run and verify the examples
 
 ```sh
@@ -85,9 +142,13 @@ npm run build:adapter-examples
 npm run serve:adapters
 npm run test:adapters
 npm run test:adapters:browser
+npm run test:views:browser
+npm run build:site
+npm run test:catalogue-views
+npm run test:site:technologies
 ```
 
-Reagent example builds need Java 21 and Clojure CLI 1.12.5.1664. The other builds only need Node. The browser
+Reagent and catalogue builds need Java 21 and Clojure CLI 1.12.5.1664. The other builds only need Node. The browser
 suite needs Playwright's Chromium, Firefox and WebKit. `BROWSER=chromium` and
 `ADAPTER=react` select a focused run after building the gallery.
 

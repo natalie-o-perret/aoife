@@ -10,8 +10,21 @@ import * as React from "@meridian-ui/react";
 import * as Vue from "@meridian-ui/vue";
 import { nextTab } from "@meridian-ui/core";
 import { mount } from "@meridian-ui/core/legacy";
+import { mountView } from "@meridian-ui/core/view";
+import { list, properties, text } from "@meridian-ui/core/data";
+import { primary } from "@meridian-ui/core/components/button";
+import { to_string } from "@meridian-ui/core/runtime/lustre/lustre/element.mjs";
 
 assert.equal(typeof mount, "function");
+assert.equal(typeof mountView, "function");
+const tree = primary(properties({}), list([text("Shared")]));
+assert.match(to_string(tree), /primary-button/);
+assert.match(to_string(tree), />Shared<\/button>/);
+assert.equal(
+  renderToString(createElement(React.View, { tree, onMessage() {} })),
+  "<div></div>",
+);
+assert.equal(await renderVue(h(Vue.View, { tree })), "<div></div>");
 assert.equal(
   nextTab([{ value: "one" }, { value: "two" }], "one", "ArrowRight"),
   "two",
@@ -34,6 +47,7 @@ for (const adapter of [React, Vue])
     "Message",
     "Dialog",
     "Tabs",
+    "View",
   ])
     assert.ok(adapter[name], `${name} is exported`);
 const react = renderToString(

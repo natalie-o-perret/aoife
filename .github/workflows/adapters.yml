@@ -19,20 +19,13 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-      - name: Set up Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: ./.github/actions/setup-clojure
+      - name: Set up Gleam and Erlang
+        uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
-          distribution: temurin
-          java-version: "21"
-      - name: Set up Clojure CLI
-        uses: DeLaGuardo/setup-clojure@6d46099eae24853c33c0482f2bb54edf4f1a4c74 # 13.7.0
-        with:
-          cli: 1.12.5.1664
-      - name: Cache ClojureScript dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-reagent-${{ hashFiles('package-lock.json', 'adapters/reagent/deps.edn', 'examples/adapters/reagent/*.edn') }}
+          gleam-version: "1.19.2"
+          otp-version: "29.1.2"
+          rebar3-version: "3.28.0"
       - run: npm ci --ignore-scripts
       - run: npm run build:adapter-examples
       - name: Share the built examples
@@ -46,6 +39,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      BROWSER: ${{ matrix.browser }}
     strategy:
       fail-fast: false
       matrix:
@@ -65,5 +60,14 @@ jobs:
           path: examples/adapters/dist
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run test:adapters:browser
-        env:
-          BROWSER: ${{ matrix.browser }}
+      - name: Set up Gleam and Erlang
+        uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          gleam-version: "1.19.2"
+          otp-version: "29.1.2"
+          rebar3-version: "3.28.0"
+      - uses: ./.github/actions/setup-clojure
+      - run: npm run build:site
+      - run: npm run test:views:browser
+      - run: npm run test:catalogue-views
+      - run: npm run test:site:technologies

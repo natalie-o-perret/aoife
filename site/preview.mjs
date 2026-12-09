@@ -1,14 +1,28 @@
 import {
   mount,
   mountResponsive,
+  watchViewport,
 } from "../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
 import { validateProperties } from "./catalogue-properties.mjs";
 import { responsiveFrames } from "./preview-frames.mjs";
 import { applyPalette, validColour, validPrimary } from "./palette.mjs";
 import { applySurface } from "./surface-palette.mjs";
+import { validTechnology } from "./technologies.mjs";
+
+// Framework hosts own state and lifecycle. They stay lazy so Lustre previews load nothing extra.
+const hosts = {
+  vanilla: () => import("../examples/catalogue/hosts/vanilla.mjs"),
+  react: () => import("../examples/catalogue/hosts/react.tsx"),
+  reagent: () => import("../adapters/reagent/dist/catalogue/reagent.js"),
+  vue: () => import("../examples/catalogue/hosts/vue.ts"),
+  angular: () => import("../examples/catalogue/hosts/angular/main.ts"),
+};
 
 const parameters = new URLSearchParams(location.search);
 const id = parameters.get("component");
+const technology = validTechnology(parameters.get("tech"))
+  ? parameters.get("tech")
+  : "lustre";
 let theme = parameters.get("theme") === "dark" ? "dark" : "light";
 let direction = parameters.get("dir") === "rtl" ? "rtl" : "ltr";
 const styles = ["rounded", "square", "playful", "fantasy"];
@@ -109,6 +123,17 @@ addEventListener("message", (event) => {
       }),
     );
 });
+// Framework renderers commit after start returns, so wait for the example root.
+const rendered = () =>
+  new Promise((resolve, reject) => {
+    let frames = 0;
+    const check = () => {
+      if (document.getElementById("demo-root")) resolve();
+      else if (++frames > 300) reject(new Error("The example did not render."));
+      else requestAnimationFrame(check);
+    };
+    check();
+  });
 addEventListener("pagehide", (event) => {
   if (!event.persisted) for (const dispose of disposers) dispose();
 });
@@ -121,25 +146,31 @@ try {
   if (!entry) throw new Error("This example could not be found.");
   properties = entry.properties;
   document.title = `${entry.name} - Meridian UI example`;
+  document.documentElement.dataset.technology = technology;
   const module = await import(
     `../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue/${entry.family}.mjs`
   );
-  module.start(id);
+  if (technology === "lustre") module.start(id);
+  else {
+    const host = document.createElement("div");
+    document.getElementById("demo").replaceChildren(host);
+    const { start } = await hosts[technology]();
+    disposers.push(await start(host, module.example(id)));
+    await rendered();
+  }
   settings();
-  if (id === "applayout") {
-    disposers.push(
-      mountResponsive(
-        "layout-demo",
-        () => {},
-        (mobile) => {
-          document
-            .getElementById("layout-demo")
-            ?.dispatchEvent(
-              new CustomEvent("meridian-layout-viewport", { detail: mobile }),
-            );
-        },
-      ),
-    );
+  const viewport = (mobile) =>
+    document
+      .getElementById("layout-demo")
+      ?.dispatchEvent(
+        new CustomEvent("meridian-layout-viewport", { detail: mobile }),
+      );
+  // Framework views already own widgets and tooltips, so skip the whole-root enhancer.
+  if (technology !== "lustre") {
+    if (id === "applayout")
+      disposers.push(watchViewport("layout-demo", viewport));
+  } else if (id === "applayout") {
+    disposers.push(mountResponsive("layout-demo", () => {}, viewport));
   } else {
     disposers.push(
       mount(
@@ -170,6 +201,19 @@ try {
     disposers.push(mount("project-notes"));
   }
   const root = document.getElementById("demo-root");
+  // The layout example toggles its own theme. Its colours depend on the panel.
+  const layoutThemes = new MutationObserver((records) => {
+    for (const { target } of records)
+      if (target.matches(".app-layout")) {
+        applySurface(target, surface);
+        applyPalette(target, primary, secondary);
+      }
+  });
+  layoutThemes.observe(root, {
+    subtree: true,
+    attributeFilter: ["data-theme"],
+  });
+  disposers.push(() => layoutThemes.disconnect());
   let overlayOpen = false;
   let dialogOpen = false;
   const reportOverlay = () => {

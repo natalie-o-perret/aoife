@@ -34,6 +34,8 @@ JavaScript are the shared foundation, not separate framework-specific themes.
 The new adapters own their DOM through their framework. State, form values and
 networking stay in the application. They do not run the legacy DOM enhancer over
 framework-owned elements. Additional catalogue widgets are not wrapped yet.
+An explicit shared-tree `View` boundary exposes canonical builders without taking
+over framework-owned children. See [shared component trees](docs/frameworks.md#shared-component-trees).
 
 See [framework setup and local packages](docs/frameworks.md), the adapter READMEs,
 and the runnable examples in `examples/adapters/`.
@@ -615,8 +617,10 @@ state. Close the drawer on mobile navigation, and return focus with
 
 ### Component catalogue
 
-The GitHub Pages catalogue includes live examples and copyable Gleam source for
-all 105 entries. Its getting-started page covers the Git dependency, stylesheet,
+The GitHub Pages catalogue includes live examples and copyable source for all
+105 entries in Lustre, vanilla JavaScript, React, Reagent, Vue and Angular. The
+header's technology selector switches the preview, source, API types and setup
+guide. See [catalogue in every framework](docs/frameworks.md#catalogue-in-every-framework). Its getting-started page covers the Git dependency, stylesheet,
 themed root and interaction mount. Search the collapsible navigation, open a component's deep link,
 or cycle Light, Dark and System themes with the dashboard's icon control. RTL
 previews work independently. Preview and source sections collapse without losing
@@ -638,6 +642,9 @@ npm ci --ignore-scripts
 npm run build:site
 npm run serve:site
 ```
+
+The site build also compiles the Reagent host, so it needs Java 21 and the
+Clojure CLI.
 
 Open the local URL printed by the server. It uses the same repository subdirectory
 as GitHub Pages. The static output is in `dist/`. The inventory comes from

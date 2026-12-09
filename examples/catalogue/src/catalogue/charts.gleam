@@ -19,8 +19,12 @@ pub type Msg {
   Properties(common.Properties)
 }
 
-pub fn start(_component: String) {
-  common.start(
+pub fn start(component: String) {
+  common.start_example(example(component))
+}
+
+pub fn example(_component: String) {
+  common.define(
     Model("bar", "Choose a data point or open the data table.", dict.new()),
     update,
     Properties,

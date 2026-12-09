@@ -5,4 +5,5 @@ export { Card } from "./card.js";
 export { Badge, Message } from "./feedback.js";
 export { Dialog } from "./dialog.js";
 export { Tabs, type TabItem } from "./tabs.js";
+export { View } from "./view.js";
 export type { Appearance, Theme, Tone } from "@meridian-ui/core";

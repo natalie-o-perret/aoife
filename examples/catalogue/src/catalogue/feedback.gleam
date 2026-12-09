@@ -35,7 +35,11 @@ pub type Msg {
 }
 
 pub fn start(component: String) {
-  common.start(Model(0, True, 45, dict.new()), update, Properties, fn(model) {
+  common.start_example(example(component))
+}
+
+pub fn example(component: String) {
+  common.define(Model(0, True, 45, dict.new()), update, Properties, fn(model) {
     common.stack([
       case component {
         "button" -> button_example(model)

@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   argumentNames,
   moduleAPI,
+  typescriptName,
   typeName,
 } from "../scripts/catalogue-api.mjs";
 
@@ -27,6 +28,7 @@ test("API types come from the compiler and content/events remain distinct", () =
   };
   const element = {
     kind: "named",
+    package: "lustre",
     module: "lustre/vdom/vnode",
     name: "Element",
     parameters: [{ kind: "variable", id: 0 }],
@@ -52,5 +54,21 @@ test("API types come from the compiler and content/events remain distinct", () =
   assert.deepEqual(
     api.functions[0].arguments.map((arg) => arg.kind),
     ["event", "content"],
+  );
+  assert.equal(
+    api.functions[0].arguments[0].typescript,
+    "(arg0: string) => Data.Tree<T0>",
+  );
+  assert.equal(
+    typescriptName(
+      {
+        kind: "named",
+        module: "meridian_ui/size",
+        name: "Size",
+        parameters: [],
+      },
+      "meridian_ui/button",
+    ),
+    "size.Size",
   );
 });

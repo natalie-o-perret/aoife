@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Explore all Meridian UI components with live Gleam and Lustre examples, source code, light and dark themes and RTL previews."
+      content="Explore all Meridian UI components with live Lustre, vanilla JavaScript, React, Reagent, Vue and Angular examples, source code, light and dark themes and RTL previews."
     />
     <meta name="theme-color" content="#b41472" />
     <title>Meridian UI - Component catalogue</title>
@@ -25,25 +25,12 @@
         <img src="./assets/mark.svg" width="32" height="32" alt="" />
         <span>Meridian <span class="muted">UI</span></span>
       </a>
-      <span class="docs-header-note">
-        <svg
-          class="meridian-icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            d="m9 2 2 7 7 2-7 2-2 7-2-7-5-2 5-2Zm10 11 1 4 3 1-3 1-1 4-1-4-3-1 3-1Z"
-          />
-        </svg>
-        Gleam + Lustre
-      </span>
       <div class="docs-tools">
+        <select
+          id="technology"
+          class="docs-technology"
+          aria-label="Technology"
+        ></select>
         <button
           id="direction"
           class="button"

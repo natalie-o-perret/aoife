@@ -1,4 +1,12 @@
 import assert from "node:assert/strict";
+import { identifier, reference } from "./element-type-reference.mjs";
+
+// TypeScript names for the docs, with sibling module imports shortened to `module.Type`.
+export const typescriptName = (type, current) =>
+  reference(type, current).replace(
+    /import\("[./]*(?:[\w]+\/)*(\w+)\.js"\)\./g,
+    "$1.",
+  );
 
 export function typeName(type) {
   if (type.kind === "variable") return `a${type.id}`;
@@ -40,7 +48,7 @@ export function argumentNames(source, name) {
   throw new Error(`Unclosed public function: ${name}`);
 }
 
-export function moduleAPI(source, module) {
+export function moduleAPI(source, module, current = "") {
   return {
     functions: Object.entries(module.functions).map(([name, fn]) => {
       const names = argumentNames(source, name);
@@ -51,11 +59,14 @@ export function moduleAPI(source, module) {
       );
       return {
         name,
+        export: identifier(name),
         description: fn.documentation?.trim() || "",
         returns: typeName(fn.return),
+        typescriptReturns: typescriptName(fn.return, current),
         arguments: fn.parameters.map((param, index) => ({
           name: names[index],
           type: typeName(param.type),
+          typescript: typescriptName(param.type, current),
           kind: names[index].startsWith("on_")
             ? "event"
             : typeName(param.type).includes("Element(")
@@ -72,6 +83,7 @@ export function moduleAPI(source, module) {
         fields: constructor.parameters.map((param, index) => ({
           name: param.label || `argument ${index + 1}`,
           type: typeName(param.type),
+          typescript: typescriptName(param.type, current),
         })),
       })),
     })),

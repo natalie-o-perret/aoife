@@ -5,6 +5,10 @@
             :output-dir "../../examples/adapters/reagent/dist"
             :asset-path "./dist"
             :modules {:main {:init-fn meridian-example.core/init}}}
+  :catalogue {:target :esm
+              :output-dir "dist/catalogue"
+              :js-options {:js-provider :import}
+              :modules {:reagent {:exports {start meridian-catalogue.reagent/start}}}}
   :browser-test {:target :browser
                  :output-dir "dist/browser"
                  :asset-path "/adapters/reagent/dist/browser"

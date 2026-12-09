@@ -71,7 +71,11 @@ pub type Msg {
 }
 
 pub fn start(component: String) {
-  common.start_with_effect(
+  common.start_example(example(component))
+}
+
+pub fn example(component: String) {
+  common.define_with_effect(
     Model(
       tree.Model([], []),
       tree.Model(["src"], []),

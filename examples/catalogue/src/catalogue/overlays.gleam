@@ -26,7 +26,11 @@ pub type Msg {
 }
 
 pub fn start(component: String) {
-  common.start(
+  common.start_example(example(component))
+}
+
+pub fn example(component: String) {
+  common.define(
     Model(False, "right", 0, dict.new()),
     update,
     Properties,

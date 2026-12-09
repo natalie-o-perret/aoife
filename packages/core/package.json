@@ -14,6 +14,19 @@
       "types": "./dist/legacy.d.ts",
       "import": "./dist/legacy.js"
     },
+    "./data": {
+      "types": "./dist/data.d.ts",
+      "import": "./dist/data.mjs"
+    },
+    "./view": {
+      "types": "./dist/view.d.ts",
+      "import": "./dist/view.mjs"
+    },
+    "./components/*": {
+      "types": "./dist/types/*.d.ts",
+      "import": "./dist/runtime/meridian_ui/meridian_ui/*.mjs"
+    },
+    "./runtime/*": "./dist/runtime/*",
     "./styles.css": "./dist/meridian-ui.css",
     "./fonts/*": "./dist/fonts/*"
   }

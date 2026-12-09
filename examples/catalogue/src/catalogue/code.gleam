@@ -3,8 +3,12 @@ import gleam/dict
 import lustre/element.{type Element}
 import meridian_ui/code_block
 
-pub fn start(_component: String) {
-  common.start(
+pub fn start(component: String) {
+  common.start_example(example(component))
+}
+
+pub fn example(_component: String) {
+  common.define(
     dict.new(),
     fn(current, props) { dict.merge(current, props) },
     fn(props) { props },

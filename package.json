@@ -24,6 +24,9 @@
     "typecheck:adapters": "node scripts/check-adapter-types.mjs",
     "test:adapters": "node --test test/adapters/*.test.mjs adapters/react/test/*ssr.test.mjs adapters/vue/test/*.test.mjs",
     "test:adapters:browser": "node test/adapters/browser.mjs",
+    "test:views:browser": "node --test test/adapters/view-browser.mjs test/adapters/framework-view-browser.mjs",
+    "test:catalogue-views": "node --test test/adapters/catalogue-views.mjs",
+    "test:site:technologies": "node --test test/site/technologies.mjs",
     "build:adapter-examples": "npm run typecheck:adapters && node scripts/build-adapter-examples.mjs",
     "serve:adapters": "node scripts/serve-adapters.mjs"
   },

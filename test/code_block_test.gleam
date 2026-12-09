@@ -59,3 +59,31 @@ pub fn other_source_languages_keep_numbering_and_escape_html_test() {
   html |> string.contains("<img") |> should.be_false
   html |> string.contains("data-code-action=\"collapse\"") |> should.be_false
 }
+
+pub fn script_and_clojure_sources_highlight_comments_strings_and_keywords_test() {
+  let script =
+    code_block.view_language(
+      "React host",
+      code_block.TypeScript,
+      "// owns state\nimport { View } from \"@meridian-ui/react\";\nconst label = `<b>`;",
+      [],
+    )
+    |> element.to_string
+  script |> string.contains("data-language=\"typescript\"") |> should.be_true
+  script |> string.contains("meridian-code-comment") |> should.be_true
+  script |> string.contains("meridian-code-keyword") |> should.be_true
+  script |> string.contains("&lt;b&gt;") |> should.be_true
+  script |> string.contains("<b>") |> should.be_false
+  let clojure =
+    code_block.view_language(
+      "Reagent host",
+      code_block.Clojure,
+      ";; owns state\n(defn start [host] [:div \"ready\"])",
+      [],
+    )
+    |> element.to_string
+  clojure |> string.contains("meridian-code-comment") |> should.be_true
+  clojure |> string.contains("meridian-code-keyword") |> should.be_true
+  clojure |> string.contains("meridian-code-annotation") |> should.be_true
+  clojure |> string.contains("meridian-code-string") |> should.be_true
+}

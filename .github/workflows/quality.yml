@@ -25,6 +25,7 @@ jobs:
           gleam-version: "1.19.2"
           otp-version: "29.1.2"
           rebar3-version: "3.28.0"
+      - uses: ./.github/actions/setup-clojure
       - run: npm ci --ignore-scripts
       - run: make check
 
@@ -72,6 +73,8 @@ jobs:
           gleam-version: "1.19.2"
           otp-version: "29.1.2"
           rebar3-version: "3.28.0"
+      - uses: ./.github/actions/setup-clojure
+        if: matrix.suite.build == 'npm run build:site'
       - run: npm ci --ignore-scripts
       - run: ${{ matrix.suite.build }}
       - run: npx playwright install --with-deps ${{ matrix.browser }}

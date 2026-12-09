@@ -12,6 +12,15 @@ const node = (tag, text, className) => {
   return element;
 };
 
+// Paragraph text with `backtick` spans rendered as inline code.
+function prose(text, className) {
+  const paragraph = node("p", undefined, className);
+  text.split("`").forEach((part, index) => {
+    if (part) paragraph.append(index % 2 ? node("code", part) : part);
+  });
+  return paragraph;
+}
+
 function section(title, className, open = false, id = className) {
   const host = node("div");
   host.innerHTML = panel_markup(id, title, open);
@@ -42,7 +51,9 @@ function onOpen(panel, render) {
   );
 }
 
-export function componentDocs(entry, frame) {
+export function componentDocs(entry, frame, technology = "lustre") {
+  const lustre = technology === "lustre";
+  const short = entry.module?.split("/").at(-1);
   const properties = section("Properties & examples", "docs-properties", true);
   const content = properties.querySelector(":scope > .meridian-panel-content");
   content.classList.add("docs-properties-content");
@@ -97,8 +108,7 @@ export function componentDocs(entry, frame) {
       }
     } else if (control.localName === "input") {
       control.type = property.type === "boolean" ? "checkbox" : property.type;
-      if (property.type === "boolean")
-        control.className = "docs-property-checkbox";
+      if (property.type === "boolean") control.className = "";
       if (property.type === "number") {
         control.min = property.min;
         control.max = property.max;
@@ -124,7 +134,14 @@ export function componentDocs(entry, frame) {
       send({ [property.name]: next[property.name] });
     });
     controls.set(property.name, control);
-    label.append(control);
+    if (property.type === "boolean") {
+      // Same markup as Meridian's checkbox component, without nesting labels.
+      const box = node("span", undefined, "selection-checkbox");
+      const mark = node("span", undefined, "checkbox-mark");
+      mark.setAttribute("aria-hidden", "true");
+      box.append(control, mark);
+      label.append(box);
+    } else label.append(control);
     form.append(label);
   }
   const send = (changed = values) =>
@@ -179,11 +196,14 @@ export function componentDocs(entry, frame) {
   const reference = api.querySelector(":scope > .meridian-panel-content");
   reference.classList.add("docs-api-content");
   reference.append(
-    node(
-      "p",
-      entry.module
-        ? "Gleam arguments are explicit, not optional component props. Callback messages update caller-owned state. Native defaults can be overridden through attrs."
-        : "This entry uses native HTML and Lustre, not a Meridian wrapper. Use ordinary Lustre attributes, events and child elements.",
+    prose(
+      lustre
+        ? entry.module
+          ? "Gleam arguments are explicit, not optional component props. Callback messages update caller-owned state. Native defaults can be overridden through `attrs`."
+          : "This entry uses native HTML and Lustre, not a Meridian wrapper. Use ordinary Lustre attributes, events and child elements."
+        : entry.module
+          ? `Import from \`@meridian-ui/core/components/${short}\`. Builders keep Gleam's argument order. Build lists and options with \`@meridian-ui/core/data\`. Callbacks return messages for state your host owns.`
+          : "This entry uses native HTML, not a Meridian wrapper. Build it with `node`, `properties` and `text` from `@meridian-ui/core/data`.",
     ),
   );
   reference.append(
@@ -198,31 +218,35 @@ export function componentDocs(entry, frame) {
   );
   for (const fn of entry.api?.functions ?? []) {
     const details = section(
-      `${entry.module.split("/").at(-1)}.${fn.name}`,
+      `${short}.${lustre ? fn.name : fn.export}`,
       "docs-api-function",
       false,
       `docs-function-${fn.name}`,
     );
     onOpen(details, (body) => {
-      if (fn.description) body.append(node("p", fn.description));
+      if (fn.description) body.append(prose(fn.description));
       body.append(
         table(
           ["Argument", "Type", "Default", "Purpose"],
           fn.arguments.map((arg) => [
             arg.name,
-            arg.type,
+            lustre ? arg.type : arg.typescript,
             "Explicit",
             arg.kind === "event"
               ? "Caller-owned event/message"
               : arg.kind === "content"
                 ? "Custom content or render callback"
                 : arg.name === "attrs"
-                  ? "Native Lustre attributes"
+                  ? lustre
+                    ? "Native Lustre attributes"
+                    : "Native attributes from properties()"
                   : "Required argument",
           ]),
         ),
       );
-      body.append(node("p", `Returns ${fn.returns}`));
+      body.append(
+        prose(`Returns \`${lustre ? fn.returns : fn.typescriptReturns}\``),
+      );
     });
     reference.append(details);
   }
@@ -234,7 +258,7 @@ export function componentDocs(entry, frame) {
       `docs-type-${type.name}`,
     );
     onOpen(details, (body) => {
-      if (type.description) body.append(node("p", type.description));
+      if (type.description) body.append(prose(type.description));
       for (const constructor of type.constructors) {
         if (constructor.name !== type.name || type.constructors.length > 1)
           body.append(node("h3", constructor.name));
@@ -242,7 +266,10 @@ export function componentDocs(entry, frame) {
           body.append(
             table(
               ["Field", "Type"],
-              constructor.fields.map((field) => [field.name, field.type]),
+              constructor.fields.map((field) => [
+                field.name,
+                lustre ? field.type : field.typescript,
+              ]),
             ),
           );
       }
@@ -250,9 +277,10 @@ export function componentDocs(entry, frame) {
     reference.append(details);
   }
   reference.append(
-    node(
-      "p",
-      "Customisation: compose Lustre elements in children/content arguments, or use a render callback where listed. attrs accepts id, class, aria-* and attributes supported by the rendered HTML element. Keep interactive controls out of native option templates.",
+    prose(
+      lustre
+        ? "Customisation: compose Lustre elements in children/content arguments, or use a render callback where listed. `attrs` accepts `id`, `class`, `aria-*` and attributes supported by the rendered HTML element. Keep interactive controls out of native option templates."
+        : "Customisation: pass trees from `node` and `text` in children/content arguments, or use a render callback where listed. `properties()` accepts `id`, `className`, `aria-*`, `on*` handlers and attributes supported by the rendered HTML element. Keep interactive controls out of native option templates.",
     ),
   );
   return [properties, api];

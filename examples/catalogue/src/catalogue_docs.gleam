@@ -70,6 +70,9 @@ pub fn snippet_markup(
       "toml" -> code_block.Toml
       "html" -> code_block.Html
       "json" -> code_block.Json
+      "javascript" -> code_block.JavaScript
+      "typescript" -> code_block.TypeScript
+      "clojure" -> code_block.Clojure
       _ -> code_block.Gleam
     },
     source,
@@ -79,11 +82,17 @@ pub fn snippet_markup(
 }
 
 type File {
-  File(id: String, label: String, source: Source)
+  File(
+    id: String,
+    label: String,
+    path: String,
+    language: code_block.Language,
+    source: Source,
+  )
 }
 
 type Model {
-  Model(active: String, expanded: Bool, files: List(File))
+  Model(active: String, expanded: Bool, note: String, files: List(File))
 }
 
 type Msg {
@@ -93,64 +102,117 @@ type Msg {
   LoadFailed(String)
 }
 
+/// Lustre shows the Gleam example. Other technologies show their generated
+/// example, the host that owns its state and how to mount it.
 pub fn start_source(
   id: String,
-  snippet: String,
+  technology: String,
+  name: String,
   family: String,
+  entry: String,
+  snippet: String,
 ) -> fn() -> Nil {
-  let app =
-    lustre.application(
-      fn(_) {
-        #(
-          Model("example", True, [
-            File("example", "Example", Ready(snippet)),
-            File("module", "Full module", Unloaded),
-            File("helpers", "Helpers", Unloaded),
-          ]),
-          effect.none(),
+  let model = case technology {
+    "lustre" ->
+      Model(
+        "example",
+        True,
+        "The example uses the model, messages and shared helpers in the other tabs.",
+        [
+          File("example", "Example", "", code_block.Gleam, Ready(snippet)),
+          File(
+            "module",
+            "Full module",
+            "./source/" <> family <> ".gleam",
+            code_block.Gleam,
+            Unloaded,
+          ),
+          File(
+            "helpers",
+            "Helpers",
+            "./source/common.gleam",
+            code_block.Gleam,
+            Unloaded,
+          ),
+        ],
+      )
+    _ -> {
+      let language = case technology {
+        "reagent" -> code_block.Clojure
+        "vanilla" -> code_block.JavaScript
+        _ -> code_block.TypeScript
+      }
+      let host = fn(id, label, part, language) {
+        File(
+          id,
+          label,
+          "./source/hosts/" <> technology <> part <> ".txt",
+          language,
+          Unloaded,
         )
-      },
-      fn(model, msg) { update(model, msg, family) },
-      view,
-    )
+      }
+      let example =
+        File(
+          "example",
+          "Example",
+          "./source/"
+            <> case technology {
+            "reagent" -> "clojure"
+            _ -> "script"
+          }
+            <> "/"
+            <> entry
+            <> ".txt",
+          language,
+          Unloaded,
+        )
+      let mount = File("mount", "Mount", "", language, Ready(snippet))
+      Model(
+        "example",
+        True,
+        "The host keeps the example state in "
+          <> name
+          <> ". Mount starts it in your page.",
+        case technology {
+          // Angular keeps the component class, template and bootstrap apart.
+          "angular" -> [
+            example,
+            host("component", "Component", ".component", language),
+            host("template", "Template", ".template", code_block.Html),
+            host("host", "Bootstrap", "", language),
+            mount,
+          ]
+          _ -> [example, host("host", "Host", "", language), mount]
+        },
+      )
+    }
+  }
+  let app = lustre.application(fn(_) { select(model, "example") }, update, view)
   let assert Ok(runtime) = lustre.start(app, "#" <> id, Nil)
   fn() { lustre.send(runtime, lustre.shutdown()) }
 }
 
-fn update(
-  model: Model,
-  msg: Msg,
-  family: String,
-) -> #(Model, effect.Effect(Msg)) {
+fn update(model: Model, msg: Msg) -> #(Model, effect.Effect(Msg)) {
   case msg {
-    Select(id) -> {
-      let model = Model(..model, active: id)
-      case
-        list.any(model.files, fn(file) {
-          file.id == id && file.source == Unloaded
-        })
-      {
-        False -> #(model, effect.none())
-        True -> #(
-          set_source(model, id, Loading),
-          effect.from(fn(dispatch) {
-            load(
-              "./source/"
-                <> case id {
-                "helpers" -> "common"
-                _ -> family
-              }
-                <> ".gleam",
-              fn(source) { dispatch(Loaded(id, source)) },
-              fn() { dispatch(LoadFailed(id)) },
-            )
-          }),
-        )
-      }
-    }
+    Select(id) -> select(model, id)
     Toggle -> #(Model(..model, expanded: !model.expanded), effect.none())
     Loaded(id, text) -> #(set_source(model, id, Ready(text)), effect.none())
     LoadFailed(id) -> #(set_source(model, id, Failed), effect.none())
+  }
+}
+
+fn select(model: Model, id: String) -> #(Model, effect.Effect(Msg)) {
+  let model = Model(..model, active: id)
+  case list.find(model.files, fn(file) { file.id == id }) {
+    Ok(File(path: path, source: Unloaded, ..)) -> #(
+      set_source(model, id, Loading),
+      effect.from(fn(dispatch) {
+        load(path, fn(source) { dispatch(Loaded(id, source)) }, fn() {
+          dispatch(LoadFailed(id))
+        })
+      }),
+    )
+    _ -> #(model, effect.none())
   }
 }
 
@@ -169,20 +231,18 @@ fn set_source(model: Model, id: String, source: Source) -> Model {
 fn view(model: Model) -> Element(Msg) {
   panel.collapsible(
     "source-section",
-    "Gleam example",
+    "Example",
     model.expanded,
     Toggle,
     [a.class("docs-source")],
     [],
     [
       h.p([a.class("docs-source-note muted")], [
-        h.text(
-          "The example uses the model, messages and shared helpers in the other tabs.",
-        ),
+        h.text(model.note),
       ]),
       tabs.view(
         "source-files",
-        "Gleam source files",
+        "Example source files",
         model.active,
         orientation.Horizontal,
         tabs.Automatic,
@@ -191,12 +251,17 @@ fn view(model: Model) -> Element(Msg) {
           tabs.Tab(file.id, file.label, False, Select(file.id), [], [
             case file.source {
               Ready(source) ->
-                code_block.view(file.label <> " source", source, [
-                  a.id(case file.id {
-                    "example" -> "example-code"
-                    _ -> file.id <> "-code"
-                  }),
-                ])
+                code_block.view_language(
+                  file.label <> " source",
+                  file.language,
+                  source,
+                  [
+                    a.id(case file.id {
+                      "example" -> "example-code"
+                      _ -> file.id <> "-code"
+                    }),
+                  ],
+                )
               Unloaded | Loading ->
                 h.p([a.role("status")], [h.text("Loading source...")])
               Failed ->

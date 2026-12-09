@@ -25,8 +25,12 @@ pub type Msg {
   Properties(common.Properties)
 }
 
-pub fn start(_component: String) {
-  common.start(
+pub fn start(component: String) {
+  common.start_example(example(component))
+}
+
+pub fn example(_component: String) {
+  common.define(
     Model(
       [
         scheduler.Event(

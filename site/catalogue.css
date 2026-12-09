@@ -35,20 +35,10 @@ body.docs {
 .docs-brand .muted {
   font-weight: 450;
 }
-.docs-header-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: var(--radius, 9px);
-  color: var(--accent);
-  background: var(--accent-soft);
+.docs-technology {
+  min-block-size: 38px;
+  padding-block: 6px;
   font-size: 14px;
-  font-weight: 700;
-}
-.docs-header-note .meridian-icon {
-  inline-size: 18px;
-  block-size: 18px;
 }
 .docs-tools {
   display: flex;
@@ -361,7 +351,7 @@ body.docs {
   gap: 8px;
   min-inline-size: 0;
 }
-.docs-controls > label:has(> .docs-property-checkbox) {
+.docs-controls > label:has(> .selection-checkbox) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -378,11 +368,6 @@ body.docs {
 .docs-controls .input {
   inline-size: 100%;
   min-inline-size: 0;
-}
-.docs-property-checkbox {
-  inline-size: 20px;
-  block-size: 20px;
-  accent-color: var(--accent);
 }
 .docs-api-table {
   min-inline-size: 36rem;
@@ -455,11 +440,6 @@ body.docs {
 }
 .docs:has(#navigation-dialog[open]) {
   overflow: hidden;
-}
-@media (max-width: 1100px) {
-  .docs-header-note {
-    display: none;
-  }
 }
 @media (max-width: 900px) {
   html {

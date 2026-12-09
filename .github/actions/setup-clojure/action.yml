@@ -1,0 +1,19 @@
+name: Set up ClojureScript builds
+description: Java, the Clojure CLI and cached Maven dependencies for Reagent builds.
+runs:
+  using: composite
+  steps:
+    - name: Set up Java
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: "21"
+    - name: Set up Clojure CLI
+      uses: DeLaGuardo/setup-clojure@6d46099eae24853c33c0482f2bb54edf4f1a4c74 # 13.7.0
+      with:
+        cli: 1.12.5.1664
+    - name: Cache ClojureScript dependencies
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.m2/repository
+        key: ${{ runner.os }}-reagent-${{ hashFiles('package-lock.json', 'adapters/reagent/deps.edn', 'examples/adapters/reagent/*.edn', 'examples/catalogue/hosts/reagent/*.edn') }}

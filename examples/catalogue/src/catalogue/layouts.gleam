@@ -31,9 +31,13 @@ pub type Msg {
   Properties(common.Properties)
 }
 
-pub fn start(_component: String) {
+pub fn start(component: String) {
+  common.start_example(example(component))
+}
+
+pub fn example(_component: String) {
   let mobile = app_layout.is_mobile()
-  common.start_with_effect(
+  common.define_with_effect(
     Model(!mobile, mobile, False, "Overview", dict.new()),
     update,
     Properties,

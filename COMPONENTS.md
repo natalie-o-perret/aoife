@@ -16,6 +16,8 @@ React, Reagent, Vue and Angular currently cover Root, Button, Input, Textarea,
 Select, Card, Badge, Message, Dialog and Tabs. Their selects stay native. The
 105-entry ledger below describes the Lustre integration, not framework parity.
 See [framework setup](docs/frameworks.md) for packages and working examples.
+Shared-tree `View` boundaries expose canonical builders, but the catalogue's
+technology selector and per-framework source/API pages are not connected yet.
 
 ## Core
 

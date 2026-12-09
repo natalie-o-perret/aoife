@@ -31,8 +31,12 @@ pub type Msg {
   ExportMarkdown
 }
 
-pub fn start(_component: String) {
-  common.start(
+pub fn start(component: String) {
+  common.start_example(example(component))
+}
+
+pub fn example(_component: String) {
+  common.define(
     Model(
       text_editor.text("Make room for your next idea."),
       False,

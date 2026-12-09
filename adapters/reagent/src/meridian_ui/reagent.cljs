@@ -12,6 +12,7 @@
 (def badge (r/adapt-react-class react/Badge))
 (def message (r/adapt-react-class react/Message))
 (def dialog (r/adapt-react-class react/Dialog))
+(def view (r/adapt-react-class react/View))
 
 (defn tabs
   "Controlled tabs with Hiccup labels and panels. Item values are strings."

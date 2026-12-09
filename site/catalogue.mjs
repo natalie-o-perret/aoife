@@ -12,6 +12,7 @@ import { previewToasts } from "./preview-toasts.mjs";
 import { applyPalette, validColour, validPrimary } from "./palette.mjs";
 import { applySurface } from "./surface-palette.mjs";
 import { appearanceMenu, syncAppearance } from "./appearance.mjs";
+import { hostFile, technologies, validTechnology } from "./technologies.mjs";
 import { mount } from "../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
 import {
   next,
@@ -37,6 +38,11 @@ themeMotion.addEventListener("change", () => {
       animation.cancel();
 });
 const directionButton = document.getElementById("direction");
+const technologyControl = document.getElementById("technology");
+technologyControl.innerHTML =
+  '<button type="button" class="select-button" tabindex="-1"><selectedcontent></selectedcontent></button>';
+for (const { id, name } of technologies)
+  technologyControl.append(new Option(name, id));
 const styleControl = document.getElementById("style");
 const primaryControl = document.getElementById("primary-colour");
 const secondaryControl = document.getElementById("secondary-colour");
@@ -58,6 +64,10 @@ let primary = "";
 let secondary = "";
 let surface = "";
 let ripple = false;
+let technology = "lustre";
+let page = 0;
+// Framework guides stay lazy so the default Lustre catalogue loads nothing extra.
+const technologyDocs = () => import("./technology-docs.mjs");
 let stopSource = () => {};
 let stopToasts = () => {};
 const collapsedNavigation = new Set();
@@ -74,6 +84,7 @@ try {
   if (validColour(saved?.secondary)) secondary = saved.secondary;
   if (validColour(saved?.surface)) surface = saved.surface;
   if (typeof saved?.ripple === "boolean") ripple = saved.ripple;
+  if (validTechnology(saved?.technology)) technology = saved.technology;
 } catch {
   // Preferences are optional when browser storage is unavailable.
 }
@@ -95,7 +106,7 @@ const normalise = (value) =>
 const groups = () => [...new Set(entries.map((entry) => entry.group))];
 
 function previewURL(entry) {
-  return `./preview.html?${new URLSearchParams({ component: entry.id, theme, dir: direction, style, primary, secondary, surface, ripple, v: root.dataset.previewVersion })}`;
+  return `./preview.html?${new URLSearchParams({ component: entry.id, tech: technology, theme, dir: direction, style, primary, secondary, surface, ripple, v: root.dataset.previewVersion })}`;
 }
 
 function sizePreview(frame) {
@@ -206,6 +217,8 @@ function settings() {
         { duration: 160, easing: "cubic-bezier(.2,.8,.2,1)" },
       );
   }
+  if (technologyControl.value !== technology)
+    technologyControl.value = technology;
   const pressed = String(direction === "rtl");
   if (directionButton.getAttribute("aria-pressed") !== pressed)
     directionButton.setAttribute("aria-pressed", pressed);
@@ -245,6 +258,7 @@ function saveSettings() {
         secondary,
         surface,
         ripple,
+        technology,
       }),
     );
   } catch {
@@ -292,6 +306,11 @@ root.addEventListener("click", (event) => {
     if (expanded) collapsedNavigation.delete(group);
     else collapsedNavigation.add(group);
   }
+});
+technologyControl.addEventListener("change", () => {
+  technology = technologyControl.value;
+  saveSettings();
+  render();
 });
 directionButton.addEventListener("click", () => {
   direction = direction === "rtl" ? "ltr" : "rtl";
@@ -423,7 +442,19 @@ navigation.addEventListener("click", (event) => {
   if (link.hash === location.hash) main.focus();
 });
 
+const technologyName = () =>
+  technologies.find((item) => item.id === technology).name;
+
 function gettingStarted() {
+  if (technology !== "lustre") {
+    const current = page;
+    main.innerHTML = "<p>Loading guide...</p>";
+    technologyDocs().then(({ gettingStartedMarkup }) => {
+      if (current === page)
+        main.innerHTML = gettingStartedMarkup(technology, technologyName());
+    });
+    return;
+  }
   main.innerHTML = `
     <header class="docs-component-heading">
       <p class="eyebrow">Meridian UI</p><h1>Getting started</h1>
@@ -486,8 +517,13 @@ function component(entry) {
   api.href = entry.module
     ? `${repository}/blob/main/src/${entry.module}.gleam`
     : `${repository}#use-it`;
-  document.getElementById("example-source").href =
-    `${repository}/blob/main/examples/catalogue/src/catalogue/${entry.family}.gleam`;
+  const example = document.getElementById("example-source");
+  example.href =
+    technology === "lustre"
+      ? `${repository}/blob/main/examples/catalogue/src/catalogue/${entry.family}.gleam`
+      : `${repository}/blob/main/${hostFile(technology)}`;
+  if (technology !== "lustre")
+    example.firstChild.textContent = `${technologyName()} host on GitHub `;
   document.getElementById("standalone-preview").href = previewURL(entry);
   const frame = document.createElement("iframe");
   frame.title = `${entry.name} interactive example`;
@@ -510,8 +546,24 @@ function component(entry) {
   document.getElementById("preview-container").append(frame);
   document
     .getElementById("component-docs")
-    .append(...componentDocs(entry, frame));
-  stopSource = start_source("source-demo", entry.snippet, entry.family);
+    .append(...componentDocs(entry, frame, technology));
+  const source = (snippet) =>
+    start_source(
+      "source-demo",
+      technology,
+      technologyName(),
+      entry.family,
+      entry.id,
+      snippet,
+    );
+  if (technology === "lustre") stopSource = source(entry.snippet);
+  else {
+    const current = page;
+    technologyDocs().then(({ mountSnippet }) => {
+      if (current === page)
+        stopSource = source(mountSnippet(entry, technology));
+    });
+  }
 }
 
 function render(focus = false) {
@@ -520,6 +572,7 @@ function render(focus = false) {
   stopToasts = () => {};
   stopSource();
   stopSource = () => {};
+  page++;
   const hash = location.hash;
   current = entries.find((entry) => route(entry) === hash);
   if (current) component(current);

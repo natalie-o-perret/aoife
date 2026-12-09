@@ -11,6 +11,9 @@ pub type Language {
   Json
   Toml
   Html
+  JavaScript
+  TypeScript
+  Clojure
 }
 
 /// Numbered, selectable Gleam source with lexical highlighting. No HTML is evaluated.
@@ -34,6 +37,9 @@ pub fn view_language(
     Json -> "json"
     Toml -> "toml"
     Html -> "html"
+    JavaScript -> "javascript"
+    TypeScript -> "typescript"
+    Clojure -> "clojure"
   }
   let lines = code_source.lines(source, language)
   h.details(

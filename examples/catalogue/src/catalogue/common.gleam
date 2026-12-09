@@ -1,15 +1,13 @@
+import catalogue/definition
 import gleam/dict.{type Dict}
-import gleam/dynamic/decode
 import gleam/float
 import gleam/int
 import gleam/list
 import gleam/result
-import lustre
 import lustre/attribute.{type Attribute} as a
 import lustre/effect
 import lustre/element.{type Element}
 import lustre/element/html as h
-import lustre/event
 import meridian_ui/hierarchy
 import meridian_ui/orientation.{type Orientation, Horizontal, Vertical}
 import meridian_ui/selection.{type Mode, Multiple, Single}
@@ -103,43 +101,26 @@ pub fn items(props: Properties, items: List(item)) -> List(item) {
   }
 }
 
-pub fn start(
+pub fn define(
   initial: model,
   update: fn(model, msg) -> model,
   on_properties: fn(Properties) -> msg,
   view: fn(model) -> Element(msg),
-) -> Nil {
-  start_with_effect(
-    initial,
-    fn(model, msg) { #(update(model, msg), effect.none()) },
-    on_properties,
-    view,
-  )
+) -> definition.Example(model, msg) {
+  definition.create(initial, update, on_properties, view)
 }
 
-pub fn start_with_effect(
+pub fn define_with_effect(
   initial: model,
   update: fn(model, msg) -> #(model, effect.Effect(msg)),
   on_properties: fn(Properties) -> msg,
   view: fn(model) -> Element(msg),
-) -> Nil {
-  let app =
-    lustre.application(fn(_) { #(initial, effect.none()) }, update, fn(model) {
-      h.div(
-        [
-          a.id("demo-root"),
-          a.class("meridian-ui demo-root"),
-          event.on(
-            "meridian-properties",
-            decode.at(["detail"], decode.dict(decode.string, decode.string))
-              |> decode.map(on_properties),
-          ),
-        ],
-        [view(model)],
-      )
-    })
-  let assert Ok(_) = lustre.start(app, "#demo", Nil)
-  Nil
+) -> definition.Example(model, msg) {
+  definition.create_with_effect(initial, update, on_properties, view)
+}
+
+pub fn start_example(example: definition.Example(model, msg)) -> Nil {
+  definition.run(example)
 }
 
 pub fn field(label: String, control: Element(msg)) -> Element(msg) {

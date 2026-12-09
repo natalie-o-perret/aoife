@@ -20,6 +20,9 @@ browser-check:
 	npm run test:site:browser
 	npm run build:adapter-examples
 	npm run test:adapters:browser
+	npm run test:views:browser
+	npm run test:catalogue-views
+	npm run test:site:technologies
 
 site-check:
 	npm run build:site

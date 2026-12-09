@@ -31,6 +31,7 @@ jobs:
           gleam-version: "1.19.2"
           otp-version: "29.1.2"
           rebar3-version: "3.28.0"
+      - uses: ./.github/actions/setup-clojure
       - run: npm ci --ignore-scripts
       - run: make check
       - name: Configure Pages

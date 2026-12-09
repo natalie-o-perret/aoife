@@ -1,5 +1,6 @@
 import { build } from "esbuild";
 import { cp, mkdir, rm } from "node:fs/promises";
+import { buildElements } from "./build-elements.mjs";
 
 const outdir = "packages/core/dist";
 await rm(outdir, { recursive: true, force: true });
@@ -21,3 +22,4 @@ for (const name of ["index", "legacy"])
   await cp(`packages/core/src/${name}.d.ts`, `${outdir}/${name}.d.ts`);
 await cp("priv/meridian-ui.css", `${outdir}/meridian-ui.css`);
 await cp("priv/fonts", `${outdir}/fonts`, { recursive: true });
+await buildElements(outdir);

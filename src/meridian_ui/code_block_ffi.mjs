@@ -20,7 +20,48 @@ const keywords = new Set([
 // shortcut: lexical colouring, use a grammar if semantic highlighting is needed.
 const pattern =
   /\/\/[^\r\n]*|"(?:\\[\s\S]|[^"\\])*"?|@[\p{L}_][\p{L}\p{N}_]*|0[xX][\da-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d[\d_]*)?|[\p{L}_][\p{L}\p{M}\p{N}_]*/gu;
+const script =
+  /\/\/[^\r\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\[\s\S]|[^"\\])*"?|'(?:\\[\s\S]|[^'\\])*'?|`(?:\\[\s\S]|[^`\\])*`?|@[\p{L}_][\p{L}\p{N}_]*|\d[\d_]*(?:\.\d[\d_]*)?|[\p{L}_$][\p{L}\p{M}\p{N}_$]*/gu;
+const scriptKeywords = new Set([
+  "as",
+  "async",
+  "await",
+  "const",
+  "else",
+  "export",
+  "false",
+  "from",
+  "function",
+  "if",
+  "import",
+  "interface",
+  "let",
+  "new",
+  "null",
+  "return",
+  "true",
+  "type",
+  "undefined",
+]);
+const clojureKeywords = new Set([
+  "def",
+  "defn",
+  "defn-",
+  "fn",
+  "if",
+  "let",
+  "letfn",
+  "ns",
+  "nil",
+  "true",
+  "false",
+  "when",
+]);
 const patterns = {
+  javascript: script,
+  typescript: script,
+  clojure:
+    /;[^\r\n]*|"(?:\\[\s\S]|[^"\\])*"?|\^[\w.-]+|::?[\p{L}\p{N}_.*+!?<>=\/-]+|-?\d+(?:\.\d+)?|[\p{L}_.*+!?<>=\/-][\p{L}\p{N}_.*+!?<>=\/'-]*/gu,
   json: /"(?:\\[\s\S]|[^"\\])*"?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,
   toml: /#[^\r\n]*|"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:\\[\s\S]|[^"\\])*"?|'[^'\r\n]*'?|\[[^\r\n]*\]|[\w.-]+(?=\s*=)|\b(?:true|false)\b|[+-]?\d[\d_.]*(?:[eE][+-]?\d+)?/g,
   html: /<!--[\s\S]*?(?:-->|$)|<\/?[\w:-]+|[\w:-]+(?=\s*=)|"[^"]*"?|'[^']*'?|\/?>/g,
@@ -42,12 +83,28 @@ export function tokens(source, language = "gleam") {
     const value = match[0];
     const end = match.index + value.length;
     let kind = "";
+    const script = language === "javascript" || language === "typescript";
     if (
-      (language === "gleam" && value.startsWith("//")) ||
+      ((language === "gleam" || script) && /^\/[/*]/.test(value)) ||
       (language === "toml" && value.startsWith("#")) ||
+      (language === "clojure" && value.startsWith(";")) ||
       value.startsWith("<!--")
     )
       kind = "comment";
+    else if (script && value.startsWith("`")) kind = "string";
+    else if (language === "clojure")
+      kind = value.startsWith('"')
+        ? "string"
+        : /^[:^]/.test(value)
+          ? "annotation"
+          : /^-?\d/.test(value)
+            ? "number"
+            : clojureKeywords.has(value)
+              ? "keyword"
+              : /^\(\s*$/.test(source.slice(match.index - 1, match.index))
+                ? "function"
+                : "";
+    else if (script && scriptKeywords.has(value)) kind = "keyword";
     else if (value.startsWith('"') || value.startsWith("'"))
       kind =
         language === "json" && /^\s*:/.test(source.slice(end))
@@ -64,7 +121,7 @@ export function tokens(source, language = "gleam") {
     else if (value.startsWith("@")) kind = "annotation";
     else if (/^[+-]?\d/.test(value)) kind = "number";
     else if (
-      keywords.has(value) ||
+      (language === "gleam" && keywords.has(value)) ||
       (language !== "gleam" && ["true", "false", "null"].includes(value))
     )
       kind = "keyword";

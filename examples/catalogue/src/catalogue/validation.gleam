@@ -30,8 +30,12 @@ pub type Msg {
   Properties(common.Properties)
 }
 
-pub fn start(_component: String) {
-  common.start_with_effect(
+pub fn start(component: String) {
+  common.start_example(example(component))
+}
+
+pub fn example(_component: String) {
+  common.define_with_effect(
     Model("", "", "", [], "", dict.new()),
     update,
     Properties,

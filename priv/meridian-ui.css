@@ -4112,6 +4112,20 @@
     justify-content: space-between;
     padding: 8px 20px;
   }
+  /* Inset the links so their text lines up with the heading and hover fills stay inside the drawer. */
+  .drawer-panel nav {
+    padding-inline: 8px;
+  }
+  .drawer-panel nav :is(a, button) {
+    justify-content: flex-start;
+    padding-inline: 11px;
+  }
+  .drawer-panel nav :is(a, button):not(:hover, [aria-current="page"]) {
+    background: transparent;
+  }
+  .drawer-panel nav [aria-current="page"] {
+    background: var(--accent-soft);
+  }
   main {
     grid-area: main;
     min-width: 0;

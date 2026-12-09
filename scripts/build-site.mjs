@@ -6,10 +6,45 @@ import { build } from "esbuild";
 import { gzipSync } from "node:zlib";
 import { moduleAPI } from "./catalogue-api.mjs";
 import { propertiesFor } from "../site/catalogue-properties.mjs";
+import { hostFile, technologies } from "../site/technologies.mjs";
+import { exampleSources } from "./example-sources.mjs";
 
 const project = "examples/catalogue";
+// Inline Angular templateUrl files, as the Angular CLI does for its builds.
+const angularTemplates = {
+  name: "angular-templates",
+  setup(build) {
+    build.onLoad({ filter: /\.component\.ts$/ }, async ({ path }) => {
+      let source = await readFile(path, "utf8");
+      for (const [match, file] of source.matchAll(
+        /templateUrl: "(\.\/[\w.-]+\.html)"/g,
+      ))
+        source = source.replace(
+          match,
+          `template: ${JSON.stringify(await readFile(new URL(file, `file://${path}`), "utf8"))}`,
+        );
+      return { contents: source, loader: "ts" };
+    });
+  },
+};
 const output = "dist";
 execFileSync("gleam", ["build"], { cwd: project, stdio: "inherit" });
+// Framework previews import the built adapters and the compiled Reagent host.
+execFileSync(process.execPath, ["scripts/build-adapters.mjs"], {
+  stdio: "inherit",
+});
+execFileSync(
+  "clojure",
+  [
+    "-Srepro",
+    "-M:dev",
+    "-m",
+    "shadow.cljs.devtools.cli",
+    "release",
+    "catalogue",
+  ],
+  { cwd: "adapters/reagent", stdio: "inherit" },
+);
 const publicAPI = JSON.parse(
   execFileSync("gleam", ["export", "package-interface"], { encoding: "utf8" }),
 );
@@ -25,9 +60,9 @@ for (const file of (await readdir(`${project}/src/catalogue`)).sort()) {
   const family = file.slice(0, -6);
   const source = await readFile(`${project}/src/catalogue/${file}`, "utf8");
   sources.set(file, source);
-  if (family === "common") continue;
+  if (["common", "definition"].includes(family)) continue;
   for (const match of source.matchAll(/^pub fn (\w+)\(/gm)) {
-    if (match[1] === "start") continue;
+    if (["start", "example"].includes(match[1])) continue;
     const id = match[1].replace(/_example$/, "").replaceAll("_", "");
     assert.ok(!examples.has(id), `Duplicate example: ${id}`);
     const end = source.indexOf("\n}", match.index) + 2;
@@ -90,6 +125,7 @@ for (const entry of entries) {
     entry.api = moduleAPI(
       await readFile(`src/${entry.module}.gleam`, "utf8"),
       publicAPI.modules[entry.module],
+      entry.module,
     );
 }
 
@@ -104,6 +140,36 @@ await cp("priv/fonts", `${output}/fonts`, { recursive: true });
 await writeFile(`${output}/catalogue.json`, JSON.stringify(entries));
 for (const [file, source] of sources)
   await writeFile(`${output}/source/${file}`, source);
+// Framework pages load their example, host and mount code as plain text.
+for (const directory of ["script", "clojure", "hosts"])
+  await mkdir(`${output}/source/${directory}`, { recursive: true });
+// Trailing newlines would show as an empty numbered line in the code viewer.
+for (const { id, parts = {} } of technologies.slice(1))
+  for (const [name, file] of Object.entries({ "": hostFile(id), ...parts }))
+    await writeFile(
+      `${output}/source/hosts/${id}${name && `.${name}`}.txt`,
+      (
+        await readFile(
+          file.replace(/^(?!examples)/, "examples/catalogue/hosts/"),
+          "utf8",
+        )
+      ).trimEnd(),
+    );
+for (const entry of entries) {
+  const { script, clojure } = await exampleSources(
+    await readFile(
+      `${project}/build/dev/javascript/meridian_catalogue/catalogue/${entry.family}.mjs`,
+      "utf8",
+    ),
+    entry.family,
+    /^pub fn (\w+)\(/.exec(entry.snippet)[1],
+  );
+  await writeFile(`${output}/source/script/${entry.id}.txt`, script.trimEnd());
+  await writeFile(
+    `${output}/source/clojure/${entry.id}.txt`,
+    clojure.trimEnd(),
+  );
+}
 await writeFile(`${output}/.nojekyll`, "");
 const result = await build({
   entryPoints,
@@ -113,6 +179,12 @@ const result = await build({
   platform: "browser",
   target: "es2022",
   loader: { ".gleam": "text" },
+  jsx: "automatic",
+  plugins: [angularTemplates],
+  // One compiled runtime keeps Gleam values and Lustre nodes shared across hosts.
+  alias: {
+    "@meridian-ui/core/runtime": `./${project}/build/dev/javascript`,
+  },
   minify: true,
   metafile: true,
   legalComments: "eof",
@@ -168,8 +240,9 @@ for (const [name, entryPoint] of Object.entries(entryPoints)) {
         .map((item) => item.path),
     );
   }
+  // Lazy framework hosts split the shared runtime into a few more cached chunks.
   assert.ok(
-    bytes < (name === "catalogue" ? 90_000 : 40_000),
+    bytes < (name === "catalogue" ? 93_000 : 40_000),
     `${name} static gzip budget exceeded: ${bytes}`,
   );
   console.log(

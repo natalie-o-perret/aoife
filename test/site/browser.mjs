@@ -160,13 +160,9 @@ async function interactions(page) {
     entries.find((entry) => entry.id === "button").snippet,
   );
   assert.ok(await page.locator("#example-code .meridian-code-keyword").count());
-  await page
-    .getByRole("button", { name: "Gleam example", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Example", exact: true }).click();
   await expect(page.locator("#source-section-content")).toBeHidden();
-  await page
-    .getByRole("button", { name: "Gleam example", exact: true })
-    .click();
+  await page.getByRole("button", { name: "Example", exact: true }).click();
   await expect(exampleTab).toHaveAttribute("aria-selected", "true");
   await page.getByRole("button", { name: "Live example", exact: true }).click();
   await expect(page.locator("iframe")).toBeHidden();

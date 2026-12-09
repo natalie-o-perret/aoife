@@ -8,5 +8,6 @@ export { Badge, type BadgeProps } from "./badge.js";
 export { Message, type MessageProps } from "./message.js";
 export { Dialog, type DialogProps } from "./dialog.js";
 export { Tabs } from "./tabs.js";
+export { View, type ViewProps } from "./view.js";
 export type { TabItem, TabsProps } from "./tab-item.js";
 export type { Appearance, Theme, Tone } from "@meridian-ui/core";
