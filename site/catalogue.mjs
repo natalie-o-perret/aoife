@@ -5,6 +5,7 @@ import {
   code_markup,
   snippet_markup,
   github_markup,
+  spinner_markup,
 } from "../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue_docs.mjs";
 import starterSource from "../examples/catalogue/src/getting_started.gleam";
 import { componentDocs } from "./component-docs.mjs";
@@ -43,6 +44,14 @@ technologyControl.innerHTML =
   '<button type="button" class="select-button" tabindex="-1"><selectedcontent></selectedcontent></button>';
 for (const { id, name } of technologies)
   technologyControl.append(new Option(name, id));
+// Narrow headers have no room left, so the selector moves into the navigation.
+const narrow = matchMedia("(max-width: 560px)");
+const placeTechnology = () => {
+  if (narrow.matches) navContent.prepend(technologyControl);
+  else document.querySelector(".docs-tools").prepend(technologyControl);
+};
+narrow.addEventListener("change", placeTechnology);
+placeTechnology();
 const styleControl = document.getElementById("style");
 const primaryControl = document.getElementById("primary-colour");
 const secondaryControl = document.getElementById("secondary-colour");
@@ -498,7 +507,7 @@ function component(entry) {
       <div class="docs-section-bar"><h2 id="preview-heading">${toggle_markup("preview-section", "Live example", true)}</h2><a id="standalone-preview" target="_blank" rel="noopener">Open preview <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a></div>
       <div id="preview-section-content" role="region" aria-labelledby="preview-section-toggle">
       <p id="preview-status" class="sr-only" role="status">Loading preview...</p>
-      <div id="preview-container"></div>
+      <div id="preview-container">${spinner_markup()}</div>
       </div>
     </section>
     <div id="component-docs"></div>
@@ -648,9 +657,11 @@ addEventListener("message", (event) => {
       !document.querySelector(".docs-preview-toasts")
     )
       stopToasts = previewToasts(frame);
+    document.querySelector(".docs-preview-spinner")?.remove();
     document.getElementById("preview-status").textContent = "Preview ready.";
   }
   if (event.data.type === "meridian-error") {
+    document.querySelector(".docs-preview-spinner")?.remove();
     const status = document.getElementById("preview-status");
     status.classList.remove("sr-only");
     status.textContent =

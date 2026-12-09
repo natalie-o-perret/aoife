@@ -22,10 +22,6 @@ html {
 .demo-root .app-layout nav {
   display: grid;
 }
-.demo-root .app-layout nav .button {
-  justify-content: start;
-  border-radius: 0;
-}
 .demo-stack,
 .demo-field {
   display: flex;

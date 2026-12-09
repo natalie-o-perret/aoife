@@ -14,6 +14,7 @@ import meridian_ui/disclosure
 import meridian_ui/icon
 import meridian_ui/orientation
 import meridian_ui/panel
+import meridian_ui/spinner
 import meridian_ui/table
 import meridian_ui/tabs
 
@@ -276,6 +277,15 @@ fn view(model: Model) -> Element(Msg) {
       ),
     ],
   )
+}
+
+/// Shown while a live example loads. The status text announces it, so it's hidden from assistive tech.
+pub fn spinner_markup() -> String {
+  spinner.view("Loading preview", None, [
+    a.class("docs-preview-spinner"),
+    a.aria_hidden(True),
+  ])
+  |> element.to_string
 }
 
 pub fn toggle_markup(id: String, label: String, expanded: Bool) -> String {

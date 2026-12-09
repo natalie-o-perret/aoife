@@ -40,6 +40,10 @@ body.docs {
   padding-block: 6px;
   font-size: 14px;
 }
+#navigation-content > .docs-technology {
+  inline-size: 100%;
+  margin-block-end: 12px;
+}
 .docs-tools {
   display: flex;
   flex-wrap: wrap;
@@ -541,4 +545,15 @@ body.docs {
   .docs-brand > span {
     display: none;
   }
+}
+#preview-container {
+  position: relative;
+}
+/* Centred in the reserved preview area until the example is ready. */
+.docs-preview-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
 }

@@ -4123,6 +4123,7 @@
   .drawer-panel nav :is(a, button) {
     justify-content: flex-start;
     padding-inline: 11px;
+    border-radius: var(--radius-small, 8px);
   }
   .drawer-panel nav :is(a, button):not(:hover, [aria-current="page"]) {
     background: transparent;
