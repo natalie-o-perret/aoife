@@ -61,6 +61,22 @@ export async function viewportChecks(browser, name, base) {
         const frame = await (
           await page.locator("iframe").elementHandle()
         ).contentFrame();
+        await expect
+          .poll(() =>
+            page.locator("iframe").evaluate((frame) => {
+              const content = frame.contentDocument
+                .getElementById("demo-root")
+                .getBoundingClientRect().height;
+              const height = Math.max(
+                parseFloat(getComputedStyle(frame).minHeight) || 0,
+                Math.ceil(content),
+              );
+              return (
+                Math.abs(frame.getBoundingClientRect().height - height) < 1
+              );
+            }),
+          )
+          .toBe(true);
         const originalHeight = await page
           .locator("iframe")
           .evaluate((frame) => frame.getBoundingClientRect().height);
