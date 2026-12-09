@@ -4,6 +4,11 @@ import { mkdir, rm } from "node:fs/promises";
 import { build } from "esbuild";
 import { writePages } from "./adapter-pages.mjs";
 
+if (!process.argv.includes("--built"))
+  execFileSync(process.execPath, ["scripts/check-adapter-types.mjs"], {
+    stdio: "inherit",
+  });
+
 const directory = "examples/adapters/dist";
 const sources = {
   vanilla: "examples/adapters/vanilla/main.mjs",
@@ -54,4 +59,5 @@ const result = await build({
   metafile: true,
 });
 await writePages(directory, entries, selected, result.metafile);
+await import("./build-code-editor-fixture.mjs");
 console.log(`Built ${selected.join(", ")} in ${directory}/`);

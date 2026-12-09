@@ -28,6 +28,8 @@ async function snapshot(page, entry, technology) {
       document.documentElement.dataset.ready ||
       document.documentElement.dataset.error,
   );
+  if (entry.id === "codeeditor")
+    await page.waitForSelector('[data-code-editor][data-editor-state="ready"]');
   const result = await page.evaluate(async (values) => {
     // Tooltip popovers attach to whichever root owns interactions.
     const html = () => {
@@ -40,6 +42,9 @@ async function snapshot(page, entry, technology) {
         chart.removeAttribute("_echarts_instance_");
         chart.replaceChildren();
       }
+      // Monaco owns generated ids and cursor DOM. Its controlled config stays comparable.
+      for (const editor of copy?.querySelectorAll("[data-code-editor]") ?? [])
+        editor.replaceChildren();
       // Overlay placement is measured from live layout on its own schedule.
       for (const overlay of copy?.querySelectorAll('[style*="inset"]') ?? [])
         overlay.style.removeProperty("inset");

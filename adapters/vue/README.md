@@ -64,6 +64,9 @@ Do not run the legacy Meridian mount/enhancer over Vue-owned children.
   `panel` content or a render function. `update:value` requests automatic
   activation. Core helpers handle Home/End, arrows, disabled skipping and RTL.
   Hidden panels stay mounted, including local form state.
+- `CodeEditor`: controlled `modelValue` / `update:modelValue`, or `v-model`.
+  Supply a `label` and optional `language`, `readOnly`, `disabled`, `lineNumbers`,
+  `wordWrap` and `minimap`. See [code editor setup](../../docs/frameworks.md#code-editor).
 
 Native attributes, styles, classes, events, disabled states and validation pass
 through. Vue template refs return the component instance. Its `$el` is the native

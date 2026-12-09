@@ -13,6 +13,7 @@
 (def message (r/adapt-react-class react/Message))
 (def dialog (r/adapt-react-class react/Dialog))
 (def view (r/adapt-react-class react/View))
+(def code-editor (r/adapt-react-class react/CodeEditor))
 
 (defn tabs
   "Controlled tabs with Hiccup labels and panels. Item values are strings."

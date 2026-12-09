@@ -7,17 +7,16 @@ defaults apply in an application and in the [live catalogue](https://natalie-o-p
 - **Base**: a Meridian component with the behaviour described below.
 - **Platform**: an existing HTML or Lustre feature, demonstrated without a wrapper.
 
-The catalogue contains **105 entries**: **97 core entries**, **four advanced widgets**,
-FilterService, FormValidation, CodeBlock and Icons. The examples are compiled against the library.
+The catalogue contains **106 entries**: **97 core entries**, **four advanced widgets**,
+FilterService, FormValidation, CodeBlock, CodeEditor and Icons. The examples are compiled against the library.
 Applications own business data, persistence, authorisation, formatting policies and
 server-side validation. Optional engines are bundled locally, not loaded from a CDN.
 
 React, Reagent, Vue and Angular currently cover Root, Button, Input, Textarea,
-Select, Card, Badge, Message, Dialog and Tabs. Their selects stay native. The
-105-entry ledger below describes the Lustre integration, not framework parity.
+Select, Card, Badge, Message, Dialog, Tabs and CodeEditor. Their selects stay native.
 See [framework setup](docs/frameworks.md) for packages and working examples.
-Shared-tree `View` boundaries expose canonical builders, but the catalogue's
-technology selector and per-framework source/API pages are not connected yet.
+Shared-tree `View` boundaries expose all canonical builders. Every catalogue entry
+runs in all six technologies, with generated source and API references.
 
 ## Core
 
@@ -143,10 +142,10 @@ technology selector and per-framework source/API pages are not connected yet.
 
 ### File (2)
 
-| Component                                       | Status | Meridian coverage                                                                                                                      |
-| ----------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| [FileUpload](src/meridian_ui/file_upload.gleam) | Base   | `meridian_ui/file_upload`, selection/drop validation, normalised FileList, multipart transport, progress and cancellation              |
-| [FileTree](src/meridian_ui/file_tree.gleam)     | Base   | `meridian_ui/file_tree`, typed files and folders, controlled expansion/selection, disabled entries and shared tree keyboard navigation |
+| Component                                       | Status | Meridian coverage                                                                                                                                             |
+| ----------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [FileUpload](src/meridian_ui/file_upload.gleam) | Base   | `meridian_ui/file_upload`, selection/drop validation, normalised FileList, multipart transport, progress and cancellation                                     |
+| [FileTree](src/meridian_ui/file_tree.gleam)     | Base   | `meridian_ui/file_tree`, typed files and folders, custom icon rendering, controlled expansion/selection, disabled entries and shared tree keyboard navigation |
 
 ### Misc (20)
 
@@ -191,11 +190,12 @@ technology selector and per-framework source/API pages are not connected yet.
 
 ## Additional controls
 
-### Code (1)
+### Code (2)
 
-| Component                                     | Status | Meridian coverage                                                                                                                             |
-| --------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| [CodeBlock](src/meridian_ui/code_block.gleam) | Base   | `meridian_ui/code_block`, escaped Gleam/JSON/TOML/HTML source, syntax colours, line numbers, Gleam function/type folding and full-source copy |
+| Component                                       | Status | Meridian coverage                                                                                                                               |
+| ----------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| [CodeBlock](src/meridian_ui/code_block.gleam)   | Base   | `meridian_ui/code_block`, escaped Gleam/JSON/TOML/HTML source, syntax colours, line numbers, Gleam function/type folding and full-source copy   |
+| [CodeEditor](src/meridian_ui/code_editor.gleam) | Base   | `meridian_ui/code_editor`, lazy local Monaco, controlled text, language, read-only mode, line numbers, wrapping, minimap and framework bindings |
 
 ### Visual (1)
 

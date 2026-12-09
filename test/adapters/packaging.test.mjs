@@ -8,14 +8,22 @@ test("packed adapters install, import, render and typecheck outside the workspac
   await mkdir("test-results", { recursive: true });
   const directory = await mkdtemp(resolve("test-results/consumer-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
+  execFileSync(process.execPath, ["scripts/check-package-versions.mjs"]);
+  const tarballs = resolve("test-results/packages");
+  await mkdir(tarballs, { recursive: true });
   const packages = JSON.parse(
     execFileSync(
       "npm",
-      ["pack", "--workspaces", "--json", "--pack-destination", directory],
+      ["pack", "--workspaces", "--json", "--pack-destination", tarballs],
       { encoding: "utf8" },
     ),
   );
   assert.equal(packages.length, 4);
+  assert.ok(
+    packages
+      .find((pkg) => pkg.name === "@meridian-ui/core")
+      .files.some((file) => file.path === "dist/ICON-NOTICES.md"),
+  );
   for (const pkg of packages) {
     assert.ok(pkg.files.some((file) => file.path === "dist/index.d.ts"));
     assert.ok(pkg.files.every((file) => !file.path.startsWith("src/")));
@@ -28,7 +36,7 @@ test("packed adapters install, import, render and typecheck outside the workspac
     );
   }
   const dependencies = Object.fromEntries(
-    packages.map((pkg) => [pkg.name, `file:${join(directory, pkg.filename)}`]),
+    packages.map((pkg) => [pkg.name, `file:${join(tarballs, pkg.filename)}`]),
   );
   const root = JSON.parse(await readFile("package.json", "utf8"));
   for (const name of [
@@ -37,6 +45,7 @@ test("packed adapters install, import, render and typecheck outside the workspac
     "vue",
     "@angular/core",
     "@angular/common",
+    "@angular/forms",
     "@angular/compiler",
     "rxjs",
     "@types/react",

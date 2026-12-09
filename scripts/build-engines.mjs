@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { build } from "esbuild";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { dirname, resolve, relative } from "node:path";
+import { monacoSanitizer } from "./engines/monaco-sanitizer.mjs";
 
 const output = "src/meridian_ui/internal/vendor";
 const check = process.argv.includes("--check");
@@ -33,9 +34,15 @@ for (const [entry, name] of bundles) {
     // Monaco's codicon font travels inside its stylesheet.
     loader: { ".ttf": "dataurl" },
     metafile: true,
+    plugins: [monacoSanitizer],
     write: false,
     outfile: `${output}/${name}.mjs`,
   });
+  if (name === "monaco/editor") {
+    const inputs = Object.keys(result.metafile.inputs);
+    assert.ok(inputs.includes("node_modules/dompurify/dist/purify.es.mjs"));
+    assert.ok(!inputs.some((path) => path.endsWith("/dompurify/dompurify.js")));
+  }
   for (const file of result.outputFiles) {
     // Monaco's stylesheet becomes a module that the editor adds on first mount.
     const css = file.path.endsWith(".css");

@@ -30,7 +30,7 @@ already provide these packages after building core and React.
 ```
 
 Exports: `root`, `button`, `input`, `textarea`, `select`, `card`, `badge`,
-`message`, `dialog`, `tabs`. Props use kebab-case: `:class`, `:default-value`,
+`message`, `dialog`, `tabs`, `view`, `code-editor`. Props use kebab-case: `:class`, `:default-value`,
 `:on-change`, `:on-open-change`, `:on-value-change`, `:aria-label`.
 Use string item values and enum props such as `:tone "success"`.
 Tabs convert Hiccup item labels and panels into React elements.
@@ -38,6 +38,10 @@ Other component children are ordinary Hiccup. Native attributes, form values,
 event objects and `:ref` callbacks reach the native elements unchanged.
 Controlled fields flush Reagent updates after `:on-change`/`:on-input` so React
 does not restore an outdated value or move the caret during fast typing.
+
+`[ui/code-editor {:value @code :on-change #(reset! code %) :language "clojure" :label "Code"}]`
+uses caller-owned text. Optional `:read-only`, `:disabled`, `:line-numbers`,
+`:word-wrap` and `:minimap` follow the [shared editor API](../../docs/frameworks.md#code-editor).
 
 ## Dev and tests
 
@@ -63,8 +67,8 @@ npm run serve:adapters
 
 `deps.edn` keeps the compiler and test sources in the dev alias. The Reagent 2
 alias overrides only the Reagent version. Shadow resolves npm packages from the
-root workspace. The node-test target bundles ESM dependencies rather than trying
-to require the ESM-only React package.
+root workspace. Browser builds use ESM imports so Monaco stays lazy and retains
+its module URLs. Node tests use Node 24's native support for requiring ESM packages.
 The gallery preserves separate compiled outputs for each version. The shared
 browser suite also checks controlled typing, caret position, checkbox state,
 refs and events in each version. `BROWSER=chromium` selects one engine.

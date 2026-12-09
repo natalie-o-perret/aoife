@@ -8,23 +8,33 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./legacy": {
       "types": "./dist/legacy.d.ts",
-      "import": "./dist/legacy.js"
+      "import": "./dist/legacy.js",
+      "default": "./dist/legacy.js"
     },
     "./data": {
       "types": "./dist/data.d.ts",
-      "import": "./dist/data.mjs"
+      "import": "./dist/data.mjs",
+      "default": "./dist/data.mjs"
     },
     "./view": {
       "types": "./dist/view.d.ts",
-      "import": "./dist/view.mjs"
+      "import": "./dist/view.mjs",
+      "default": "./dist/view.mjs"
+    },
+    "./code-editor": {
+      "types": "./dist/code-editor.d.ts",
+      "import": "./dist/code-editor.mjs",
+      "default": "./dist/code-editor.mjs"
     },
     "./components/*": {
       "types": "./dist/types/*.d.ts",
-      "import": "./dist/runtime/meridian_ui/meridian_ui/*.mjs"
+      "import": "./dist/runtime/meridian_ui/meridian_ui/*.mjs",
+      "default": "./dist/runtime/meridian_ui/meridian_ui/*.mjs"
     },
     "./attribute": "./dist/runtime/lustre/lustre/attribute.mjs",
     "./effect": "./dist/runtime/lustre/lustre/effect.mjs",

@@ -55,6 +55,8 @@ export async function buildElements(outdir) {
     "view.mjs",
     "view.d.ts",
     "view-lifecycle.mjs",
+    "code-editor.mjs",
+    "code-editor.d.ts",
   ])
     await cp(`packages/core/src/${file}`, `${outdir}/${file}`);
   await cp(

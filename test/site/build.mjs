@@ -45,9 +45,9 @@ test("stylesheet URLs carry their exact content version", async () => {
   }
 });
 
-test("the built catalogue has one compiled live example and exact source for all 105 entries", async () => {
-  assert.equal(entries.length, 105);
-  assert.equal(new Set(entries.map((entry) => entry.id)).size, 105);
+test("the built catalogue has one compiled live example and exact source for all 106 entries", async () => {
+  assert.equal(entries.length, 106);
+  assert.equal(new Set(entries.map((entry) => entry.id)).size, 106);
   assert.equal(
     entries.filter((entry) => entry.status === "Platform").length,
     5,
@@ -83,7 +83,7 @@ test("the built catalogue has one compiled live example and exact source for all
     entries.find((entry) => entry.id === "filterservice").group,
     "Utilities",
   );
-  for (const id of ["codeblock", "timepicker", "datetimepicker"])
+  for (const id of ["codeblock", "codeeditor", "timepicker", "datetimepicker"])
     assert.ok(entries.some((entry) => entry.id === id));
   for (const id of ["datepicker", "timepicker", "datetimepicker"])
     assert.equal(entries.find((entry) => entry.id === id).group, "Form");

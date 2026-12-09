@@ -9,5 +9,6 @@ export { Message, type MessageProps } from "./message.js";
 export { Dialog, type DialogProps } from "./dialog.js";
 export { Tabs } from "./tabs.js";
 export { View, type ViewProps } from "./view.js";
+export { CodeEditor, type CodeEditorProps } from "./code-editor.js";
 export type { TabItem, TabsProps } from "./tab-item.js";
 export type { Appearance, Theme, Tone } from "@meridian-ui/core";

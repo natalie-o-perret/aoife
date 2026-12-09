@@ -2144,7 +2144,6 @@
   }
   .meridian-tree [role="group"] {
     --tree-connector-start: -9px;
-    --tree-connector-width: 17px;
     margin-inline-start: 16px;
     padding-inline-start: 9px;
   }
@@ -2159,14 +2158,20 @@
     position: absolute;
     inset-block-start: 50%;
     inset-inline-start: var(--tree-connector-start, 0px);
-    /* Reach the toggle box, centred in its 32px slot. */
-    inline-size: var(--tree-connector-width, 8px);
+    /* Stop at the box edge, including caller-sized toggles. */
+    inline-size: calc(
+      var(--tree-toggle-size, 32px) / 2 - var(--tree-toggle-box-size, 16px) /
+        2 - var(--tree-connector-start, 0px)
+    );
     border-block-start: var(--tree-line-width, 1px) dashed var(--border);
     pointer-events: none;
   }
   /* Leaves have no box, so the connector runs on to the icon. */
   .meridian-tree-row:has(> .meridian-tree-spacer)::before {
-    inline-size: 41px;
+    inline-size: calc(
+      var(--tree-toggle-size, 32px) + var(--tree-label-padding-inline, 12px) -
+        3px
+    );
   }
   .meridian-tree [role="treeitem"] {
     position: relative;
@@ -2192,7 +2197,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    min-block-size: 40px;
+    min-block-size: var(--tree-row-height, 40px);
     border-radius: var(--radius-small, 8px);
     user-select: none;
   }
@@ -2210,36 +2215,57 @@
     align-items: center;
     gap: 8px;
   }
+  .meridian-file-tree-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
   .meridian-file-tree-label .meridian-icon {
     inline-size: 18px;
     block-size: 18px;
-    color: var(--muted);
+    color: inherit;
   }
   .meridian-tree [aria-selected="true"] > .meridian-tree-row {
     background: var(--accent-soft);
     color: var(--accent);
   }
   .meridian-tree-spacer {
-    inline-size: 32px;
+    inline-size: var(--tree-toggle-size, 32px);
     flex-shrink: 0;
   }
   .meridian-tree-toggle {
     position: relative;
     display: inline-grid;
-    flex: 0 0 32px;
-    block-size: 32px;
+    flex: 0 0 var(--tree-toggle-size, 32px);
+    block-size: var(--tree-toggle-size, 32px);
     place-items: center;
     cursor: pointer;
-    font-size: 0.75rem;
+    /* Keep the native text as a no-CSS fallback, with replaceable visual glyphs. */
+    font-size: 0;
     font-weight: 650;
+    color: var(--tree-toggle-colour, inherit);
   }
   .meridian-tree-toggle::before {
     content: "";
     position: absolute;
-    inline-size: 16px;
-    block-size: 16px;
-    border: 1px solid var(--tree-box-colour, var(--muted));
-    border-radius: 2px;
+    inline-size: var(--tree-toggle-box-size, 16px);
+    block-size: var(--tree-toggle-box-size, 16px);
+    border: var(--tree-toggle-border-width, 1px) solid
+      var(--tree-box-colour, var(--muted));
+    border-radius: var(--tree-toggle-radius, 2px);
+  }
+  .meridian-tree-toggle::after {
+    content: var(--tree-expand-symbol, "+");
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: var(--tree-toggle-font-size, 0.75rem);
+    pointer-events: none;
+  }
+  [aria-expanded="true"] > .meridian-tree-row > .meridian-tree-toggle::after,
+  [aria-expanded="true"] > .meridian-tree-toggle::after {
+    content: var(--tree-collapse-symbol, "−");
   }
   .meridian-tree-table-label,
   .meridian-tree-table-toggle {
@@ -2254,9 +2280,9 @@
     outline-offset: -2px;
   }
   .meridian-tree-table :is(.meridian-tree-toggle, .meridian-tree-spacer) {
-    flex: 0 0 24px;
-    inline-size: 24px;
-    block-size: 32px;
+    flex: 0 0 var(--tree-toggle-size, 24px);
+    inline-size: var(--tree-toggle-size, 24px);
+    block-size: var(--tree-toggle-size, 32px);
   }
   .meridian-tree-table tbody th {
     position: relative;
@@ -2278,7 +2304,8 @@
     border-block-start: var(--tree-line-width, 1px) dashed var(--border);
   }
   .meridian-tree-row [data-tree-select] {
-    padding: 8px 12px;
+    padding: var(--tree-label-padding-block, 8px)
+      var(--tree-label-padding-inline, 12px);
     cursor: pointer;
   }
   .meridian-org-chart {
@@ -3776,6 +3803,82 @@
     background: var(--accent-soft);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
   }
+  select[data-meridian-select-ready] {
+    appearance: none;
+    padding-inline-end: 32px;
+    --select-arrow: var(--muted);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--select-arrow) 50%),
+      linear-gradient(135deg, var(--select-arrow) 50%, transparent 50%);
+    background-position:
+      right 17px top 50%,
+      right 13px top 50%;
+    background-size: 4px 4px;
+    background-repeat: no-repeat;
+  }
+  select[data-meridian-select-ready]:dir(rtl) {
+    background-position:
+      left 13px top 50%,
+      left 17px top 50%;
+  }
+  select[data-meridian-select-ready][aria-expanded="true"] {
+    --select-arrow: var(--accent);
+    background-image:
+      linear-gradient(135deg, transparent 50%, var(--select-arrow) 50%),
+      linear-gradient(45deg, var(--select-arrow) 50%, transparent 50%);
+  }
+  .meridian-select-popup {
+    min-inline-size: min(
+      150px,
+      var(--meridian-overlay-width, calc(100vw - 16px))
+    );
+    padding: 6px;
+    font: inherit;
+  }
+  .meridian-select-popup .meridian-autocomplete-option {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-block-size: 40px;
+    margin: 2px 0;
+    padding: 9px 12px;
+    font-size: 0.75rem;
+  }
+  .meridian-select-popup .meridian-autocomplete-value {
+    font-weight: inherit;
+  }
+  .meridian-select-popup .meridian-autocomplete-option[data-active="true"] {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  }
+  .meridian-select-popup .meridian-autocomplete-option[aria-selected="true"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 700;
+  }
+  .meridian-select-popup
+    .meridian-autocomplete-option[aria-selected="true"]::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    margin-inline-start: auto;
+    border-right: 1.8px solid currentColor;
+    border-bottom: 1.8px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  @media (forced-colors: active) {
+    select[data-meridian-select-ready] {
+      appearance: auto;
+    }
+    .meridian-select-popup .meridian-autocomplete-option[data-active="true"] {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+    .meridian-select-popup .meridian-autocomplete-option[aria-selected="true"] {
+      color: HighlightText;
+      background: Highlight;
+    }
+  }
   /* Mounted single selects use the themed listbox when the native picker cannot be styled. */
   @supports (appearance: base-select) {
     select > button.select-button {
@@ -3955,6 +4058,38 @@
 :root:has(.meridian-ui .meridian-dialog:modal) {
   overflow: hidden;
   scrollbar-gutter: stable;
+}
+.meridian-code-editor {
+  display: block;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+.meridian-code-editor-surface {
+  block-size: var(--meridian-code-editor-height, 20rem);
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small, 8px);
+  background: var(--panel);
+}
+.meridian-code-editor-surface:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.meridian-code-editor-fallback {
+  inline-size: 100%;
+  block-size: calc(100% - 3rem);
+  font-family: monospace;
+  resize: none;
+}
+.meridian-code-editor-hint {
+  margin-block: 8px 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.meridian-code-editor-surface .monaco-editor :is(input, textarea, button) {
+  min-height: 0;
+  border-radius: 0;
 }
 :where(.meridian-ui.ui-shell) {
   display: grid;

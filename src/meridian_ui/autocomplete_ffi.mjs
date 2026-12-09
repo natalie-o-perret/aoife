@@ -34,6 +34,7 @@ export function setupAutocompletes(root, signal) {
     "aria-expanded",
     "aria-controls",
     "aria-activedescendant",
+    "data-meridian-select-ready",
   ];
   const owned = (input) =>
     (input?.matches?.("input[data-meridian-autocomplete]") ||
@@ -69,7 +70,10 @@ export function setupAutocompletes(root, signal) {
       "[data-suggestion-index]",
     )) {
       const offset = Number(option.dataset.suggestionIndex);
-      option.setAttribute("aria-selected", String(offset === current.index));
+      if (fallbackSelect(current.input))
+        option.dataset.active = String(offset === current.index);
+      else
+        option.setAttribute("aria-selected", String(offset === current.index));
       if (offset === current.index) {
         current.input.setAttribute("aria-activedescendant", option.id);
         option.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -137,7 +141,10 @@ export function setupAutocompletes(root, signal) {
         if (option.disabled) row.setAttribute("aria-disabled", "true");
         else row.dataset.suggestionIndex = String(enabledIndex++);
         row.setAttribute("role", "option");
-        row.setAttribute("aria-selected", "false");
+        row.setAttribute(
+          "aria-selected",
+          String(select && option.index === input.selectedIndex),
+        );
         row.append(
           element(
             "span",
@@ -451,6 +458,7 @@ export function setupAutocompletes(root, signal) {
         if (!fallbackSelect(input))
           input.setAttribute("aria-autocomplete", "list");
         input.setAttribute("aria-expanded", "false");
+        if (fallbackSelect(input)) input.dataset.meridianSelectReady = "true";
       }
       input.removeAttribute("list");
     }

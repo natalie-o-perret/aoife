@@ -2,12 +2,14 @@ import assert from "node:assert/strict";
 import { expect } from "playwright/test";
 import { treeAppearance } from "./tree-appearance.mjs";
 import { editorChecks } from "./editor.mjs";
+import { codeEditorChecks } from "./code-editor.mjs";
 import { appearanceChecks } from "./appearance.mjs";
 import { tooltipLayout } from "./tooltip-layout.mjs";
 import { autocompleteLayout } from "./autocomplete-layout.mjs";
 
 export async function refinements(page, open) {
   await editorChecks(page, open);
+  await codeEditorChecks(page, open);
   await tooltipLayout(page, open);
   await autocompleteLayout(page, open);
   const iconFrame = await open("iconfield");

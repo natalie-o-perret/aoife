@@ -6,4 +6,5 @@ export { Badge, Message } from "./feedback.js";
 export { Dialog } from "./dialog.js";
 export { Tabs, type TabItem } from "./tabs.js";
 export { View } from "./view.js";
+export { CodeEditor } from "./code-editor.js";
 export type { Appearance, Theme, Tone } from "@meridian-ui/core";

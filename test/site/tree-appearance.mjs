@@ -56,6 +56,54 @@ export async function treeAppearance(page, open) {
       await properties.getByLabel(label, { exact: true }).check();
       await expect(tree).toHaveAttribute(attribute, "true");
     }
+    await properties
+      .getByRole("combobox", { name: "Toggle glyphs", exact: true })
+      .selectOption("arrows");
+    await properties
+      .getByLabel("Toggle box size (px)", { exact: true })
+      .fill("12");
+    await properties
+      .getByLabel("Toggle border width (px)", { exact: true })
+      .fill("2");
+    await properties
+      .getByLabel("Accent-coloured toggles", { exact: true })
+      .check();
+    const decoration = table ? toggle.locator(".meridian-tree-toggle") : toggle;
+    await expect
+      .poll(() =>
+        decoration.evaluate((el) => getComputedStyle(el, "::before").width),
+      )
+      .toBe("12px");
+    await expect
+      .poll(() =>
+        decoration.evaluate(
+          (el) => getComputedStyle(el, "::before").borderWidth,
+        ),
+      )
+      .toBe("2px");
+    await expect
+      .poll(() =>
+        decoration.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return (
+            style.getPropertyValue("--tree-toggle-colour").trim() ===
+            style.getPropertyValue("--accent").trim()
+          );
+        }),
+      )
+      .toBe(true);
+    const custom = await decoration.evaluate((el) => ({
+      glyph: getComputedStyle(el, "::after").content,
+      border: getComputedStyle(el, "::before").borderWidth,
+      colour: getComputedStyle(el).color,
+    }));
+    assert.ok(
+      custom.glyph.includes(
+        (await expanded.getAttribute("aria-expanded")) === "true" ? "▾" : "▸",
+      ),
+    );
+    assert.equal(custom.border, "2px");
+    assert.notEqual(custom.colour, "transparent");
     await toggle.scrollIntoViewIfNeeded();
     const initial = await expanded.getAttribute("aria-expanded");
     await toggle.click();

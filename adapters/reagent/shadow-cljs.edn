@@ -1,7 +1,8 @@
 {:deps {:aliases [:dev]}
  :js-options {:js-package-dirs ["../../node_modules"]}
  :builds
- {:example {:target :browser
+  {:example {:target :esm
+             :js-options {:js-provider :import}
             :output-dir "../../examples/adapters/reagent/dist"
             :asset-path "./dist"
             :modules {:main {:init-fn meridian-example.core/init}}}
@@ -9,12 +10,12 @@
               :output-dir "dist/catalogue"
               :js-options {:js-provider :import}
               :modules {:reagent {:exports {start meridian-catalogue.reagent/start}}}}
-  :browser-test {:target :browser
+   :browser-test {:target :esm
+                  :js-options {:js-provider :import}
                  :output-dir "dist/browser"
                  :asset-path "/adapters/reagent/dist/browser"
                  :modules {:main {:init-fn meridian-ui.controls-fixture/init}}}
   :test {:target :node-test
-         :js-options {:js-provider :shadow}
+          :js-options {:js-provider :require}
          :output-to "dist/test.cjs"
-         :ns-regexp "-test$"
-         :autorun true}}}
+          :ns-regexp "-test$"}}}

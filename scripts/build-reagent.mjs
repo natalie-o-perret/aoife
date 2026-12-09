@@ -20,6 +20,7 @@ for (const [name, alias] of [
     ],
     { cwd, stdio: "inherit" },
   );
+  execFileSync(process.execPath, ["dist/test.cjs"], { cwd, stdio: "inherit" });
   const directory = `${cwd}/dist/${name}`;
   await mkdir(directory, { recursive: true });
   await cp("examples/adapters/reagent/dist/main.js", `${directory}/main.js`);

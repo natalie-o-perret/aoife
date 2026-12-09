@@ -1,27 +1,32 @@
 # Meridian for Angular
 
 Standalone Angular 21 directives and components, using the same Meridian core and
-stylesheet as the other adapters. No global mount or custom value accessor.
+stylesheet as the other adapters. No global mount is needed.
 
 Import `@meridian-ui/core/styles.css` once in your application's global styles.
 Import the standalone classes you use from `@meridian-ui/angular`:
 
-| Export     | Host                         | Inputs                                                                               |
-| ---------- | ---------------------------- | ------------------------------------------------------------------------------------ |
-| `Root`     | `[meridianRoot]`             | `theme` light/dark/system, `appearance` rounded/square/playful/fantasy               |
-| `Button`   | `button[meridianButton]`     | `variant` default/primary/text/icon, `type` defaults to button                       |
-| `Input`    | `input[meridianInput]`       | Native attributes and Angular forms                                                  |
-| `Textarea` | `textarea[meridianTextarea]` | Native attributes and Angular forms                                                  |
-| `Select`   | `select[meridianSelect]`     | Native select and options                                                            |
-| `Card`     | `section[meridianCard]`      | Native attributes                                                                    |
-| `Badge`    | `[meridianBadge]`            | `tone` success/warning/danger/accent                                                 |
-| `Message`  | `[meridianMessage]`          | `tone` info/success/warning/danger, `role` defaults to status                        |
-| `Dialog`   | `dialog[meridianDialog]`     | Required `id`, `title`, controlled `open` and `openChange`                           |
-| `Tabs`     | `meridian-tabs`              | Required `id`, `label`, `items`, controlled `value` and `valueChange`, `orientation` |
+| Export       | Host                         | Inputs                                                                                  |
+| ------------ | ---------------------------- | --------------------------------------------------------------------------------------- |
+| `Root`       | `[meridianRoot]`             | `theme` light/dark/system, `appearance` rounded/square/playful/fantasy                  |
+| `Button`     | `button[meridianButton]`     | `variant` default/primary/text/icon, `type` defaults to button                          |
+| `Input`      | `input[meridianInput]`       | Native attributes and Angular forms                                                     |
+| `Textarea`   | `textarea[meridianTextarea]` | Native attributes and Angular forms                                                     |
+| `Select`     | `select[meridianSelect]`     | Native select and options                                                               |
+| `Card`       | `section[meridianCard]`      | Native attributes                                                                       |
+| `Badge`      | `[meridianBadge]`            | `tone` success/warning/danger/accent                                                    |
+| `Message`    | `[meridianMessage]`          | `tone` info/success/warning/danger, `role` defaults to status                           |
+| `Dialog`     | `dialog[meridianDialog]`     | Required `id`, `title`, controlled `open` and `openChange`                              |
+| `Tabs`       | `meridian-tabs`              | Required `id`, `label`, `items`, controlled `value` and `valueChange`, `orientation`    |
+| `CodeEditor` | `meridian-code-editor`       | `value` / `valueChange`, label, language and editor options, or an Angular form control |
 
 `Root` defaults to light and rounded. Native controls keep their element identity,
 events, names, constraints and refs. Use `formControl`, `formControlName` or `ngModel`
 on the actual input/select/textarea with your usual Angular forms imports.
+
+`CodeEditor` provides a `ControlValueAccessor` for `formControl`, disabled and
+touched state. Import `ReactiveFormsModule` when using reactive forms.
+See [code editor setup](../../docs/frameworks.md#code-editor).
 
 ## Controlled components
 

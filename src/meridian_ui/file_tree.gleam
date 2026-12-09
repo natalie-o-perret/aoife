@@ -1,5 +1,5 @@
+import gleam/dict
 import gleam/list
-import gleam/set
 import lustre/attribute.{type Attribute} as a
 import lustre/element.{type Element}
 import lustre/element/html as h
@@ -23,7 +23,23 @@ pub fn view(
   attrs: List(Attribute(msg)),
   entries: List(Entry),
 ) -> Element(msg) {
-  let folders = folder_ids(entries) |> set.from_list
+  view_with_icons(label, mode, model, on_action, attrs, entries, default_icon)
+}
+
+/// Decorative icons receive the original entry and its current expansion state.
+pub fn view_with_icons(
+  label: String,
+  mode: Mode,
+  model: tree.Model,
+  on_action: fn(tree.Action) -> msg,
+  attrs: List(Attribute(msg)),
+  entries: List(Entry),
+  render_icon: fn(Entry, Bool) -> Element(msg),
+) -> Element(msg) {
+  let indexed =
+    flatten(entries)
+    |> list.map(fn(entry) { #(entry.id, entry) })
+    |> dict.from_list
   tree.view_with(
     label,
     mode,
@@ -32,17 +48,25 @@ pub fn view(
     [a.class("meridian-file-tree"), ..attrs],
     list.map(entries, node),
     fn(node) {
+      let assert Ok(entry) = dict.get(indexed, node.id)
       h.span([a.class("meridian-file-tree-label")], [
-        icon.view(
-          case set.contains(folders, node.id) {
-            True -> icon.Folder
-            False -> icon.File
-          },
-          [],
-        ),
+        h.span([a.class("meridian-file-tree-icon"), a.aria_hidden(True)], [
+          render_icon(entry, list.contains(model.expanded, entry.id)),
+        ]),
         h.text(node.label),
       ])
     },
+  )
+}
+
+pub fn default_icon(entry: Entry, expanded: Bool) -> Element(msg) {
+  icon.view(
+    case entry, expanded {
+      File(..), _ -> icon.File
+      Folder(..), True -> icon.FolderOpen
+      Folder(..), False -> icon.Folder
+    },
+    [],
   )
 }
 
@@ -54,11 +78,11 @@ fn node(entry: Entry) -> hierarchy.Node {
   }
 }
 
-fn folder_ids(entries: List(Entry)) -> List(String) {
+fn flatten(entries: List(Entry)) -> List(Entry) {
   list.flat_map(entries, fn(entry) {
     case entry {
-      File(..) -> []
-      Folder(id, _, _, children) -> [id, ..folder_ids(children)]
+      File(..) -> [entry]
+      Folder(_, _, _, children) -> [entry, ..flatten(children)]
     }
   })
 }

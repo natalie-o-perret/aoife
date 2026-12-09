@@ -16,8 +16,10 @@ export function setupDialogDrag(root, signal) {
       const dialog = header?.closest("dialog.meridian-dialog[open]");
       if (
         !dialog ||
+        event.defaultPrevented ||
         dialog.classList.contains("meridian-drawer") ||
-        dialog.parentElement?.closest(".meridian-ui") !== root ||
+        (dialog !== root &&
+          dialog.parentElement?.closest(".meridian-ui") !== root) ||
         !desktop.matches ||
         event.button !== 0 ||
         !event.isPrimary ||
@@ -60,19 +62,22 @@ export function setupDialogDrag(root, signal) {
     { signal },
   );
   const stop = (event) => {
-    if (drag?.id !== event.pointerId) return;
+    if (!drag || (event && drag.id !== event.pointerId)) return;
     if (drag.header.hasPointerCapture?.(drag.id))
       drag.header.releasePointerCapture(drag.id);
     drag = undefined;
   };
   doc.addEventListener("pointerup", stop, { signal });
   doc.addEventListener("pointercancel", stop, { signal });
+  signal.addEventListener("abort", () => stop(), { once: true });
   // `close` doesn't bubble, so listen while it passes down.
   root.addEventListener(
     "close",
     (event) => {
-      if (event.target.matches?.(".meridian-dialog"))
+      if (event.target.matches?.(".meridian-dialog") && !event.target.open) {
         event.target.style.translate = "";
+        if (drag?.dialog === event.target) stop();
+      }
     },
     { capture: true, signal },
   );

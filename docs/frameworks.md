@@ -48,10 +48,13 @@ intact when copying assets instead of using a bundler. No remote font is needed.
 - [Lustre](../README.md#use-with-lustre): the unchanged root Gleam package.
 
 Each new adapter covers Root, Button, Input, Textarea, Select, Card, Badge, Message,
-Dialog and Tabs. The rest of the Lustre catalogue has not been wrapped yet.
+Dialog, Tabs and CodeEditor. Other components are available through `View`.
 New selects remain native rather than invoking the DOM-mutating enhanced picker.
 
 Applications own selected tabs, dialog state, form values and business logic.
+Dialog headers support desktop pointer dragging, clamp to the viewport and reset
+their position on close. Drag listeners are scoped to each open dialog and removed
+on close or unmount. Touch layouts keep their normal centred placement.
 Dialogs request a close. Commit that request in application state. Tabs support
 arrow keys, Home/End, disabled skipping and RTL. Panels remain mounted when hidden.
 
@@ -133,7 +136,35 @@ Example views come from the compiled Gleam definitions. The site build rewrites
 that JavaScript into readable script and ClojureScript, so they can't drift from
 the running example. A Gleam construct the translator doesn't know fails the build.
 `npm run test:site:technologies` checks that each host renders the same DOM as
-Lustre, before and after a preset, for all 105 entries.
+Lustre, before and after a preset, for all 106 entries.
+
+## Code editor
+
+All integrations share a lazy, locally bundled Monaco engine and caller-owned
+text. Include the canonical CSS and place the editor inside a `.meridian-ui`
+root. The engine follows that root's theme and accent. Monaco shares one syntax
+theme across editors on a page. Workers need `worker-src blob:` in a strict CSP.
+Its bundled stylesheet is inserted on first mount. Set
+`--meridian-code-editor-height` to change the default 20rem height.
+
+- Lustre: `code_editor.view(id, label, language, value, Changed, attrs)`, then
+  `code_editor.mount(id)`. Keep and call the returned disposer. `view_with` accepts
+  `Options` for read-only mode, line numbers, wrapping and the minimap.
+- React: `<CodeEditor value={code} onChange={setCode} language="typescript" label="Code" />`.
+- Vue: `<CodeEditor v-model="code" language="typescript" label="Code" />`.
+- Angular: `<meridian-code-editor [formControl]="code" language="typescript" label="Code" />`.
+  Import `CodeEditor` and `ReactiveFormsModule`. Signal bindings can use `[value]`
+  and `(valueChange)` instead. Form disabled and touched states are supported.
+- Reagent: `[ui/code-editor {:value @code :on-change #(reset! code %) :language "clojure" :label "Code"}]`.
+- Vanilla: `mountCodeEditor(host, { value, onChange, language, label })` from
+  `@meridian-ui/core/code-editor` returns `ready`, `update(options)` and `dispose()`.
+  The host must be empty and unowned. The promise settles after the engine loads
+  or a plain-text fallback is retained, indicated by `data-editor-state="error"`.
+
+Native bindings also accept `readOnly`, `disabled`, `lineNumbers`, `wordWrap` and
+`minimap`. Reagent uses kebab-case prop names. Tab indents inside Monaco.
+Ctrl+M toggles Tab navigation, or Ctrl+Shift+M on macOS. Unknown language IDs
+use plain text. Loading or failing to load the engine does not discard edits.
 
 ## Run and verify the examples
 
@@ -157,3 +188,19 @@ modal focus and Escape, unmount/remount, light/dark themes, RTL, desktop/narrow
 layouts, emulated portrait/landscape touch and automated accessibility checks. It also measures in-page click/key to
 painted updates with reduced motion, using an initial p95 budget of 100ms. These
 new integrations have no previous baseline. There is no claimed speed-up.
+
+## Versioning and releases
+
+`npm run check:versions` keeps the Gleam package, all four npm packages, their Core
+dependencies and the lockfile aligned. Use matching source and npm assets in apps.
+
+Quality builds packages, catalogue assets and browser fixtures once. Browser jobs
+download that build instead of recompiling it. Pages uses the same successful
+`main` build. The packed-consumer test installs the tarballs kept in the
+`npm-packages` workflow artifact, outside the workspaces.
+
+The manual `Prepare npm release` workflow defaults to verification and tarballs
+only. Before enabling publication, confirm ownership of the `@meridian-ui` scope,
+choose a root licence and add its identifier to each npm package. Publication
+refuses missing licence metadata. Configure the `npm` environment with required
+reviewers and an `NPM_TOKEN`, or npm trusted publishing for this workflow.

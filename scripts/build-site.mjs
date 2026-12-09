@@ -30,9 +30,10 @@ const angularTemplates = {
 const output = "dist";
 execFileSync("gleam", ["build"], { cwd: project, stdio: "inherit" });
 // Framework previews import the built adapters and the compiled Reagent host.
-execFileSync(process.execPath, ["scripts/build-adapters.mjs"], {
-  stdio: "inherit",
-});
+if (!process.argv.includes("--built"))
+  execFileSync(process.execPath, ["scripts/build-adapters.mjs"], {
+    stdio: "inherit",
+  });
 execFileSync(
   "clojure",
   [
@@ -105,7 +106,7 @@ assert.equal(entries.filter((entry) => entry.section === "Core").length, 97);
 assert.equal(entries.filter((entry) => entry.group === "Advanced").length, 4);
 assert.equal(
   entries.filter((entry) => entry.section === "Additional controls").length,
-  2,
+  3,
 );
 assert.equal(
   entries.filter((entry) => entry.section === "Utilities").length,

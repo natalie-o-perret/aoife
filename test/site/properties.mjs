@@ -135,6 +135,17 @@ export async function propertyInteractions(page, open) {
   await form.getByLabel("Multiple selection", { exact: true }).uncheck();
   await page.locator("iframe").scrollIntoViewIfNeeded();
   await expect(files.locator('[aria-selected="true"]')).toHaveCount(1);
+  const selectedFile = await files
+    .locator('[aria-selected="true"]')
+    .getAttribute("data-tree-id");
+  await form.getByLabel("Custom file-type icons", { exact: true }).check();
+  await page.locator("iframe").scrollIntoViewIfNeeded();
+  await expect(app.locator('[data-file-type-icon="true"]')).toHaveCount(1);
+  await expect(app).toHaveAccessibleName("app.gleam");
+  await expect(files.locator('[aria-selected="true"]')).toHaveAttribute(
+    "data-tree-id",
+    selectedFile,
+  );
 
   frame = await open("menu");
   form = page.getByRole("form", {

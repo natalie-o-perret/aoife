@@ -49,3 +49,10 @@
         item (-> form (nth 2) :items first)]
     (is (react/isValidElement (:label item)))
     (is (react/isValidElement (:panel item)))))
+
+(deftest code-editor-renders-without-a-browser
+  (let [html (render [ui/code-editor {:value "(inc 1)" :language "clojure"
+                                     :label "Code" :read-only true
+                                     :on-change identity}])]
+    (is (str/includes? html "meridian-code-editor"))
+    (is (str/includes? html "Tab indents"))))

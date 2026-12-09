@@ -33,7 +33,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
 )) {
   const engine = engines[name];
   assert.ok(engine, `Unknown browser: ${name}`);
-  test(`${name}: all 105 shared example definitions render and accept properties`, async () => {
+  test(`${name}: all ${entries.length} shared example definitions render and accept properties`, async () => {
     const browser = await engine.launch({ headless: true });
     try {
       const page = await browser.newPage();

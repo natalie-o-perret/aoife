@@ -4,6 +4,7 @@ import { chromium, firefox, webkit } from "playwright";
 import { expect } from "playwright/test";
 import { serve } from "./server.mjs";
 import { treeConnectors } from "./tree-connectors.mjs";
+import { treeControls } from "./tree-controls.mjs";
 
 const server = await serve();
 test.after(() => server.close());
@@ -61,6 +62,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         );
         await leaf.locator("[data-tree-select]").dblclick();
         await expect(leaf).not.toHaveAttribute("aria-expanded");
+        await treeControls(page, tree);
         await tree.evaluate((el) => (el.dataset.treeLines = "false"));
         assert.equal(
           await leaf

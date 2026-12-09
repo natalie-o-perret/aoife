@@ -46,7 +46,10 @@ import "@meridian-ui/core/styles.css";
   Panels stay mounted. Core helpers supply keyboard navigation, disabled skipping
   and inherited RTL. Missing or disabled values display the 1st enabled item.
 
-All components forward refs to their native outer element and merge `className`.
+Native-element components forward refs to their outer element and merge `className`.
+`CodeEditor` takes controlled `value` / `onChange(string)`, `label`, `language`,
+`readOnly`, `disabled`, `lineNumbers`, `wordWrap` and `minimap`. It owns the editor
+DOM and disposes it on unmount. See [code editor setup](../../docs/frameworks.md#code-editor).
 Application state and events remain caller-owned. IDs must be unique in the page.
 Focus the dialog opener in its click handler when pointer clicks must restore
 opener focus on browsers that do not focus clicked buttons, such as Safari.
@@ -72,7 +75,8 @@ behaviour are not measured.
 
 ## Limits
 
-This initial adapter covers the 10 shared components, not every Gleam widget.
+Native wrappers cover the initial shared components and CodeEditor. `View` renders
+other canonical component trees without claiming native React component parity.
 Select stays native. Dialog requires native `showModal` support and opens after
 hydration, not in server HTML. System theme initially renders light on the server
 and observes the browser preference after mounting. CSS loading is caller-owned.

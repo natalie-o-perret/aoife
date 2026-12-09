@@ -5,4 +5,5 @@ export * from "./content.js";
 export * from "./dialog.js";
 export * from "./tabs.js";
 export * from "./view.js";
+export * from "./code-editor.js";
 export type { Appearance, Theme, Tone } from "@meridian-ui/core";

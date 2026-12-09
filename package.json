@@ -2,6 +2,9 @@
   "name": "meridian-ui-browser-checks",
   "private": true,
   "type": "module",
+  "overrides": {
+    "dompurify": "$dompurify"
+  },
   "workspaces": [
     "packages/core",
     "adapters/react",
@@ -20,6 +23,7 @@
     "test:site:browser": "node test/site/browser.mjs",
     "build:engines": "node scripts/build-engines.mjs",
     "check:engines": "node scripts/build-engines.mjs --check",
+    "check:versions": "node scripts/check-package-versions.mjs",
     "build:core": "node scripts/build-core.mjs",
     "build:adapters": "node scripts/build-adapters.mjs",
     "build:reagent": "node scripts/build-reagent.mjs",
@@ -27,9 +31,10 @@
     "test:adapters": "node --test test/adapters/*.test.mjs adapters/react/test/*ssr.test.mjs adapters/vue/test/*.test.mjs",
     "test:adapters:browser": "node test/adapters/browser.mjs",
     "test:views:browser": "node --test test/adapters/view-browser.mjs test/adapters/framework-view-browser.mjs",
+    "test:code-editor:browser": "node --test test/adapters/code-editor-browser.mjs",
     "test:catalogue-views": "node --test test/adapters/catalogue-views.mjs",
     "test:site:technologies": "node --test test/site/technologies.mjs",
-    "build:adapter-examples": "npm run typecheck:adapters && node scripts/build-adapter-examples.mjs",
+    "build:adapter-examples": "node scripts/build-adapter-examples.mjs",
     "serve:adapters": "node scripts/serve-adapters.mjs"
   },
   "devDependencies": {
@@ -51,6 +56,7 @@
     "@types/react": "18.3.27",
     "@types/react-dom": "18.3.7",
     "axe-core": "4.14.0",
+    "dompurify": "3.5.1",
     "echarts": "6.1.0",
     "esbuild": "0.28.2",
     "imask": "7.6.1",

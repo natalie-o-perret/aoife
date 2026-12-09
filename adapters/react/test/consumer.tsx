@@ -10,6 +10,7 @@ import {
   Message,
   Dialog,
   Tabs,
+  CodeEditor,
   type TabItem,
   type Theme,
 } from "@meridian-ui/react";
@@ -21,6 +22,12 @@ const items: TabItem[] = [
 
 export const consumer = (
   <Root ref={createRef<HTMLDivElement>()} theme={theme} dir="rtl">
+    <CodeEditor
+      value="const count = 1;"
+      language="typescript"
+      label="Code"
+      onChange={(value) => value.toUpperCase()}
+    />
     <Card ref={createRef<HTMLElement>()} aria-label="Card">
       <Button
         ref={createRef<HTMLButtonElement>()}

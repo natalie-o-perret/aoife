@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
@@ -11,12 +12,28 @@ import * as Vue from "@meridian-ui/vue";
 import { nextTab } from "@meridian-ui/core";
 import { mount } from "@meridian-ui/core/legacy";
 import { mountView } from "@meridian-ui/core/view";
+import { mountCodeEditor } from "@meridian-ui/core/code-editor";
 import { list, properties, text } from "@meridian-ui/core/data";
 import { primary } from "@meridian-ui/core/components/button";
 import { to_string } from "@meridian-ui/core/runtime/lustre/lustre/element.mjs";
 
 assert.equal(typeof mount, "function");
 assert.equal(typeof mountView, "function");
+assert.equal(typeof mountCodeEditor, "function");
+const require = createRequire(import.meta.url);
+assert.equal(
+  require("@meridian-ui/react").Button,
+  React.Button,
+  "Reagent's Node tests can use native ESM require",
+);
+assert.match(
+  renderToString(createElement(React.CodeEditor, { value: "draft" })),
+  /meridian-code-editor/,
+);
+assert.match(
+  await renderVue(h(Vue.CodeEditor, { modelValue: "draft" })),
+  /meridian-code-editor/,
+);
 const tree = primary(properties({}), list([text("Shared")]));
 assert.match(to_string(tree), /primary-button/);
 assert.match(to_string(tree), />Shared<\/button>/);
@@ -48,6 +65,7 @@ for (const adapter of [React, Vue])
     "Dialog",
     "Tabs",
     "View",
+    "CodeEditor",
   ])
     assert.ok(adapter[name], `${name} is exported`);
 const react = renderToString(

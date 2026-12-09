@@ -1,5 +1,6 @@
 (ns meridian-ui.controls-fixture
   (:require [meridian-ui.reagent :as ui]
+            [meridian-ui.code-editor-fixture :as code-editor]
             [reagent.core :as r]
             [reagent.dom.client :as dom]))
 
@@ -29,4 +30,7 @@
 
 (defn init []
   (aset js/window "controlRefs" #js {})
-  (dom/render (dom/create-root (.getElementById js/document "app")) [controls]))
+  (let [host (.getElementById js/document "app")]
+    (if (.has (js/URLSearchParams. (.-search js/location)) "code-editor")
+      (code-editor/prepare host)
+      (dom/render (dom/create-root host) [controls]))))

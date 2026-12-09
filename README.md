@@ -8,7 +8,7 @@ or [see the original dashboard](https://natalie-o-perret.github.io/spa-dashboard
 The APIs are experimental. The Gleam and npm packages are not published yet.
 
 The library includes 97 core entries, four advanced widgets, FilterService,
-FormValidation, CodeBlock and Icons, plus about 10,000 pack icons. Components share
+FormValidation, CodeBlock, CodeEditor and Icons, plus about 10,000 pack icons. Components share
 Meridian's design and native browser semantics, with optional open-source engines
 for richer widgets. Every catalogue entry runs in Lustre, vanilla JavaScript,
 React, Reagent, Vue and Angular.
@@ -24,16 +24,16 @@ installs. See [engine licence notices](src/meridian_ui/internal/vendor/LICENCES.
 Everything lives in this repository. `priv/meridian-ui.css` and the existing vanilla
 JavaScript are the shared foundation, not separate framework-specific themes.
 
-| Integration        | Package or source                                  | Native components                                                         |
-| ------------------ | -------------------------------------------------- | ------------------------------------------------------------------------- |
-| Lustre 5.7         | Root Gleam package                                 | Full catalogue                                                            |
-| Vanilla JavaScript | `@meridian-ui/core` and `@meridian-ui/core/legacy` | Shared helpers and existing DOM interactions                              |
-| React 18           | `@meridian-ui/react`                               | Root, Button, Input, Textarea, Select, Card, Badge, Message, Dialog, Tabs |
-| Reagent 1.3 / 2.0  | `adapters/reagent`                                 | Hiccup wrappers around the React components                               |
-| Vue 3.5            | `@meridian-ui/vue`                                 | Same initial components as React                                          |
-| Angular 21         | `@meridian-ui/angular`                             | Native-control directives, Dialog and Tabs                                |
+| Integration        | Package or source                                  | Native components                                                                     |
+| ------------------ | -------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Lustre 5.7         | Root Gleam package                                 | Full catalogue                                                                        |
+| Vanilla JavaScript | `@meridian-ui/core` and `@meridian-ui/core/legacy` | Shared helpers and existing DOM interactions                                          |
+| React 18           | `@meridian-ui/react`                               | Root, Button, Input, Textarea, Select, Card, Badge, Message, Dialog, Tabs, CodeEditor |
+| Reagent 1.3 / 2.0  | `adapters/reagent`                                 | Hiccup wrappers around the React components                                           |
+| Vue 3.5            | `@meridian-ui/vue`                                 | Same initial components as React                                                      |
+| Angular 21         | `@meridian-ui/angular`                             | Native-control directives, Dialog, Tabs and CodeEditor                                |
 
-Every adapter also has `View`, a shared-tree boundary that renders any of the 105
+Every adapter also has `View`, a shared-tree boundary that renders any of the 106
 catalogue components from `@meridian-ui/core/components/*` builders. The framework
 owns state and lifecycle, and Meridian owns the DOM inside the view. Gleam effects
 run through `runEffect`. The catalogue's technology selector shows each example
@@ -47,6 +47,12 @@ framework-owned elements.
 
 See [framework setup and local packages](docs/frameworks.md), the adapter READMEs,
 and the runnable examples in `examples/adapters/`.
+
+`CodeEditor` adds a locally bundled, lazy Monaco editor with controlled text,
+language selection, read-only mode, line numbers, word wrap and a minimap.
+React, Vue, Angular and Reagent have native bindings. See
+[code editor bindings](docs/frameworks.md#code-editor). No CDN or remote workers
+are needed. A plain-text editor remains usable if the engine cannot load.
 
 ```sh
 npm ci --ignore-scripts
@@ -346,6 +352,23 @@ and `file_tree.Folder(id, name, disabled, children)` entries, with unique IDs ac
 the whole tree. Empty folders keep their folder icon. The caller owns a
 `tree.Model` and applies actions with `tree.update(model, action, mode)`.
 FileTree does not access a filesystem, open files or mutate them.
+Use `file_tree.view_with_icons(..., entries, fn(entry, expanded) { ... })` to
+replace icons by path, file type or folder state. The callback receives the
+original `Entry`. Return decorative, non-interactive content. Labels and keyboard
+behaviour stay with the tree. `file_tree.default_icon(entry, expanded)` provides
+the built-in fallback, including open-folder icons.
+
+For compact desktop explorers, set `--tree-row-height`, `--tree-toggle-size`,
+`--tree-label-padding-block` and `--tree-label-padding-inline` on the tree.
+Keep the default larger targets on touch layouts.
+
+Expand/collapse glyphs also use CSS properties. Set `--tree-expand-symbol` and
+`--tree-collapse-symbol` to quoted CSS strings. Size the target with
+`--tree-toggle-size`, the box with `--tree-toggle-box-size`, and the glyph with
+`--tree-toggle-font-size`. `--tree-toggle-colour`, `--tree-box-colour`,
+`--tree-toggle-border-width` and `--tree-toggle-radius` control the colours and
+border. These work for Tree, TreeSelect, FileTree and TreeTable without changing
+their keyboard actions or accessible labels.
 
 ### Media, notifications and utilities
 
@@ -680,11 +703,10 @@ Pages source to **GitHub Actions** before its first deployment.
 
 ### Library and site checks
 
-With Gleam 1.19.2 and Node.js 24 installed:
+With Gleam 1.19.2, Node.js 24, Java 21 and Clojure CLI installed:
 
 ```sh
 npm ci --ignore-scripts
-make check
 npx playwright install --with-deps chromium firefox webkit
 make browser-check
 ```
@@ -692,6 +714,8 @@ make browser-check
 Checks include Gleam formatting/compilation, component and state tests, pinned
 Prettier, listener lifecycle tests, reproducible engine bundles, catalogue coverage
 and browser fixtures with WCAG checks. Browser tests serve only local static files.
+`make browser-check` includes `make check` and builds assets once before testing.
+Use `make check` alone for changes that don't need browser verification.
 Use `BROWSER=chromium` or `SUITE=selection,data` to focus a local run.
 Use `npm run test:site:browser` after a site build to check the catalogue alone.
 Set `WIDTH=1440` or `WIDTH=320` to select one catalogue scenario. CI runs those

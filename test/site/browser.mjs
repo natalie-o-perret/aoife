@@ -26,6 +26,7 @@ assert.ok(
 const scenarios = catalogueScenarios(process.env.WIDTH);
 await mkdir("test-results", { recursive: true });
 const server = await serve("dist", "/gleam-lustre-meridian-ui/");
+const origin = new URL(server.url).origin;
 const base = `${server.url}/gleam-lustre-meridian-ui/`;
 
 async function accessible(frame, label) {
@@ -637,10 +638,8 @@ try {
             errors.push(`${response.status()} ${response.url()}`);
         });
         page.on("request", (request) => {
-          if (
-            !request.url().startsWith(server.url + "/") &&
-            !request.url().startsWith("data:")
-          )
+          const url = new URL(request.url());
+          if (url.protocol !== "data:" && url.origin !== origin)
             errors.push(`External request: ${request.url()}`);
         });
         const label = `${name} ${scenario.width}px ${scenario.theme} ${scenario.direction}`;
@@ -862,7 +861,17 @@ try {
               ),
               `${entry.name}: preview overflow`,
             );
-            await expect(frame.getByRole("alert")).toHaveCount(0);
+            if (entry.id === "codeeditor") {
+              await expect(
+                frame.locator('[data-editor-state="ready"]'),
+              ).toBeVisible();
+              await expect(frame.locator(".monaco-alert")).toHaveText(["", ""]);
+            }
+            await expect(
+              frame
+                .getByRole("alert")
+                .and(frame.locator(":not(.monaco-alert)")),
+            ).toHaveCount(0);
             if (entry.id === "animateonscroll") {
               await frame
                 .getByRole("region", {

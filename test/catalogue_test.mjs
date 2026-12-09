@@ -52,7 +52,7 @@ test("advanced widgets and additional controls have their own modules and exampl
     .split("## Additional controls\n")[1]
     .split("## Verification")[0];
   const sources = [...additions.matchAll(/^\|\s+\[[^\]]+\]\(([^)]+)\)/gm)];
-  assert.equal(sources.length, 2);
+  assert.equal(sources.length, 3);
   for (const [, source] of sources)
     await access(new URL(`../${source}`, import.meta.url));
 });

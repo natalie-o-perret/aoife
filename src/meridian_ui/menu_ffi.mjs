@@ -3,12 +3,34 @@ export function setupMenus(root, signal) {
   const view = doc.defaultView;
   const owned = (node) => node?.closest?.(".meridian-ui") === root;
   const openContext = (region, x, y) =>
-    region.dispatchEvent(
-      new view.CustomEvent("meridian-context", {
-        bubbles: true,
-        detail: { x: Math.round(x), y: Math.round(y) },
-      }),
-    );
+    view.requestAnimationFrame(() => {
+      if (signal.aborted || !region.isConnected) return;
+      region.dispatchEvent(
+        new view.CustomEvent("meridian-context", {
+          bubbles: true,
+          detail: { x: Math.round(x), y: Math.round(y) },
+        }),
+      );
+    });
+  let pendingContext;
+  doc.addEventListener(
+    "pointerup",
+    (event) => {
+      if (event.button !== 2 || !pendingContext) return;
+      const { region, x, y } = pendingContext;
+      pendingContext = undefined;
+      // Native popovers dismiss on release, so open after that default action.
+      openContext(region, x, y);
+    },
+    { signal },
+  );
+  doc.addEventListener(
+    "pointercancel",
+    () => {
+      pendingContext = undefined;
+    },
+    { signal },
+  );
   root.addEventListener(
     "contextmenu",
     (event) => {
@@ -20,7 +42,10 @@ export function setupMenus(root, signal) {
       )
         return;
       event.preventDefault();
-      openContext(region, event.clientX, event.clientY);
+      pendingContext = undefined;
+      if (event.buttons & 2)
+        pendingContext = { region, x: event.clientX, y: event.clientY };
+      else openContext(region, event.clientX, event.clientY);
     },
     { signal },
   );

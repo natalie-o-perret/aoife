@@ -7,6 +7,7 @@ import {
   Select,
   Tabs,
   Textarea,
+  CodeEditor,
 } from "../src/index.js";
 
 const input = ref<InstanceType<typeof Input>>();
@@ -20,6 +21,11 @@ h(Input, {
 input.value?.$el.focus();
 h(Button, { type: "submit", variant: "primary", disabled: true });
 h(Root, { theme: "system", appearance: "fantasy" });
+h(CodeEditor, {
+  modelValue: "draft",
+  label: "Code",
+  "onUpdate:modelValue": (value) => value.toUpperCase(),
+});
 h(Textarea, {
   value: "draft",
   rows: 3,

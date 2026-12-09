@@ -175,11 +175,37 @@ fn node_content(
 }
 
 fn appearance(props: common.Properties) {
-  tree.appearance(
-    common.flag(props, "lines", True),
-    common.flag(props, "boxed", True),
-    common.flag(props, "animate", True),
-  )
+  let arrows = common.property(props, "toggleGlyphs", "signs") == "arrows"
+  [
+    a.style("--tree-expand-symbol", case arrows {
+      True -> "\"▸\""
+      False -> "\"+\""
+    }),
+    a.style("--tree-collapse-symbol", case arrows {
+      True -> "\"▾\""
+      False -> "\"−\""
+    }),
+    a.style(
+      "--tree-toggle-box-size",
+      int.to_string(common.number(props, "toggleBoxSize", 16)) <> "px",
+    ),
+    a.style(
+      "--tree-toggle-border-width",
+      int.to_string(common.number(props, "toggleBorder", 1)) <> "px",
+    ),
+    a.style(
+      "--tree-toggle-colour",
+      case common.flag(props, "toggleAccent", False) {
+        True -> "var(--accent)"
+        False -> "inherit"
+      },
+    ),
+    ..tree.appearance(
+      common.flag(props, "lines", True),
+      common.flag(props, "boxed", True),
+      common.flag(props, "animate", True),
+    )
+  ]
 }
 
 fn names() {
@@ -422,7 +448,7 @@ pub fn order_list_example(model: Model) -> Element(Msg) {
 
 pub fn file_tree_example(model: Model) -> Element(Msg) {
   common.stack([
-    file_tree.view(
+    file_tree.view_with_icons(
       common.property(model.props, "label", "Project files"),
       common.mode(model.props, selection.Single),
       model.files,
@@ -443,6 +469,19 @@ pub fn file_tree_example(model: Model) -> Element(Msg) {
           common.flag(model.props, "lockSecrets", True),
         ),
       ]),
+      fn(entry, expanded) {
+        case common.flag(model.props, "fileTypeIcons", False), entry {
+          True, file_tree.File(_, name, _) ->
+            icon.view(
+              case string.ends_with(name, ".gleam") {
+                True -> icon.FileCode
+                False -> icon.Settings
+              },
+              [a.data("file-type-icon", "true")],
+            )
+          _, _ -> file_tree.default_icon(entry, expanded)
+        }
+      },
     ),
     h.p([a.role("status")], [
       h.text("Selected: " <> string.join(model.files.selected, ", ")),

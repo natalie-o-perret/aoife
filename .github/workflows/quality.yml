@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -28,8 +29,30 @@ jobs:
       - uses: ./.github/actions/setup-clojure
       - run: npm ci --ignore-scripts
       - run: make check
+      - run: npm run build:adapter-examples -- --built
+      - name: Archive the verified browser build
+        run: >-
+          tar --exclude='*/_gleam_artefacts' -czf test-results/browser-build.tgz
+          build/dev/javascript examples/catalogue/build/dev/javascript
+          packages/core/dist adapters/react/dist adapters/vue/dist adapters/angular/dist
+          examples/adapters/dist test-results/code-editor-browser dist
+      - name: Share the browser build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-build
+          path: test-results/browser-build.tgz
+          retention-days: 1
+          compression-level: 0
+      - name: Keep the tested npm tarballs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-packages
+          path: test-results/packages/*.tgz
+          retention-days: 7
+          compression-level: 0
 
   browser:
+    needs: checks
     name: ${{ matrix.suite.name }} (${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -39,23 +62,25 @@ jobs:
         browser: [chromium, firefox, webkit]
         suite:
           - name: Library core
-            build: gleam test
             script: test:browser
             suites: feedback,forms,panels,keyboard,overlays,selection,data
           - name: Library advanced + utilities
-            build: gleam test
             script: test:browser
             suites: utilities,pro
           - name: Catalogue desktop
-            build: npm run build:site
             script: test:site:browser
             suites: ""
             width: 1440
           - name: Catalogue mobile
-            build: npm run build:site
             script: test:site:browser
             suites: ""
             width: 320
+          - name: Native code editor
+            script: test:code-editor:browser
+            suites: ""
+          - name: Framework adapters
+            script: test:adapters:browser
+            suites: ""
     env:
       BROWSER: ${{ matrix.browser }}
       SUITE: ${{ matrix.suite.suites }}
@@ -67,17 +92,26 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-      - name: Set up Gleam and Erlang
-        uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
-        with:
-          gleam-version: "1.19.2"
-          otp-version: "29.1.2"
-          rebar3-version: "3.28.0"
-      - uses: ./.github/actions/setup-clojure
-        if: matrix.suite.build == 'npm run build:site'
       - run: npm ci --ignore-scripts
-      - run: ${{ matrix.suite.build }}
+      - name: Get the verified build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: browser-build
+          path: test-results
+      - run: tar -xzf test-results/browser-build.tgz
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node --test test/browser/select-appearance.mjs
+        if: matrix.suite.name == 'Library core'
       - run: node --test test/browser/tree-interactions.mjs test/browser/tab-appearance.mjs
         if: matrix.suite.name == 'Library core'
+      - run: node --test test/browser/context-menu.mjs
+        if: matrix.suite.name == 'Library core'
       - run: npm run ${{ matrix.suite.script }}
+      - run: node --test test/adapters/dialog-drag-browser.mjs
+        if: matrix.suite.name == 'Framework adapters'
+      - run: npm run test:views:browser
+        if: matrix.suite.name == 'Framework adapters'
+      - run: npm run test:catalogue-views
+        if: matrix.suite.name == 'Framework adapters'
+      - run: npm run test:site:technologies
+        if: matrix.suite.name == 'Framework adapters'
