@@ -69,6 +69,12 @@ const zone = () =>
 
 const definitions = {
   applayout: [
+    choice("variant", "Layout", "workspace", [
+      "workspace",
+      "dashboard",
+      "documentation",
+      "settings",
+    ]),
     text("title", "Application title", "Application", "Workspace"),
     flag("open", "Drawer open", true),
     flag("footer", "Show footer", true),
@@ -907,6 +913,12 @@ export function propertiesFor(id) {
           [property.name]: property.alternate,
         },
       })),
+      ...(id === "applayout"
+        ? ["documentation", "settings"].map((variant) => ({
+            name: `${variant[0].toUpperCase()}${variant.slice(1)} layout`,
+            values: { ...defaults, variant },
+          }))
+        : []),
       ...(id === "rating"
         ? [
             {

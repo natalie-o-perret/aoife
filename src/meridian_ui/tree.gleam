@@ -132,7 +132,7 @@ fn branches(
                 ],
                 [
                   h.text(case expanded {
-                    True -> "-"
+                    True -> "\u{2212}"
                     False -> "+"
                   }),
                 ],

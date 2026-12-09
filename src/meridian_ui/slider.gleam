@@ -1,3 +1,4 @@
+import gleam/float
 import gleam/int
 import lustre/attribute.{type Attribute} as a
 import lustre/element.{type Element}
@@ -8,6 +9,42 @@ import meridian_ui/fieldset
 /// Native scalar range input. Supply a label, bounds, step and ordinary events.
 pub fn view(attrs: List(Attribute(msg))) -> Element(msg) {
   h.input([a.type_("range"), a.class("meridian-slider"), ..attrs])
+}
+
+/// Native slider that shows `template(value)` over the thumb while it's dragged or
+/// keyboard focused. Assistive tech hears the same text through `aria-valuetext`.
+pub fn view_with_value(
+  value: Int,
+  minimum: Int,
+  maximum: Int,
+  template: fn(Int) -> String,
+  attrs: List(Attribute(msg)),
+) -> Element(msg) {
+  let maximum = int.max(maximum, minimum)
+  let value = int.clamp(value, minimum, maximum)
+  let position = case maximum == minimum {
+    True -> 0.0
+    False -> int.to_float(value - minimum) /. int.to_float(maximum - minimum)
+  }
+  let text = template(value)
+  h.span(
+    [
+      a.class("meridian-slider-field"),
+      a.style("--slider-position", float.to_string(position)),
+    ],
+    [
+      view([
+        a.min(int.to_string(minimum)),
+        a.max(int.to_string(maximum)),
+        a.value(int.to_string(value)),
+        a.attribute("aria-valuetext", text),
+        ..attrs
+      ]),
+      h.output([a.class("meridian-slider-value"), a.aria_hidden(True)], [
+        h.text(text),
+      ]),
+    ],
+  )
 }
 
 pub type Bounds {

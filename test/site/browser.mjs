@@ -961,7 +961,18 @@ try {
           await skip.focus();
           await skip.press("Enter");
           await expect(page.locator("#main")).toBeFocused();
-          assert.equal(new URL(page.url()).hash, "#/components/button");
+          assert.equal(new URL(page.url()).hash, "#/lustre/components/button");
+          // The technology lives in the route, so links share it.
+          await page.evaluate(() => {
+            location.hash = "#/react/components/button";
+          });
+          await expect(page.locator("#technology")).toHaveValue("react");
+          await page.evaluate(() => {
+            const select = document.getElementById("technology");
+            select.value = "lustre";
+            select.dispatchEvent(new Event("change"));
+          });
+          assert.equal(new URL(page.url()).hash, "#/lustre/components/button");
           await accessible(page, `${label} component shell`);
           await page.evaluate(() => {
             location.hash = "#/components/not-a-component";

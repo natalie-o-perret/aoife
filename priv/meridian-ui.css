@@ -710,6 +710,35 @@
     accent-color: var(--accent);
     cursor: pointer;
   }
+  .meridian-slider-field {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+  }
+  .meridian-slider-value {
+    position: absolute;
+    inset-block-end: calc(100% + 4px);
+    /* shortcut: assumes the native 16px thumb, use a custom thumb if exact centring matters. */
+    inset-inline-start: calc(8px + (100% - 16px) * var(--slider-position, 0));
+    translate: -50% 0;
+    padding: 2px 8px;
+    border-radius: var(--radius-small, 8px);
+    color: var(--panel);
+    background: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 650;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms;
+  }
+  &:dir(rtl) .meridian-slider-value {
+    translate: 50% 0;
+  }
+  .meridian-slider-field:has(.meridian-slider:is(:active, :focus-visible))
+    .meridian-slider-value {
+    opacity: 1;
+  }
   .meridian-password {
     display: grid;
     gap: 6px;
@@ -1693,6 +1722,13 @@
   .meridian-block-overlay:not([hidden]) {
     display: grid;
   }
+  /* The edit action sits beside the value instead of under it. */
+  .meridian-inplace-display:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
   .meridian-inplace [data-meridian-inplace-editor]:not([hidden]) {
     display: grid;
     gap: 12px;
@@ -1816,6 +1852,14 @@
     margin-block: 12px 0;
     padding: 0;
     list-style: none;
+  }
+  .meridian-meter-group > p {
+    margin-block: 8px 0;
+  }
+  /* The legend is the readable part of the meter, so it gets full-size labels. */
+  .meridian-meter-group .badge {
+    padding: 5px 12px;
+    font-size: 0.8125rem;
   }
   .meridian-timeline {
     display: grid;
@@ -2022,9 +2066,18 @@
     > .meridian-tree-row::before {
     content: "";
     position: absolute;
+    inset-block-start: 50%;
     inset-inline-start: -9px;
-    inline-size: 9px;
+    /* Reach the toggle box, centred in its 32px slot. */
+    inline-size: 17px;
     border-block-start: var(--tree-line-width, 1px) dashed var(--border);
+  }
+  /* Leaves have no box, so the connector runs on to the icon. */
+  .meridian-tree
+    [role="group"]
+    > [role="treeitem"]
+    > .meridian-tree-row:has(> .meridian-tree-spacer)::before {
+    inline-size: 41px;
   }
   .meridian-tree [role="treeitem"] {
     border-radius: var(--radius-small, 8px);
@@ -2648,6 +2701,13 @@
     background: #0009;
     color: #fff;
     box-shadow: 0 1px 4px #0004;
+    opacity: 0.5;
+    transition: opacity 160ms;
+  }
+  /* Arrows stay quiet over the slide until the carousel is in use. */
+  .meridian-carousel-viewport:hover .meridian-carousel-step,
+  .meridian-carousel-step:is(:hover, :focus-visible) {
+    opacity: 1;
   }
   .meridian-carousel-step[data-direction="previous"] {
     inset-inline-start: 8px;
@@ -2672,10 +2732,14 @@
     background: #000d;
     box-shadow: 0 0 0 2px #000;
   }
+  /* Height-limited images stay centred in a wide slide, with their caption. */
   .meridian-gallery figure {
+    display: grid;
+    justify-items: center;
     margin: 0;
   }
   .meridian-gallery img {
+    display: block;
     max-inline-size: 100%;
     max-block-size: 70dvh;
     object-fit: contain;
@@ -4045,6 +4109,8 @@
 :where(.meridian-ui.app-layout) {
   --appbar-height: 64px;
   --drawer-width: 280px;
+  /* Drawer text lines up with the menu glyph: 20px bar padding, 9px button padding, 2px icon inset. */
+  --drawer-text: 31px;
   display: grid;
   grid-template-columns: 0 minmax(0, 1fr);
   grid-template-rows: var(--appbar-height) 1fr auto;
@@ -4114,15 +4180,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 20px;
+    padding: 16px 12px 8px var(--drawer-text);
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
-  /* Inset the links so their text lines up with the heading and hover fills stay inside the drawer. */
   .drawer-panel nav {
     padding-inline: 8px;
   }
   .drawer-panel nav :is(a, button) {
     justify-content: flex-start;
-    padding-inline: 11px;
+    padding-inline: calc(var(--drawer-text) - 9px);
     border-radius: var(--radius-small, 8px);
   }
   .drawer-panel nav :is(a, button):not(:hover, [aria-current="page"]) {

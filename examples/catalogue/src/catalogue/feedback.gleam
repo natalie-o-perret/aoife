@@ -245,12 +245,13 @@ pub fn progress_bar(model: Model) -> Element(Msg) {
     progress.view("Processing", None, []),
     common.field(
       "Progress",
-      slider.view([
-        a.min("0"),
-        a.max("100"),
-        a.value(int.to_string(model.progress)),
-        e.on_input(Progress),
-      ]),
+      slider.view_with_value(
+        model.progress,
+        0,
+        100,
+        fn(value) { int.to_string(value) <> "%" },
+        [e.on_input(Progress)],
+      ),
     ),
   ])
 }

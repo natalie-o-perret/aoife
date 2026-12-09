@@ -48,7 +48,7 @@ export function setupTrees(root, signal) {
           opacity: expanded ? 1 : 0,
         },
       ],
-      { duration: 180, easing: "ease-out" },
+      { duration: 120, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
     );
     state.animation = animation;
     animation.onfinish = () => {
@@ -228,7 +228,7 @@ function setupTreeTables(root, signal, motion) {
   );
   const animate = (node, frames) => {
     const animation = node.animate(frames, {
-      duration: 180,
+      duration: 120,
       easing: "ease-out",
     });
     animations.add(animation);

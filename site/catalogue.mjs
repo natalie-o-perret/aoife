@@ -5,7 +5,7 @@ import {
   code_markup,
   snippet_markup,
   github_markup,
-  spinner_markup,
+  skeleton_markup,
 } from "../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue_docs.mjs";
 import starterSource from "../examples/catalogue/src/getting_started.gleam";
 import { componentDocs } from "./component-docs.mjs";
@@ -105,7 +105,18 @@ function node(tag, className, text) {
   return element;
 }
 
-const route = (entry) => `#/components/${entry.id}`;
+// Routes carry the technology, as in #/react/components/button. Links without
+// one, like older bookmarks, open with the saved choice.
+const home = () => `#/${technology}/`;
+const route = (entry) => `#/${technology}/components/${entry.id}`;
+function readRoute() {
+  const [, first, rest] = /^#\/([^/]*)(\/.*)?$/.exec(location.hash) ?? [];
+  if (validTechnology(first)) technology = first;
+  const path = validTechnology(first) ? rest : location.hash.slice(1);
+  if (location.hash === "#main") return;
+  const next = `#/${technology}${path?.startsWith("/") ? path : "/"}`;
+  if (next !== location.hash) history.replaceState(null, "", next);
+}
 const normalise = (value) =>
   value
     .normalize("NFD")
@@ -319,6 +330,7 @@ root.addEventListener("click", (event) => {
 technologyControl.addEventListener("change", () => {
   technology = technologyControl.value;
   saveSettings();
+  history.replaceState(null, "", current ? route(current) : home());
   render();
 });
 directionButton.addEventListener("click", () => {
@@ -377,9 +389,13 @@ function renderNavigation() {
   // Keep mounted links so route changes don't cancel their feedback or focus.
   if (query === navigationQuery) {
     for (const link of navigation.querySelectorAll("a")) {
+      const href = link.dataset.component
+        ? route({ id: link.dataset.component })
+        : home();
+      if (link.getAttribute("href") !== href) link.setAttribute("href", href);
       const active = link.dataset.component
         ? link.dataset.component === current?.id
-        : !current && ["", "#/"].includes(location.hash);
+        : !current && location.hash === home();
       if (active && link.getAttribute("aria-current") !== "page")
         link.setAttribute("aria-current", "page");
       else if (!active && link.hasAttribute("aria-current"))
@@ -406,8 +422,8 @@ function renderNavigation() {
   );
   navigation.replaceChildren();
   const gettingStarted = node("a", "docs-start-link", "Getting started");
-  gettingStarted.href = "#/";
-  if (!current && ["", "#/"].includes(location.hash))
+  gettingStarted.href = home();
+  if (!current && location.hash === home())
     gettingStarted.setAttribute("aria-current", "page");
   navigation.append(gettingStarted);
   for (const group of groups()) {
@@ -507,7 +523,7 @@ function component(entry) {
       <div class="docs-section-bar"><h2 id="preview-heading">${toggle_markup("preview-section", "Live example", true)}</h2><a id="standalone-preview" target="_blank" rel="noopener">Open preview <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a></div>
       <div id="preview-section-content" role="region" aria-labelledby="preview-section-toggle">
       <p id="preview-status" class="sr-only" role="status">Loading preview...</p>
-      <div id="preview-container">${spinner_markup()}</div>
+      <div id="preview-container">${skeleton_markup()}</div>
       </div>
     </section>
     <div id="component-docs"></div>
@@ -582,10 +598,13 @@ function render(focus = false) {
   stopSource();
   stopSource = () => {};
   page++;
+  readRoute();
+  if (technologyControl.value !== technology)
+    technologyControl.value = technology;
   const hash = location.hash;
   current = entries.find((entry) => route(entry) === hash);
   if (current) component(current);
-  else if (["", "#/", "#main"].includes(hash)) gettingStarted();
+  else if ([home(), "#main"].includes(hash)) gettingStarted();
   else {
     main.innerHTML =
       '<h1>Component not found</h1><p>That link is not in this catalogue. <a href="#/">Getting started</a> or try the search.</p>';
@@ -657,11 +676,11 @@ addEventListener("message", (event) => {
       !document.querySelector(".docs-preview-toasts")
     )
       stopToasts = previewToasts(frame);
-    document.querySelector(".docs-preview-spinner")?.remove();
+    document.querySelector(".docs-preview-skeleton")?.remove();
     document.getElementById("preview-status").textContent = "Preview ready.";
   }
   if (event.data.type === "meridian-error") {
-    document.querySelector(".docs-preview-spinner")?.remove();
+    document.querySelector(".docs-preview-skeleton")?.remove();
     const status = document.getElementById("preview-status");
     status.classList.remove("sr-only");
     status.textContent =

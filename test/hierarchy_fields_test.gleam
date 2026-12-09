@@ -1,3 +1,4 @@
+import gleam/int
 import gleam/option.{None, Some}
 import gleam/string
 import gleeunit/should
@@ -8,6 +9,7 @@ import meridian_ui/cascade_select
 import meridian_ui/date_picker
 import meridian_ui/hierarchy.{Node}
 import meridian_ui/knob
+import meridian_ui/slider
 
 fn nodes() {
   [
@@ -117,4 +119,20 @@ pub fn knobs_keep_a_real_native_range_instead_of_a_fake_painted_slider_test() {
   html |> string.contains("step=\"5\"") |> should.be_true
   html |> string.contains("name=\"volume\"") |> should.be_true
   html |> string.contains("aria-hidden=\"true\"") |> should.be_true
+}
+
+pub fn slider_value_uses_the_caller_template_for_display_and_assistive_text_test() {
+  let html =
+    slider.view_with_value(
+      150,
+      0,
+      100,
+      fn(value) { int.to_string(value) <> "%" },
+      [],
+    )
+    |> element.to_string
+  html |> string.contains("aria-valuetext=\"100%\"") |> should.be_true
+  html |> string.contains(">100%</output>") |> should.be_true
+  html |> string.contains("--slider-position:1.0") |> should.be_true
+  html |> string.contains("value=\"100\"") |> should.be_true
 }

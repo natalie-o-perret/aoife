@@ -2,6 +2,7 @@ import catalogue/common
 import gleam/dict
 import gleam/dynamic/decode
 import gleam/list
+import gleam/result
 import lustre/attribute as a
 import lustre/effect
 import lustre/element.{type Element}
@@ -9,6 +10,8 @@ import lustre/element/html as h
 import lustre/event as e
 import meridian_ui/app_layout
 import meridian_ui/button
+import meridian_ui/card
+import meridian_ui/field
 import meridian_ui/icon
 import meridian_ui/shell
 
@@ -72,14 +75,24 @@ fn update(model: Model, msg: Msg) {
     )
     Viewport(mobile) -> #(Model(..model, mobile:, open: !mobile), effect.none())
     Theme(dark) -> #(Model(..model, dark:), effect.none())
-    Properties(props) -> #(
-      Model(
-        ..model,
-        props: dict.merge(model.props, props),
-        open: common.flag(props, "open", model.open),
-      ),
-      effect.none(),
-    )
+    Properties(props) -> {
+      let merged = dict.merge(model.props, props)
+      // A new layout variant starts on its first page.
+      let page = case variant(merged) == variant(model.props) {
+        True -> model.page
+        False ->
+          sections(variant(merged)).1 |> list.first |> result.unwrap(model.page)
+      }
+      #(
+        Model(
+          ..model,
+          props: merged,
+          page:,
+          open: common.flag(props, "open", model.open),
+        ),
+        effect.none(),
+      )
+    }
   }
 }
 
@@ -129,12 +142,12 @@ pub fn app_layout_example(model: Model) -> Element(Msg) {
       ],
       sidebar: [
         h.div([a.class("sidebar-heading")], [
-          h.text("Workspace"),
+          h.text(sections(variant(model.props)).0),
           shell.close_button(Close, icon.view(icon.Close, [])),
         ]),
         h.nav(
-          [a.aria_label("Workspace")],
-          list.map(["Overview", "Activity", "Settings"], fn(page) {
+          [a.aria_label(sections(variant(model.props)).0)],
+          list.map(sections(variant(model.props)).1, fn(page) {
             button.text(
               [
                 e.on_click(Page(page)),
@@ -148,18 +161,84 @@ pub fn app_layout_example(model: Model) -> Element(Msg) {
           }),
         ),
       ],
-      main: [
-        h.h1([], [h.text(model.page)]),
-        h.p([], [
-          h.text(
-            "The app bar stays full-width. The drawer pushes content on desktop and overlays it on mobile.",
-          ),
-        ]),
-      ],
+      main: [h.h1([], [h.text(model.page)]), ..content(model)],
       footer: case common.flag(model.props, "footer", True) {
         True -> [h.text("Built with Meridian UI")]
         False -> []
       },
     ),
   )
+}
+
+fn variant(props: common.Properties) -> String {
+  common.property(props, "variant", "workspace")
+}
+
+fn sections(variant: String) -> #(String, List(String)) {
+  case variant {
+    "dashboard" -> #("Analytics", ["Dashboard", "Reports", "Customers"])
+    "documentation" -> #("Guides", [
+      "Getting started",
+      "Theming",
+      "Accessibility",
+    ])
+    "settings" -> #("Settings", ["Profile", "Notifications", "Security"])
+    _ -> #("Workspace", ["Overview", "Activity", "Settings"])
+  }
+}
+
+fn content(model: Model) -> List(Element(Msg)) {
+  case variant(model.props) {
+    "dashboard" -> [
+      h.div(
+        [a.class("layout-demo-stats")],
+        list.map(
+          [
+            #("Visitors", "12,480"),
+            #("Conversion", "3.4%"),
+            #("Revenue", "8,920"),
+          ],
+          fn(stat) {
+            card.section([], [
+              h.p([a.class("muted")], [h.text(stat.0)]),
+              h.strong([], [h.text(stat.1)]),
+            ])
+          },
+        ),
+      ),
+    ]
+    "documentation" -> [
+      h.p([], [
+        h.text(
+          "Guides read best at a comfortable line length. The drawer keeps every section one click away.",
+        ),
+      ]),
+      h.h2([], [h.text("Next steps")]),
+      h.p([], [
+        h.text(
+          "Pick a section in the drawer, or close it for more reading room.",
+        ),
+      ]),
+    ]
+    "settings" -> [
+      h.form([a.class("demo-stack")], [
+        common.field(
+          "Display name",
+          field.input([a.default_value("Ada Lovelace")]),
+        ),
+        common.field(
+          "Email",
+          field.input([a.type_("email"), a.default_value("ada@example.com")]),
+        ),
+        button.primary([a.type_("button")], [h.text("Save changes")]),
+      ]),
+    ]
+    _ -> [
+      h.p([], [
+        h.text(
+          "The app bar stays full-width. The drawer pushes content on desktop and overlays it on mobile.",
+        ),
+      ]),
+    ]
+  }
 }

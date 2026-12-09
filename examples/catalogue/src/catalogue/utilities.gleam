@@ -341,13 +341,15 @@ pub fn block_ui_example(model: Model) -> Element(Msg) {
       model.flag,
       [],
       [
-        button.primary([e.on_click(Toggle)], [h.text("Start saving")]),
-        common.field(
-          "Project notes",
-          field.input([
-            a.default_value("This control becomes inert while saving."),
-          ]),
-        ),
+        common.stack([
+          common.field(
+            "Project notes",
+            field.input([
+              a.default_value("This control becomes inert while saving."),
+            ]),
+          ),
+          button.primary([e.on_click(Toggle)], [h.text("Start saving")]),
+        ]),
       ],
     ),
     button.view([a.disabled(!model.flag), e.on_click(Toggle)], [

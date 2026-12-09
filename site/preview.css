@@ -115,3 +115,11 @@ html {
     padding: 8px;
   }
 }
+.layout-demo-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 12px;
+}
+.layout-demo-stats strong {
+  font-size: 1.5rem;
+}

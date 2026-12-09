@@ -26,7 +26,7 @@ pub fn view(
       ..attrs
     ],
     [
-      h.div([a.hidden(editing)], [
+      h.div([a.class("meridian-inplace-display"), a.hidden(editing)], [
         h.div([], display),
         button.text(
           [a.data("meridian-inplace-trigger", "true"), event.on_click(on_edit)],
