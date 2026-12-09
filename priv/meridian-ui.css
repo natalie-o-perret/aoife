@@ -1539,6 +1539,10 @@
     font-weight: 700;
     animation: meridian-choice-in 160ms ease-out;
   }
+  .meridian-select-choice:hover > input:not(:checked, :disabled) + span {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+  }
   .meridian-select-choice > input:disabled + span {
     color: var(--muted);
     background: var(--bg);
