@@ -1,16 +1,16 @@
+import aoife/badge
+import aoife/block_ui
+import aoife/focus_trap
+import aoife/inplace
+import aoife/meter_group
+import aoife/orientation
+import aoife/timeline
+import aoife/url
 import gleam/list
 import gleam/string
 import gleeunit/should
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/badge
-import meridian_ui/block_ui
-import meridian_ui/focus_trap
-import meridian_ui/inplace
-import meridian_ui/meter_group
-import meridian_ui/orientation
-import meridian_ui/timeline
-import meridian_ui/url
 
 pub fn urls_reject_executable_schemes_and_obfuscated_input_test() {
   list.each(

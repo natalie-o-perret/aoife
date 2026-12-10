@@ -1,7 +1,7 @@
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--meridian-preview-background, var(--panel));
+  background: var(--aoife-preview-background, var(--panel));
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
 html {
@@ -9,7 +9,7 @@ html {
 }
 .demo-root {
   position: relative;
-  top: var(--meridian-preview-offset, 0px);
+  top: var(--aoife-preview-offset, 0px);
   padding: 16px;
   background: var(--panel);
 }
@@ -62,7 +62,7 @@ html {
   text-align: center;
   font-size: 0.8rem;
 }
-.demo-icon-grid .meridian-icon {
+.demo-icon-grid .aoife-icon {
   inline-size: 32px;
   block-size: 32px;
   color: var(--accent);
@@ -81,7 +81,7 @@ html {
   color: var(--accent);
   background: var(--accent-soft);
 }
-.demo-root pre:not(.meridian-code-block) {
+.demo-root pre:not(.aoife-code-block) {
   max-inline-size: 100%;
   overflow: auto;
   white-space: pre-wrap;
@@ -101,13 +101,13 @@ html {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.demo-root .meridian-splitter {
+.demo-root .aoife-splitter {
   min-block-size: 180px;
 }
-.demo-root .meridian-input-group {
+.demo-root .aoife-input-group {
   max-inline-size: 100%;
 }
-.demo-root .meridian-input-group > input {
+.demo-root .aoife-input-group > input {
   min-inline-size: 0;
 }
 @media (max-width: 500px) {

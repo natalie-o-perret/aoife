@@ -6,7 +6,7 @@ import {
   snippet_markup,
   github_markup,
   skeleton_markup,
-} from "../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue_docs.mjs";
+} from "../examples/catalogue/build/dev/javascript/aoife_catalogue/catalogue_docs.mjs";
 import starterSource from "../examples/catalogue/src/getting_started.gleam";
 import { componentDocs } from "./component-docs.mjs";
 import { previewToasts } from "./preview-toasts.mjs";
@@ -14,13 +14,13 @@ import { applyPalette, validColour, validPrimary } from "./palette.mjs";
 import { applySurface } from "./surface-palette.mjs";
 import { appearanceMenu, syncAppearance } from "./appearance.mjs";
 import { hostFile, technologies, validTechnology } from "./technologies.mjs";
-import { mount } from "../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
+import { mount } from "../examples/catalogue/build/dev/javascript/aoife/aoife/browser_ffi.mjs";
 import {
   next,
   is_dark,
-} from "../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/theme.mjs";
+} from "../examples/catalogue/build/dev/javascript/aoife/aoife/theme.mjs";
 
-const repository = "https://github.com/natalie-o-perret/meridian";
+const repository = "https://github.com/natalie-o-perret/aoife";
 const root = document.body;
 document.getElementById("github-icon").innerHTML = github_markup();
 const closeAppearance = appearanceMenu();
@@ -80,9 +80,7 @@ let stopSource = () => {};
 let stopToasts = () => {};
 const collapsedNavigation = new Set();
 try {
-  const saved = JSON.parse(
-    localStorage.getItem("meridian-catalogue") ?? "null",
-  );
+  const saved = JSON.parse(localStorage.getItem("aoife-catalogue") ?? "null");
   if (["light", "dark", "system"].includes(saved?.theme))
     preference = saved.theme;
   if (["ltr", "rtl"].includes(saved?.direction)) direction = saved.direction;
@@ -154,10 +152,10 @@ function sizePreview(frame) {
       height: `${Math.max(0, (visualViewport?.height ?? innerHeight) - header - 16) / scale}px`,
     });
     preview?.style.setProperty(
-      "--meridian-preview-offset",
+      "--aoife-preview-offset",
       `${(bounds.top - top) / scale}px`,
     );
-    preview?.style.setProperty("--meridian-preview-background", "transparent");
+    preview?.style.setProperty("--aoife-preview-background", "transparent");
   } else {
     slot.style.removeProperty("height");
     for (const property of [
@@ -170,13 +168,10 @@ function sizePreview(frame) {
     ])
       frame.style.removeProperty(property);
     frame.style.height = `${frame.dataset.overlayOpen === "true" ? Math.max(content, (visualViewport?.height ?? innerHeight) - header - 16) : content}px`;
-    preview?.style.removeProperty("--meridian-preview-offset");
-    preview?.style.removeProperty("--meridian-preview-background");
+    preview?.style.removeProperty("--aoife-preview-offset");
+    preview?.style.removeProperty("--aoife-preview-background");
   }
-  frame.contentWindow?.postMessage(
-    { type: "meridian-viewport" },
-    location.origin,
-  );
+  frame.contentWindow?.postMessage({ type: "aoife-viewport" }, location.origin);
 }
 const resizePreview = () => {
   const frame = main.querySelector("iframe");
@@ -198,7 +193,7 @@ function settings() {
   for (const [name, value] of [
     ["theme", theme],
     ["style", style],
-    ["meridianRipples", String(ripple)],
+    ["aoifeRipples", String(ripple)],
   ])
     if (root.dataset[name] !== value) root.dataset[name] = value;
   applySurface(root, surface);
@@ -244,7 +239,7 @@ function settings() {
   const frame = main.querySelector("iframe");
   frame?.contentWindow.postMessage(
     {
-      type: "meridian-settings",
+      type: "aoife-settings",
       theme,
       direction,
       style,
@@ -268,7 +263,7 @@ function saveSettings() {
   settings();
   try {
     localStorage.setItem(
-      "meridian-catalogue",
+      "aoife-catalogue",
       JSON.stringify({
         theme: preference,
         direction,
@@ -481,30 +476,30 @@ function gettingStarted() {
   }
   main.innerHTML = `
     <header class="docs-component-heading">
-      <p class="eyebrow">Meridian UI</p><h1>Getting started</h1>
-      <p class="docs-lead">Add Meridian to your Lustre app, load the styles and render a component.</p>
+      <p class="eyebrow">Aoife</p><h1>Getting started</h1>
+      <p class="docs-lead">Add Aoife to your Lustre app, load the styles and render a component.</p>
     </header>
     <div class="docs-setup">
       <section aria-labelledby="setup-dependency">
         <h2 id="setup-dependency">1. Add the dependency</h2>
-        <p>Use Gleam 1.19.2 or newer, Lustre 5.7 and the JavaScript target. Meridian is experimental and not on Hex yet. Add this to your app's <code>gleam.toml</code>:</p>
-        ${snippet_markup("Git dependency", "toml", `[dependencies]\nmeridian_ui = { git = "${repository}.git", ref = "main" }`)}
+        <p>Use Gleam 1.19.2 or newer, Lustre 5.7 and the JavaScript target. Aoife is experimental and not on Hex yet. Add this to your app's <code>gleam.toml</code>:</p>
+        ${snippet_markup("Git dependency", "toml", `[dependencies]\naoife = { git = "${repository}.git", ref = "main" }`)}
         <p>Pin a commit instead of <code>main</code> for reproducible builds, then run <code>gleam deps download</code>.</p>
       </section>
       <section aria-labelledby="setup-styles">
         <h2 id="setup-styles">2. Load the styles</h2>
-        <p>Copy <code>build/packages/meridian_ui/priv/</code> into your public assets as <code>meridian-ui/</code>. Keep the <code>fonts/</code> directory and its licence beside the stylesheet. Load it before your app's styles:</p>
-        ${snippet_markup("Stylesheet link", "html", '<link rel="stylesheet" href="./meridian-ui/meridian-ui.css" />')}
+        <p>Copy <code>build/packages/aoife/priv/</code> into your public assets as <code>aoife/</code>. Keep the <code>fonts/</code> directory and its licence beside the stylesheet. Load it before your app's styles:</p>
+        ${snippet_markup("Stylesheet link", "html", '<link rel="stylesheet" href="./aoife/aoife.css" />')}
       </section>
       <section aria-labelledby="setup-component">
         <h2 id="setup-component">3. Render a component</h2>
-        <p>Use this view in your Lustre app. Pass your save message to <code>view</code>. The themed root keeps Meridian's styles scoped to your UI.</p>
+        <p>Use this view in your Lustre app. Pass your save message to <code>view</code>. The themed root keeps Aoife's styles scoped to your UI.</p>
         ${code_markup("Component example", starterSource)}
       </section>
       <section aria-labelledby="setup-interactions">
         <h2 id="setup-interactions">4. Mount interactions</h2>
-        <p>Import <code>meridian_ui</code> and call this once after <code>app-ui</code> has rendered, for example in a Lustre <code>before_paint</code> effect. It enables themed pickers, tooltips, drag gestures and shared keyboard controls.</p>
-        ${code_markup("Mount after rendering", 'let dispose = meridian_ui.mount("app-ui", fn(_) { Nil }, fn() { Nil })')}
+        <p>Import <code>aoife</code> and call this once after <code>app-ui</code> has rendered, for example in a Lustre <code>before_paint</code> effect. It enables themed pickers, tooltips, drag gestures and shared keyboard controls.</p>
+        ${code_markup("Mount after rendering", 'let dispose = aoife.mount("app-ui", fn(_) { Nil }, fn() { Nil })')}
         <p>Call <code>dispose()</code> if you shut down the app without removing its root. The two callbacks let your app react to system theme and desktop layout changes.</p>
       </section>
       <p><a href="#/components/button">Try the Button example</a>, find a component in the navigation, or <a href="${repository}/blob/main/docs/layout.md">read the lifecycle guide</a>.</p>
@@ -608,7 +603,7 @@ function render(focus = false) {
     main.innerHTML =
       '<h1>Component not found</h1><p>That link is not in this catalogue. <a href="#/">Getting started</a> or try the search.</p>';
   }
-  document.title = `${current?.name ?? "Getting started"} - Meridian UI`;
+  document.title = `${current?.name ?? "Getting started"} - Aoife`;
   main.setAttribute("aria-busy", "false");
   renderNavigation();
   if (focus) {
@@ -628,14 +623,14 @@ addEventListener("message", (event) => {
   )
     return;
   if (
-    event.data.type === "meridian-height" &&
+    event.data.type === "aoife-height" &&
     Number.isFinite(event.data.height)
   ) {
     frame.dataset.contentHeight = String(event.data.height);
     sizePreview(frame);
   }
   if (
-    event.data.type === "meridian-overlay" &&
+    event.data.type === "aoife-overlay" &&
     typeof event.data.open === "boolean"
   ) {
     frame.dataset.overlayOpen = String(event.data.open);
@@ -644,7 +639,7 @@ addEventListener("message", (event) => {
     );
     sizePreview(frame);
   }
-  if (event.data.type === "meridian-ready") {
+  if (event.data.type === "aoife-ready") {
     if (
       event.data.theme !== theme ||
       event.data.direction !== direction ||
@@ -660,10 +655,10 @@ addEventListener("message", (event) => {
     if (!Number.isFinite(event.data.height)) return;
     frame.dataset.contentHeight = String(event.data.height);
     sizePreview(frame);
-    frame.dispatchEvent(new Event("meridian-preview-ready"));
+    frame.dispatchEvent(new Event("aoife-preview-ready"));
   }
   if (
-    event.data.type === "meridian-configured" &&
+    event.data.type === "aoife-configured" &&
     Number.isFinite(event.data.height)
   ) {
     frame.dataset.contentHeight = String(event.data.height);
@@ -678,7 +673,7 @@ addEventListener("message", (event) => {
     document.querySelector(".docs-preview-skeleton")?.remove();
     document.getElementById("preview-status").textContent = "Preview ready.";
   }
-  if (event.data.type === "meridian-error") {
+  if (event.data.type === "aoife-error") {
     document.querySelector(".docs-preview-skeleton")?.remove();
     const status = document.getElementById("preview-status");
     status.classList.remove("sr-only");

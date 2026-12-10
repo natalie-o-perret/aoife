@@ -5,15 +5,13 @@ import {
   inject,
   signal,
 } from "@angular/core";
-import { runEffect } from "@meridian-ui/core/view";
-import { View } from "@meridian-ui/angular";
+import { runEffect } from "@aoife/core/view";
+import { View } from "@aoife/angular";
 import type { Example } from "../example";
 
-export const EXAMPLE = new InjectionToken<Example>(
-  "Meridian catalogue example",
-);
+export const EXAMPLE = new InjectionToken<Example>("Aoife catalogue example");
 
-// Angular owns the model. Meridian owns the DOM inside <meridian-view>.
+// Angular owns the model. Aoife owns the DOM inside <aoife-view>.
 @Component({
   selector: "catalogue-example",
   imports: [View],

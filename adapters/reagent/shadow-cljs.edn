@@ -5,16 +5,16 @@
              :js-options {:js-provider :import}
             :output-dir "../../examples/adapters/reagent/dist"
             :asset-path "./dist"
-            :modules {:main {:init-fn meridian-example.core/init}}}
+            :modules {:main {:init-fn aoife-example.core/init}}}
   :catalogue {:target :esm
               :output-dir "dist/catalogue"
               :js-options {:js-provider :import}
-              :modules {:reagent {:exports {start meridian-catalogue.reagent/start}}}}
+              :modules {:reagent {:exports {start aoife-catalogue.reagent/start}}}}
    :browser-test {:target :esm
                   :js-options {:js-provider :import}
                  :output-dir "dist/browser"
                  :asset-path "/adapters/reagent/dist/browser"
-                 :modules {:main {:init-fn meridian-ui.controls-fixture/init}}}
+                 :modules {:main {:init-fn aoife.controls-fixture/init}}}
   :test {:target :node-test
           :js-options {:js-provider :require}
          :output-to "dist/test.cjs"

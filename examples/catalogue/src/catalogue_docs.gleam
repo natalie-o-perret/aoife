@@ -1,3 +1,11 @@
+import aoife/code_block
+import aoife/disclosure
+import aoife/icon
+import aoife/orientation
+import aoife/panel
+import aoife/skeleton
+import aoife/table
+import aoife/tabs
 import gleam/dynamic.{type Dynamic}
 import gleam/dynamic/decode
 import gleam/int
@@ -9,14 +17,6 @@ import lustre/attribute as a
 import lustre/effect
 import lustre/element.{type Element}
 import lustre/element/html as h
-import meridian_ui/code_block
-import meridian_ui/disclosure
-import meridian_ui/icon
-import meridian_ui/orientation
-import meridian_ui/panel
-import meridian_ui/skeleton
-import meridian_ui/table
-import meridian_ui/tabs
 
 type Source {
   Unloaded
@@ -287,7 +287,7 @@ pub fn skeleton_markup() -> String {
 pub fn toggle_markup(id: String, label: String, expanded: Bool) -> String {
   disclosure.toggle(id, label, expanded, [
     a.class("docs-toggle"),
-    a.data("meridian-item", "true"),
+    a.data("aoife-item", "true"),
   ])
   |> element.to_string
 }

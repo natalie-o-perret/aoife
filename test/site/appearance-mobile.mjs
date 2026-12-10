@@ -18,7 +18,7 @@ export async function appearanceMobileChecks(browser, name, base) {
       await context.addInitScript(
         (width) =>
           localStorage.setItem(
-            "meridian-catalogue",
+            "aoife-catalogue",
             JSON.stringify({
               theme: width === 320 ? "dark" : "light",
               direction: width === 320 ? "rtl" : "ltr",
@@ -57,7 +57,7 @@ export async function appearanceMobileChecks(browser, name, base) {
         .tap();
       await page.locator(".docs-appearance-custom > summary").tap();
       await page.locator("#primary-colour").tap();
-      const picker = page.locator(".meridian-colour-popup");
+      const picker = page.locator(".aoife-colour-popup");
       const hex = picker.getByRole("textbox", {
         name: "Hex colour",
         exact: true,

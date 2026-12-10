@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Meridian advanced widgets</title>
+    <title>Aoife advanced widgets</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="../priv/meridian-ui.css" />
+    <link rel="stylesheet" href="../priv/aoife.css" />
     <link rel="stylesheet" href="./fixture.css" />
   </head>
   <body>
     <div id="pro-fixture"></div>
     <script type="module">
-      import { main } from "../build/dev/javascript/meridian_ui/pro_fixture.mjs";
-      import { mount } from "../build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
-      import { mount as chart } from "../build/dev/javascript/meridian_ui/meridian_ui/charts_ffi.mjs";
-      import { mount as calendar } from "../build/dev/javascript/meridian_ui/meridian_ui/scheduler_ffi.mjs";
-      import { mount as editor } from "../build/dev/javascript/meridian_ui/meridian_ui/editor_ffi.mjs";
+      import { main } from "../build/dev/javascript/aoife/pro_fixture.mjs";
+      import { mount } from "../build/dev/javascript/aoife/aoife/browser_ffi.mjs";
+      import { mount as chart } from "../build/dev/javascript/aoife/aoife/charts_ffi.mjs";
+      import { mount as calendar } from "../build/dev/javascript/aoife/aoife/scheduler_ffi.mjs";
+      import { mount as editor } from "../build/dev/javascript/aoife/aoife/editor_ffi.mjs";
       main();
       requestAnimationFrame(() => {
-        window.disposeMeridian = [
+        window.disposeAoife = [
           mount(
             "pro-demo",
             () => {},
@@ -30,7 +30,7 @@
           calendar("calendar"),
           editor("notes"),
         ];
-        window.meridianReady = true;
+        window.aoifeReady = true;
       });
     </script>
   </body>

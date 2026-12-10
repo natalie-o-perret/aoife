@@ -3,29 +3,29 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Meridian form component fixture</title>
+    <title>Aoife form component fixture</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="../priv/meridian-ui.css" />
+    <link rel="stylesheet" href="../priv/aoife.css" />
     <link rel="stylesheet" href="./fixture.css" />
   </head>
   <body>
     <div id="forms-fixture"></div>
     <label id="outside"
-      >Outside the theme root <input class="meridian-slider" type="range"
+      >Outside the theme root <input class="aoife-slider" type="range"
     /></label>
     <script type="module">
-      import { main } from "../build/dev/javascript/meridian_ui/forms_fixture.mjs";
-      import { mount } from "../build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
+      import { main } from "../build/dev/javascript/aoife/forms_fixture.mjs";
+      import { mount } from "../build/dev/javascript/aoife/aoife/browser_ffi.mjs";
       main();
       requestAnimationFrame(() => {
-        window.disposeMeridian = ["forms-demo", "other-instance"].map((id) =>
+        window.disposeAoife = ["forms-demo", "other-instance"].map((id) =>
           mount(
             id,
             () => {},
             () => {},
           ),
         );
-        window.meridianReady = true;
+        window.aoifeReady = true;
       });
     </script>
   </body>

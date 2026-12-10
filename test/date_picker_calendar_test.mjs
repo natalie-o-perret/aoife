@@ -6,7 +6,7 @@ import {
   validTimeZone,
   timeZones,
   localTimeZone,
-} from "../src/meridian_ui/date_picker_ffi.mjs";
+} from "../src/aoife/date_picker_ffi.mjs";
 
 test("calendar grids retain leap days, adjacent months and years below 100", () => {
   const leap = calendarDates(2024, 2, 1);

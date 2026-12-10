@@ -1,5 +1,5 @@
 import { forwardRef, type ComponentPropsWithoutRef } from "react";
-import { classes } from "@meridian-ui/core";
+import { classes } from "@aoife/core";
 
 export type InputProps = ComponentPropsWithoutRef<"input">;
 export type TextareaProps = ComponentPropsWithoutRef<"textarea">;
@@ -18,7 +18,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       <textarea
         {...props}
         ref={ref}
-        className={classes("input meridian-textarea", className)}
+        className={classes("input aoife-textarea", className)}
       />
     );
   },

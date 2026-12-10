@@ -5,8 +5,8 @@ export const Card = defineComponent<HTMLAttributes>(
     () =>
       h(
         "section",
-        mergeProps(attrs, { class: "panel meridian-card" }),
+        mergeProps(attrs, { class: "panel aoife-card" }),
         slots.default?.(),
       ),
-  { name: "MeridianCard", inheritAttrs: false },
+  { name: "AoifeCard", inheritAttrs: false },
 );

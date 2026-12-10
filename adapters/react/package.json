@@ -1,15 +1,15 @@
 {
-  "name": "@meridian-ui/react",
+  "name": "@aoife/react",
   "version": "0.1.0",
-  "description": "Typed Meridian components and shared views for React.",
+  "description": "Typed Aoife components and shared views for React.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/natalie-o-perret/meridian.git",
+    "url": "git+https://github.com/natalie-o-perret/aoife.git",
     "directory": "adapters/react"
   },
-  "homepage": "https://natalie-o-perret.github.io/meridian/",
+  "homepage": "https://natalie-o-perret.github.io/aoife/",
   "bugs": {
-    "url": "https://github.com/natalie-o-perret/meridian/issues"
+    "url": "https://github.com/natalie-o-perret/aoife/issues"
   },
   "type": "module",
   "files": [
@@ -23,7 +23,7 @@
     }
   },
   "dependencies": {
-    "@meridian-ui/core": "0.1.0"
+    "@aoife/core": "0.1.0"
   },
   "peerDependencies": {
     "react": "^18.3.1",

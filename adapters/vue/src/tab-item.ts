@@ -1,4 +1,4 @@
-import type { TabValue } from "@meridian-ui/core";
+import type { TabValue } from "@aoife/core";
 import type { HTMLAttributes, VNodeChild } from "vue";
 
 export interface TabItem extends TabValue {

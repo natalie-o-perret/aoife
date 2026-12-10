@@ -4,7 +4,7 @@ import { expect } from "playwright/test";
 export async function appearancePersistence(page) {
   const catalogue = page.url();
   const saved = await page.evaluate(() =>
-    JSON.parse(localStorage.getItem("meridian-catalogue")),
+    JSON.parse(localStorage.getItem("aoife-catalogue")),
   );
   assert.deepEqual(
     [saved.primary, saved.surface, saved.style, saved.ripple],
@@ -33,7 +33,7 @@ export async function appearancePersistence(page) {
   await page.goto(url.href);
   await expect(page.locator('html[data-ready="codeblock"]')).toBeVisible();
   await expect(page.locator("#demo-root")).toHaveAttribute(
-    "data-meridian-ripples",
+    "data-aoife-ripples",
     "false",
   );
   await expect(page.locator("#demo-root")).toHaveAttribute(

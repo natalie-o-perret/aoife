@@ -1,17 +1,17 @@
 import { Component, signal } from "@angular/core";
-import { Button, Tabs } from "@meridian-ui/angular";
+import { Button, Tabs } from "@aoife/angular";
 
 @Component({
   selector: "controlled-tabs",
   standalone: true,
   imports: [Button, Tabs],
   template: `
-    <button meridianButton (click)="accept.set(!accept())">Accept tabs</button>
-    <button meridianButton (click)="vertical.set(!vertical())">
+    <button aoifeButton (click)="accept.set(!accept())">Accept tabs</button>
+    <button aoifeButton (click)="vertical.set(!vertical())">
       Vertical tabs
     </button>
     <output aria-label="Tab intents">{{ intents() }}</output>
-    <meridian-tabs
+    <aoife-tabs
       id="controlled-tabs"
       label="Controlled tabs"
       [orientation]="vertical() ? 'vertical' : 'horizontal'"
@@ -32,7 +32,7 @@ import { Button, Tabs } from "@meridian-ui/angular";
       <ng-template #beta>
         <label>Panel value <input /></label>
       </ng-template>
-    </meridian-tabs>
+    </aoife-tabs>
   `,
 })
 export class ControlledTabs {

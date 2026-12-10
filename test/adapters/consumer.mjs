@@ -6,33 +6,33 @@ import { renderToString } from "react-dom/server";
 import { h } from "vue";
 import { renderToString as renderVue } from "@vue/server-renderer";
 import "@angular/compiler";
-import * as Angular from "@meridian-ui/angular";
-import * as React from "@meridian-ui/react";
-import * as Vue from "@meridian-ui/vue";
-import { nextTab } from "@meridian-ui/core";
-import { mount } from "@meridian-ui/core/legacy";
-import { mountView } from "@meridian-ui/core/view";
-import { mountCodeEditor } from "@meridian-ui/core/code-editor";
-import { list, properties, text } from "@meridian-ui/core/data";
-import { primary } from "@meridian-ui/core/components/button";
-import { to_string } from "@meridian-ui/core/runtime/lustre/lustre/element.mjs";
+import * as Angular from "@aoife/angular";
+import * as React from "@aoife/react";
+import * as Vue from "@aoife/vue";
+import { nextTab } from "@aoife/core";
+import { mount } from "@aoife/core/legacy";
+import { mountView } from "@aoife/core/view";
+import { mountCodeEditor } from "@aoife/core/code-editor";
+import { list, properties, text } from "@aoife/core/data";
+import { primary } from "@aoife/core/components/button";
+import { to_string } from "@aoife/core/runtime/lustre/lustre/element.mjs";
 
 assert.equal(typeof mount, "function");
 assert.equal(typeof mountView, "function");
 assert.equal(typeof mountCodeEditor, "function");
 const require = createRequire(import.meta.url);
 assert.equal(
-  require("@meridian-ui/react").Button,
+  require("@aoife/react").Button,
   React.Button,
   "Reagent's Node tests can use native ESM require",
 );
 assert.match(
   renderToString(createElement(React.CodeEditor, { value: "draft" })),
-  /meridian-code-editor/,
+  /aoife-code-editor/,
 );
 assert.match(
   await renderVue(h(Vue.CodeEditor, { modelValue: "draft" })),
-  /meridian-code-editor/,
+  /aoife-code-editor/,
 );
 const tree = primary(properties({}), list([text("Shared")]));
 assert.match(to_string(tree), /primary-button/);
@@ -47,10 +47,10 @@ assert.equal(
   "two",
 );
 const css = await readFile(
-  new URL(import.meta.resolve("@meridian-ui/core/styles.css")),
+  new URL(import.meta.resolve("@aoife/core/styles.css")),
   "utf8",
 );
-assert.ok(css.includes(".meridian-ui"));
+assert.ok(css.includes(".aoife"));
 assert.ok(Object.keys(Angular).length >= 10);
 for (const adapter of [React, Vue])
   for (const name of [
@@ -75,7 +75,7 @@ const react = renderToString(
     createElement(React.Button, { type: "submit", disabled: true }, "Save"),
   ),
 );
-assert.match(react, /meridian-ui/);
+assert.match(react, /aoife/);
 assert.match(react, /type="submit"/);
 assert.match(react, /disabled=""/);
 const vue = await renderVue(

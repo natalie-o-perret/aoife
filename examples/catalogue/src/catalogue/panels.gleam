@@ -1,3 +1,14 @@
+import aoife/accordion
+import aoife/button
+import aoife/field
+import aoife/fieldset
+import aoife/orientation
+import aoife/panel
+import aoife/scroll_area
+import aoife/splitter
+import aoife/stepper
+import aoife/tabs
+import aoife/toolbar
 import catalogue/common
 import gleam/dict
 import gleam/int
@@ -6,17 +17,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/accordion
-import meridian_ui/button
-import meridian_ui/field
-import meridian_ui/fieldset
-import meridian_ui/orientation
-import meridian_ui/panel
-import meridian_ui/scroll_area
-import meridian_ui/splitter
-import meridian_ui/stepper
-import meridian_ui/tabs
-import meridian_ui/toolbar
 
 pub type Model {
   Model(
@@ -105,7 +105,7 @@ pub fn accordion_example(model: Model) -> Element(Msg) {
     Open,
     [],
     [
-      accordion.Panel("about", "What is Meridian?", False, [
+      accordion.Panel("about", "What is Aoife?", False, [
         h.p([], [
           h.text(
             "Independent Gleam and Lustre components, built around native controls.",
@@ -132,7 +132,7 @@ pub fn fieldset_example(model: Model) -> Element(Msg) {
     model.expanded,
     Toggle,
     common.attrs(model.props, []),
-    [common.field("Project name", field.input([a.default_value("Meridian")]))],
+    [common.field("Project name", field.input([a.default_value("Aoife")]))],
   )
 }
 

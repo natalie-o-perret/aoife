@@ -1,3 +1,24 @@
+import aoife/animate_on_scroll
+import aoife/badge
+import aoife/block_ui
+import aoife/button
+import aoife/carousel
+import aoife/compare
+import aoife/field
+import aoife/file_upload
+import aoife/focus_trap
+import aoife/gallery
+import aoife/inplace
+import aoife/message
+import aoife/meter_group
+import aoife/orientation
+import aoife/ripple
+import aoife/scroll_area
+import aoife/scroll_top
+import aoife/terminal
+import aoife/timeline
+import aoife/toast
+import aoife/url
 import gleam/int
 import gleam/list
 import lustre
@@ -5,27 +26,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/animate_on_scroll
-import meridian_ui/badge
-import meridian_ui/block_ui
-import meridian_ui/button
-import meridian_ui/carousel
-import meridian_ui/compare
-import meridian_ui/field
-import meridian_ui/file_upload
-import meridian_ui/focus_trap
-import meridian_ui/gallery
-import meridian_ui/inplace
-import meridian_ui/message
-import meridian_ui/meter_group
-import meridian_ui/orientation
-import meridian_ui/ripple
-import meridian_ui/scroll_area
-import meridian_ui/scroll_top
-import meridian_ui/terminal
-import meridian_ui/timeline
-import meridian_ui/toast
-import meridian_ui/url
 
 pub type Model {
   Model(
@@ -143,7 +143,7 @@ fn view(model: Model) -> Element(Msg) {
   h.main(
     [
       a.id("utilities-demo"),
-      a.class("meridian-ui fixture"),
+      a.class("aoife fixture"),
       a.data("theme", case model.dark {
         True -> "dark"
         False -> "light"

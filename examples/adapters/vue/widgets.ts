@@ -1,4 +1,4 @@
-import { Button, Dialog, Tabs, type TabItem } from "@meridian-ui/vue";
+import { Button, Dialog, Tabs, type TabItem } from "@aoife/vue";
 import { defineComponent, h, ref } from "vue";
 import { Controls } from "./controls.js";
 

@@ -1,6 +1,6 @@
-import { setupTooltips } from "@meridian-ui/core/runtime/meridian_ui/meridian_ui/tooltip_ffi.mjs";
-import { setupWidgets } from "@meridian-ui/core/runtime/meridian_ui/meridian_ui/widgets_ffi.mjs";
-import { widgetAttributes } from "@meridian-ui/core/runtime/meridian_ui/meridian_ui/browser_ffi.mjs";
+import { setupTooltips } from "@aoife/core/runtime/aoife/aoife/tooltip_ffi.mjs";
+import { setupWidgets } from "@aoife/core/runtime/aoife/aoife/widgets_ffi.mjs";
+import { widgetAttributes } from "@aoife/core/runtime/aoife/aoife/browser_ffi.mjs";
 
 export function viewLifecycle(host) {
   let roots = new Map();
@@ -11,12 +11,12 @@ export function viewLifecycle(host) {
     syncing = true;
     try {
       const next = new Set(
-        [...host.querySelectorAll(".meridian-ui")].filter((root) => {
-          const parent = root.parentElement.closest(".meridian-ui");
+        [...host.querySelectorAll(".aoife")].filter((root) => {
+          const parent = root.parentElement.closest(".aoife");
           return !parent || (parent !== host && !host.contains(parent));
         }),
       );
-      if (host.matches(".meridian-ui")) next.add(host);
+      if (host.matches(".aoife")) next.add(host);
       for (const [root, entry] of roots) {
         if (!next.has(root)) {
           entry.dispose();

@@ -13,7 +13,7 @@ import {
   CodeEditor,
   type TabItem,
   type Theme,
-} from "@meridian-ui/react";
+} from "@aoife/react";
 
 const theme: Theme = "system";
 const items: TabItem[] = [

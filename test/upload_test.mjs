@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { accepts } from "../src/meridian_ui/upload_ffi.mjs";
+import { accepts } from "../src/aoife/upload_ffi.mjs";
 
 test("file acceptance handles case-insensitive extensions, exact MIME types and families", () => {
   const text = { name: "Notes.TXT", type: "text/plain" };

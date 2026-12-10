@@ -1,15 +1,15 @@
 {
-  "name": "@meridian-ui/vue",
+  "name": "@aoife/vue",
   "version": "0.1.0",
-  "description": "Typed Meridian components and shared views for Vue.",
+  "description": "Typed Aoife components and shared views for Vue.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/natalie-o-perret/meridian.git",
+    "url": "git+https://github.com/natalie-o-perret/aoife.git",
     "directory": "adapters/vue"
   },
-  "homepage": "https://natalie-o-perret.github.io/meridian/",
+  "homepage": "https://natalie-o-perret.github.io/aoife/",
   "bugs": {
-    "url": "https://github.com/natalie-o-perret/meridian/issues"
+    "url": "https://github.com/natalie-o-perret/aoife/issues"
   },
   "type": "module",
   "files": [
@@ -23,7 +23,7 @@
     }
   },
   "dependencies": {
-    "@meridian-ui/core": "0.1.0"
+    "@aoife/core": "0.1.0"
   },
   "peerDependencies": {
     "vue": "^3.5.0"

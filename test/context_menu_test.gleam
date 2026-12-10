@@ -1,9 +1,9 @@
+import aoife/context_menu
+import aoife/menu
 import gleam/string
 import gleeunit/should
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/context_menu
-import meridian_ui/menu
 
 fn render(items) {
   context_menu.view(
@@ -29,7 +29,7 @@ pub fn unavailable_actions_do_not_leave_an_empty_popup_test() {
       menu.Submenu("empty", "More", False, [menu.Command("no", "No", True, Nil)]),
     ])
   string.contains(html, "data-context-empty=\"true\"") |> should.be_true
-  string.contains(html, "data-meridian-overlay") |> should.be_false
+  string.contains(html, "data-aoife-overlay") |> should.be_false
   string.contains(html, "Target") |> should.be_true
 }
 

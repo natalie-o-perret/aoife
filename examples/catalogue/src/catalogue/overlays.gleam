@@ -1,3 +1,10 @@
+import aoife/button
+import aoife/confirm_dialog
+import aoife/confirm_popup
+import aoife/dialog
+import aoife/drawer
+import aoife/field
+import aoife/popover
 import catalogue/common
 import gleam/dict
 import gleam/int
@@ -5,13 +12,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/button
-import meridian_ui/confirm_dialog
-import meridian_ui/confirm_popup
-import meridian_ui/dialog
-import meridian_ui/drawer
-import meridian_ui/field
-import meridian_ui/popover
 
 pub type Model {
   Model(open: Bool, side: String, count: Int, props: common.Properties)
@@ -71,7 +71,7 @@ fn update(model: Model, msg: Msg) -> Model {
 
 pub fn confirm_dialog_example(model: Model) -> Element(Msg) {
   common.stack([
-    button.view([a.data("meridian-opener", "archive"), e.on_click(Open)], [
+    button.view([a.data("aoife-opener", "archive"), e.on_click(Open)], [
       h.text("Archive project"),
     ]),
     confirm_dialog.view(
@@ -125,10 +125,9 @@ pub fn dialog_example(model: Model) -> Element(Msg) {
     False -> dialog.nonmodal
   }
   common.stack([
-    button.primary(
-      [a.data("meridian-opener", "edit-project"), e.on_click(Open)],
-      [h.text("Edit project")],
-    ),
+    button.primary([a.data("aoife-opener", "edit-project"), e.on_click(Open)], [
+      h.text("Edit project"),
+    ]),
     render(
       "edit-project",
       common.property(model.props, "title", "Edit project"),
@@ -144,7 +143,7 @@ pub fn dialog_example(model: Model) -> Element(Msg) {
         common.field(
           "Project name",
           field.input([
-            a.default_value("Meridian"),
+            a.default_value("Aoife"),
             a.autofocus(True),
             a.readonly(common.flag(model.props, "readonly", False)),
           ]),
@@ -174,7 +173,7 @@ pub fn drawer_example(model: Model) -> Element(Msg) {
       ]),
     ),
     button.view(
-      [a.data("meridian-opener", "navigation-drawer"), e.on_click(Open)],
+      [a.data("aoife-opener", "navigation-drawer"), e.on_click(Open)],
       [h.text("Open drawer")],
     ),
     drawer.view(
@@ -211,7 +210,7 @@ pub fn drawer_example(model: Model) -> Element(Msg) {
 
 pub fn dynamic_dialog(model: Model) -> Element(Msg) {
   common.stack([
-    button.view([a.data("meridian-opener", "dynamic"), e.on_click(Open)], [
+    button.view([a.data("aoife-opener", "dynamic"), e.on_click(Open)], [
       h.text("Open dynamic content"),
     ]),
     dialog.view(

@@ -5,7 +5,7 @@ import {
   saveTheme,
   systemDark,
   watchSystemTheme,
-} from "../src/meridian_ui/theme_ffi.mjs";
+} from "../src/aoife/theme_ffi.mjs";
 
 test("theme persistence is optional when storage is unavailable", () => {
   const storage = Object.getOwnPropertyDescriptor(globalThis, "localStorage");

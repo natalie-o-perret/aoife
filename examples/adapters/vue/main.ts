@@ -1,4 +1,4 @@
-import "@meridian-ui/core/styles.css";
+import "@aoife/core/styles.css";
 import { createApp } from "vue";
 import { App } from "./app.js";
 

@@ -5,7 +5,7 @@ import {
   lineNumbers,
   lines,
   foldRanges,
-} from "../build/dev/javascript/meridian_ui/meridian_ui/code_block_ffi.mjs";
+} from "../build/dev/javascript/aoife/aoife/code_block_ffi.mjs";
 
 test("line numbers include empty lines and preserve all native newline conventions", () => {
   assert.equal(lineNumbers(""), "1");
@@ -99,10 +99,10 @@ test("JSON, TOML and HTML colouring preserves exact source without Gleam folding
     ],
     [
       "toml",
-      '[dependencies]\nname = "Meridian # 1"\n# A comment\ncount = 3\n',
+      '[dependencies]\nname = "Aoife # 1"\n# A comment\ncount = 3\n',
       [
         ["type", "[dependencies]"],
-        ["string", '"Meridian # 1"'],
+        ["string", '"Aoife # 1"'],
         ["comment", "# A comment"],
       ],
     ],

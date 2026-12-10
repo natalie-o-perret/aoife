@@ -24,12 +24,12 @@ export async function rippleChoices(page, open) {
   }
   await page.locator("#palette").click();
   for (const [id, selector, face] of [
-    ["selectbutton", ".meridian-select-choice", ":scope > span"],
+    ["selectbutton", ".aoife-select-choice", ":scope > span"],
     ["checkbox", ".selection-checkbox", ".checkbox-mark"],
-    ["radiobutton", ".meridian-radio-field", null],
-    ["toggleswitch", ".meridian-switch", ".meridian-switch-track"],
-    ["rating", ".meridian-rating-choice", null],
-    ["tree", '[role="treeitem"]', ":scope > .meridian-tree-row"],
+    ["radiobutton", ".aoife-radio-field", null],
+    ["toggleswitch", ".aoife-switch", ".aoife-switch-track"],
+    ["rating", ".aoife-rating-choice", null],
+    ["tree", '[role="treeitem"]', ":scope > .aoife-tree-row"],
   ]) {
     const frame = await open(id);
     const control = frame.locator(selector).first();
@@ -55,7 +55,7 @@ export async function rippleChoices(page, open) {
   );
   await expect(input).toBeChecked();
   await input.evaluate((node) =>
-    node.setAttribute("data-meridian-ripple", "true"),
+    node.setAttribute("data-aoife-ripple", "true"),
   );
   await keyboardRipple(
     page,

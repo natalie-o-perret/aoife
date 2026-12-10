@@ -17,9 +17,7 @@ export async function treeControls(page, tree) {
       el.style.setProperty(name, value);
   });
   const folder = tree.locator('[data-tree-id="files-src"]');
-  const toggle = folder.locator(
-    ":scope > .meridian-tree-row [data-tree-expand]",
-  );
+  const toggle = folder.locator(":scope > .aoife-tree-row [data-tree-expand]");
   const style = await toggle.evaluate((el) => {
     const box = getComputedStyle(el, "::before"),
       glyph = getComputedStyle(el, "::after");

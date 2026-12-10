@@ -12,5 +12,5 @@ export const Badge = defineComponent<BadgeProps>(
         mergeProps(attrs, { class: `badge badge-${props.tone ?? "accent"}` }),
         slots.default?.(),
       ),
-  { name: "MeridianBadge", inheritAttrs: false, props: ["tone"] },
+  { name: "AoifeBadge", inheritAttrs: false, props: ["tone"] },
 );

@@ -5,7 +5,7 @@ import { colourPickers } from "./colour_pickers.mjs";
 import { groupShapes } from "./group-shapes.mjs";
 
 export async function forms(page, scenario) {
-  await page.waitForFunction(() => window.meridianReady);
+  await page.waitForFunction(() => window.aoifeReady);
   await groupShapes(page);
   const form = page.locator("#primary-form");
   const secondary = page.locator("#secondary-form");

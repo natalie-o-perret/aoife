@@ -1,12 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-  classes,
-  nextTab,
-  selectedTab,
-  tabId,
-  panelId,
-} from "@meridian-ui/core";
+import { classes, nextTab, selectedTab, tabId, panelId } from "@aoife/core";
 
 const items = [
   { value: "first" },

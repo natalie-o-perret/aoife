@@ -56,7 +56,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
             }
             const before = await dialog.boundingBox();
             const header = await dialog
-              .locator(".meridian-dialog-header")
+              .locator(".aoife-dialog-header")
               .boundingBox();
             await page.mouse.move(header.x + 32, header.y + header.height / 2);
             await page.mouse.down();
@@ -96,7 +96,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
               .poll(
                 () =>
                   page
-                    .locator("dialog.meridian-dialog")
+                    .locator("dialog.aoife-dialog")
                     .evaluate((el) => el.style.translate),
                 { message: `${adapter}: closing resets the offset` },
               )
@@ -109,7 +109,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           await opener.click();
           await dialog.waitFor();
           const header = await dialog
-            .locator(".meridian-dialog-header")
+            .locator(".aoife-dialog-header")
             .boundingBox();
           await page.mouse.move(header.x + 32, header.y + 20);
           await page.mouse.down();

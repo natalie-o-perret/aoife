@@ -1,3 +1,26 @@
+import aoife/autocomplete
+import aoife/badge
+import aoife/button
+import aoife/cascade_select
+import aoife/checkbox
+import aoife/date_picker
+import aoife/field
+import aoife/icon
+import aoife/input_mask
+import aoife/input_otp
+import aoife/input_tags
+import aoife/key_filter
+import aoife/knob
+import aoife/listbox
+import aoife/password
+import aoife/radio
+import aoife/rating
+import aoife/select
+import aoife/select_button
+import aoife/selection
+import aoife/slider
+import aoife/toggle_button
+import aoife/toggle_switch
 import catalogue/common
 import gleam/dict
 import gleam/float
@@ -9,29 +32,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/autocomplete
-import meridian_ui/badge
-import meridian_ui/button
-import meridian_ui/cascade_select
-import meridian_ui/checkbox
-import meridian_ui/date_picker
-import meridian_ui/field
-import meridian_ui/icon
-import meridian_ui/input_mask
-import meridian_ui/input_otp
-import meridian_ui/input_tags
-import meridian_ui/key_filter
-import meridian_ui/knob
-import meridian_ui/listbox
-import meridian_ui/password
-import meridian_ui/radio
-import meridian_ui/rating
-import meridian_ui/select
-import meridian_ui/select_button
-import meridian_ui/selection
-import meridian_ui/slider
-import meridian_ui/toggle_button
-import meridian_ui/toggle_switch
 
 pub type Model {
   Model(
@@ -318,7 +318,7 @@ pub fn checkbox_example(model: Model) -> Element(Msg) {
 }
 
 pub fn date_picker_example(model: Model) -> Element(Msg) {
-  h.form([a.class("meridian-form"), e.on_submit(fn(_) { Submit })], [
+  h.form([a.class("aoife-form"), e.on_submit(fn(_) { Submit })], [
     common.field(
       common.property(model.props, "label", "Single date"),
       date_picker.view(
@@ -361,7 +361,7 @@ pub fn time_picker_example(model: Model) -> Element(Msg) {
       a.step(common.property(model.props, "step", "1")),
       a.required(True),
     ])
-  h.form([a.class("meridian-form"), e.on_submit(fn(_) { Submit })], [
+  h.form([a.class("aoife-form"), e.on_submit(fn(_) { Submit })], [
     case model.zone {
       "disabled" ->
         common.field(
@@ -398,7 +398,7 @@ pub fn date_time_picker_example(model: Model) -> Element(Msg) {
       a.step(common.property(model.props, "step", "1")),
       a.required(True),
     ])
-  h.form([a.class("meridian-form"), e.on_submit(fn(_) { Submit })], [
+  h.form([a.class("aoife-form"), e.on_submit(fn(_) { Submit })], [
     case model.zone {
       "disabled" ->
         common.field(
@@ -618,7 +618,7 @@ pub fn input_text(model: Model) -> Element(Msg) {
 }
 
 pub fn key_filter_example(model: Model) -> Element(Msg) {
-  h.form([a.class("meridian-form"), e.on_submit(fn(_) { Submit })], [
+  h.form([a.class("aoife-form"), e.on_submit(fn(_) { Submit })], [
     common.field(
       "Letters and spaces",
       field.input([

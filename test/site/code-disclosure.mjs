@@ -3,9 +3,9 @@ import { expect } from "playwright/test";
 export async function codeDisclosure(page, open) {
   const frame = await open("codeblock");
   const preview = page.locator("iframe");
-  const viewer = frame.locator(".meridian-code-viewer");
+  const viewer = frame.locator(".aoife-code-viewer");
   const summary = viewer.locator("summary");
-  const content = viewer.locator(".meridian-code-content");
+  const content = viewer.locator(".aoife-code-content");
   const sectionToggle = page.locator(".docs-example .docs-toggle");
   await sectionToggle.hover();
   const hoverColour = await sectionToggle.evaluate(async (node) => {

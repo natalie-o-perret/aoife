@@ -1,15 +1,15 @@
+import aoife/accordion
+import aoife/orientation.{Horizontal, Vertical}
+import aoife/splitter
+import aoife/stepper
+import aoife/tabs
+import aoife/toolbar
 import gleam/list
 import gleam/string
 import gleeunit/should
 import lustre/attribute as a
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/accordion
-import meridian_ui/orientation.{Horizontal, Vertical}
-import meridian_ui/splitter
-import meridian_ui/stepper
-import meridian_ui/tabs
-import meridian_ui/toolbar
 
 pub fn accordion_state_supports_exclusive_multiple_and_duplicate_cleanup_test() {
   accordion.toggle([], "one", False) |> should.equal(["one"])
@@ -36,7 +36,7 @@ pub fn accordion_uses_real_headings_disabled_buttons_and_labelled_regions_test()
   list.each(
     [
       "aria-label=\"Project questions\"",
-      "data-meridian-keys=\"accordion\"",
+      "data-aoife-keys=\"accordion\"",
       "id=\"faq-one-toggle\"",
       "aria-labelledby=\"faq-one-toggle\"",
       "First &lt;question&gt;",
@@ -142,6 +142,6 @@ pub fn toolbar_marks_controls_without_overriding_their_native_roles_test() {
     |> element.to_string
   html |> string.contains("role=\"toolbar\"") |> should.be_true
   html |> string.contains("aria-label=\"Project actions\"") |> should.be_true
-  html |> string.contains("data-meridian-item=\"true\"") |> should.be_true
+  html |> string.contains("data-aoife-item=\"true\"") |> should.be_true
   html |> string.contains("role=\"menuitem\"") |> should.be_false
 }

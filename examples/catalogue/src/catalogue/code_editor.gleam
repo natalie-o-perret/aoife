@@ -1,10 +1,10 @@
+import aoife/code_editor
 import catalogue/common
 import gleam/dict
 import gleam/int
 import gleam/string
 import lustre/attribute as a
 import lustre/element/html as h
-import meridian_ui/code_editor
 
 pub type Model {
   Model(value: String, props: common.Properties)
@@ -22,7 +22,7 @@ pub fn start(component: String) {
 pub fn example(_component: String) {
   common.define(
     Model(
-      "const greeting = \"Hello, Meridian\";\nconsole.log(greeting);\n",
+      "const greeting = \"Hello, Aoife\";\nconsole.log(greeting);\n",
       dict.new(),
     ),
     update,

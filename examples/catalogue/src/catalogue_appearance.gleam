@@ -1,9 +1,9 @@
+import aoife/icon
+import aoife/popover
+import aoife/tooltip
 import catalogue_appearance_controls as controls
 import lustre/attribute as a
 import lustre/element
-import meridian_ui/icon
-import meridian_ui/popover
-import meridian_ui/tooltip
 
 pub fn navigation_icon() -> String {
   icon.view(icon.Menu, []) |> element.to_string

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mountEngine } from "../src/meridian_ui/engine_mount_ffi.mjs";
+import { mountEngine } from "../src/aoife/engine_mount_ffi.mjs";
 
 test("engines without a resize handler don't allocate an unused observer", (t) => {
   const original = globalThis.document;

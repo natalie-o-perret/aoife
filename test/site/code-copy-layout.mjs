@@ -13,7 +13,7 @@ export async function codeCopyLayout(page, viewer, copy) {
   );
   await expect(copy).toHaveCSS("position", "absolute");
   await expect(
-    viewer.locator(".meridian-code-tools .meridian-code-copy"),
+    viewer.locator(".aoife-code-tools .aoife-code-copy"),
   ).toHaveCount(0);
   const [code, control] = await Promise.all([
     viewer.locator("pre").boundingBox(),
@@ -38,7 +38,7 @@ export async function codeCopyLayout(page, viewer, copy) {
   }
   await viewer.locator("summary").focus();
   const headerActions = await viewer
-    .locator(".meridian-code-tools button")
+    .locator(".aoife-code-tools button")
     .count();
   for (let index = 0; index <= headerActions; index++)
     await page.keyboard.press("Tab");

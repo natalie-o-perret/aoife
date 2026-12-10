@@ -1,4 +1,4 @@
-import { setupDialogDrag } from "../../../src/meridian_ui/dialog_drag_ffi.mjs";
+import { setupDialogDrag } from "../../../src/aoife/dialog_drag_ffi.mjs";
 
 const dragging = new WeakMap();
 

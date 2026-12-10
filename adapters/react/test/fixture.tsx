@@ -1,6 +1,6 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Root } from "@meridian-ui/react";
+import { Root } from "@aoife/react";
 import { capture } from "./dom-refs.js";
 import { NativeFixture } from "./native-fixture.js";
 import { DialogFixture } from "./dialog-fixture.js";

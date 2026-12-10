@@ -1,16 +1,16 @@
 import { Component, signal } from "@angular/core";
-import { Button, Root } from "@meridian-ui/angular";
+import { Button, Root } from "@aoife/angular";
 import { Widgets } from "./widgets";
 
 @Component({
-  selector: "meridian-example",
+  selector: "aoife-example",
   standalone: true,
   imports: [Button, Root, Widgets],
   template: `
-    <main meridianRoot class="example" [theme]="theme()" appearance="rounded">
-      <h1>Meridian Angular</h1>
+    <main aoifeRoot class="example" [theme]="theme()" appearance="rounded">
+      <h1>Aoife Angular</h1>
       <button
-        meridianButton
+        aoifeButton
         (click)="theme.set(theme() === 'light' ? 'dark' : 'light')"
       >
         Toggle theme

@@ -19,7 +19,7 @@ export const Textarea = defineComponent<
         "textarea",
         mergeProps(
           {
-            class: "input meridian-textarea",
+            class: "input aoife-textarea",
             onInput: (event: Event) =>
               emit("update:value", (event.target as HTMLTextAreaElement).value),
           },
@@ -29,7 +29,7 @@ export const Textarea = defineComponent<
         slots.default?.(),
       ),
   {
-    name: "MeridianTextarea",
+    name: "AoifeTextarea",
     inheritAttrs: false,
     props: ["value"],
     emits: { "update:value": (_value: string) => true },

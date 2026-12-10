@@ -5,7 +5,7 @@ import {
   useRef,
   type ComponentPropsWithoutRef,
 } from "react";
-import { classes, syncDialog } from "@meridian-ui/core";
+import { classes, syncDialog } from "@aoife/core";
 import { Button } from "./button.js";
 
 export interface DialogProps extends ComponentPropsWithoutRef<"dialog"> {
@@ -47,7 +47,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(
         {...props}
         ref={element}
         id={id}
-        className={classes("meridian-dialog", className)}
+        className={classes("aoife-dialog", className)}
         style={{ inset: 0, margin: "auto", ...style }}
         aria-labelledby={`${id}-title`}
         onCancel={(event) => {
@@ -67,7 +67,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(
           });
         }}
       >
-        <header className="meridian-dialog-header">
+        <header className="aoife-dialog-header">
           <h2 id={`${id}-title`}>{title}</h2>
           <Button
             variant="icon"
@@ -77,7 +77,7 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(
             <span aria-hidden="true">×</span>
           </Button>
         </header>
-        <div className="meridian-dialog-content">{children}</div>
+        <div className="aoife-dialog-content">{children}</div>
       </dialog>
     );
   },

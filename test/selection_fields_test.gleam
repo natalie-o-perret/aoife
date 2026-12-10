@@ -1,3 +1,11 @@
+import aoife/badge
+import aoife/input_otp
+import aoife/input_tags
+import aoife/listbox
+import aoife/rating
+import aoife/select
+import aoife/select_button
+import aoife/selection
 import gleam/list
 import gleam/option.{None, Some}
 import gleam/string
@@ -5,14 +13,6 @@ import gleeunit/should
 import lustre/attribute as a
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/badge
-import meridian_ui/input_otp
-import meridian_ui/input_tags
-import meridian_ui/listbox
-import meridian_ui/rating
-import meridian_ui/select
-import meridian_ui/select_button
-import meridian_ui/selection
 
 pub fn fractional_ratings_keep_native_values_constraints_and_clear_semantics_test() {
   let html =
@@ -189,7 +189,7 @@ pub fn rating_uses_named_native_radios_and_optional_clear_without_fake_slider_ro
   html |> string.split(" checked") |> list.length |> should.equal(2)
   html |> string.contains("Clear rating") |> should.be_true
   html
-  |> string.split("class=\"meridian-rating-star\"")
+  |> string.split("class=\"aoife-rating-star\"")
   |> list.length
   |> should.equal(6)
   rating.display("Read-only rating", 20, 5, [])

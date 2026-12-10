@@ -12,7 +12,7 @@ export async function appearanceRipple(page, open) {
   await page.getByRole("switch", { name: "Ripple", exact: true }).check();
   await page.locator("#palette").click();
   await expect(frame.locator("#demo-root")).toHaveAttribute(
-    "data-meridian-ripples",
+    "data-aoife-ripples",
     "true",
   );
   const action = frame.getByRole("button", {
@@ -22,16 +22,16 @@ export async function appearanceRipple(page, open) {
   await action.click();
   await expect(action).toHaveCSS("position", "relative");
   await expect(action).toHaveCSS("overflow", "hidden");
-  await expect(action.locator(".meridian-ripple-effect")).toHaveCount(1);
-  await expect(action.locator(".meridian-ripple-effect")).toHaveCount(0);
+  await expect(action.locator(".aoife-ripple-effect")).toHaveCount(1);
+  await expect(action.locator(".aoife-ripple-effect")).toHaveCount(0);
   await page.locator("#palette").click();
   await page.getByRole("switch", { name: "Ripple", exact: true }).uncheck();
   await expect(frame.locator("#demo-root")).toHaveAttribute(
-    "data-meridian-ripples",
+    "data-aoife-ripples",
     "false",
   );
   await page.locator("#palette").click();
   await action.click();
-  await expect(action.locator(".meridian-ripple-effect")).toHaveCount(0);
+  await expect(action.locator(".aoife-ripple-effect")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: motion });
 }

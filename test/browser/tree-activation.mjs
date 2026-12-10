@@ -14,17 +14,17 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
     try {
       const page = await browser.newPage({ reducedMotion: "reduce" });
       await page.goto(`${server.url}/test/data.html`);
-      await page.waitForFunction(() => window.meridianReady);
+      await page.waitForFunction(() => window.aoifeReady);
       const tree = page.getByRole("tree", {
         name: "Project files",
         exact: true,
       });
       const folder = tree.locator('[data-tree-id="files-src"]');
       const label = folder.locator(
-        ":scope > .meridian-tree-row [data-tree-select]",
+        ":scope > .aoife-tree-row [data-tree-select]",
       );
       const toggle = folder.locator(
-        ":scope > .meridian-tree-row [data-tree-expand]",
+        ":scope > .aoife-tree-row [data-tree-expand]",
       );
       await tree.evaluate((el) => {
         el.dataset.treeToggles = "false";

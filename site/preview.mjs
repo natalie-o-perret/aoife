@@ -2,7 +2,7 @@ import {
   mount,
   mountResponsive,
   watchViewport,
-} from "../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
+} from "../examples/catalogue/build/dev/javascript/aoife/aoife/browser_ffi.mjs";
 import { validateProperties } from "./catalogue-properties.mjs";
 import { responsiveFrames } from "./preview-frames.mjs";
 import { applyPalette, validColour, validPrimary } from "./palette.mjs";
@@ -51,7 +51,7 @@ const settings = () => {
       for (const [name, value] of [
         ["theme", theme],
         ["style", style],
-        ["meridianRipples", String(ripple)],
+        ["aoifeRipples", String(ripple)],
       ])
         if (target.dataset[name] !== value) target.dataset[name] = value;
       applySurface(target, surface);
@@ -60,7 +60,7 @@ const settings = () => {
     document
       .getElementById("layout-demo")
       ?.dispatchEvent(
-        new CustomEvent("meridian-layout-theme", { detail: theme === "dark" }),
+        new CustomEvent("aoife-layout-theme", { detail: theme === "dark" }),
       );
   }
 };
@@ -70,18 +70,15 @@ const notify = (data) => {
 };
 addEventListener("message", (event) => {
   if (event.origin !== location.origin || event.source !== parent) return;
-  if (event.data?.type === "meridian-viewport") {
+  if (event.data?.type === "aoife-viewport") {
     requestAnimationFrame(() => dispatchEvent(new Event("resize")));
     return;
   }
-  if (
-    event.data?.type === "meridian-properties" &&
-    event.data.component === id
-  ) {
+  if (event.data?.type === "aoife-properties" && event.data.component === id) {
     const values = validateProperties(properties, event.data.values);
     if (values) {
       document.getElementById("demo-root")?.dispatchEvent(
-        new CustomEvent("meridian-properties", {
+        new CustomEvent("aoife-properties", {
           bubbles: true,
           detail: values,
         }),
@@ -90,14 +87,14 @@ addEventListener("message", (event) => {
         const root = document.getElementById("demo-root");
         if (root)
           notify({
-            type: "meridian-configured",
+            type: "aoife-configured",
             height: Math.ceil(root.getBoundingClientRect().height),
           });
       });
     }
     return;
   }
-  if (event.data?.type !== "meridian-settings") return;
+  if (event.data?.type !== "aoife-settings") return;
   theme = event.data.theme === "dark" ? "dark" : "light";
   direction = event.data.direction === "rtl" ? "rtl" : "ltr";
   style = styles.includes(event.data.style) ? event.data.style : "rounded";
@@ -109,7 +106,7 @@ addEventListener("message", (event) => {
   if (document.documentElement.dataset.ready)
     queueMicrotask(() =>
       notify({
-        type: "meridian-ready",
+        type: "aoife-ready",
         theme,
         direction,
         style,
@@ -145,10 +142,10 @@ try {
   const entry = entries.find((entry) => entry.id === id);
   if (!entry) throw new Error("This example could not be found.");
   properties = entry.properties;
-  document.title = `${entry.name} - Meridian UI example`;
+  document.title = `${entry.name} - Aoife example`;
   document.documentElement.dataset.technology = technology;
   const module = await import(
-    `../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue/${entry.family}.mjs`
+    `../examples/catalogue/build/dev/javascript/aoife_catalogue/catalogue/${entry.family}.mjs`
   );
   if (technology === "lustre") module.start(id);
   else {
@@ -163,7 +160,7 @@ try {
     document
       .getElementById("layout-demo")
       ?.dispatchEvent(
-        new CustomEvent("meridian-layout-viewport", { detail: mobile }),
+        new CustomEvent("aoife-layout-viewport", { detail: mobile }),
       );
   // Framework views already own widgets and tooltips, so skip the whole-root enhancer.
   if (technology !== "lustre") {
@@ -190,27 +187,27 @@ try {
     }
   if (id === "inputmask") {
     const { mount } =
-      await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/mask_ffi.mjs");
+      await import("../examples/catalogue/build/dev/javascript/aoife/aoife/mask_ffi.mjs");
     disposers.push(mount("telephone"));
   }
   if (id === "charts") {
     const { mount } =
-      await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/charts_ffi.mjs");
+      await import("../examples/catalogue/build/dev/javascript/aoife/aoife/charts_ffi.mjs");
     disposers.push(mount("requests-chart"));
   }
   if (id === "scheduler") {
     const { mount } =
-      await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/scheduler_ffi.mjs");
+      await import("../examples/catalogue/build/dev/javascript/aoife/aoife/scheduler_ffi.mjs");
     disposers.push(mount("project-calendar"));
   }
   if (id === "texteditor") {
     const { mount } =
-      await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/editor_ffi.mjs");
+      await import("../examples/catalogue/build/dev/javascript/aoife/aoife/editor_ffi.mjs");
     disposers.push(mount("project-notes"));
   }
   if (id === "codeeditor") {
     const { mount } =
-      await import("../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/code_editor_ffi.mjs");
+      await import("../examples/catalogue/build/dev/javascript/aoife/aoife/code_editor_ffi.mjs");
     disposers.push(mount("project-code"));
   }
   const root = document.getElementById("demo-root");
@@ -239,7 +236,7 @@ try {
     if (open === overlayOpen && dialog === dialogOpen) return;
     overlayOpen = open;
     dialogOpen = dialog;
-    notify({ type: "meridian-overlay", open, dialog });
+    notify({ type: "aoife-overlay", open, dialog });
   };
   const overlays = new MutationObserver(reportOverlay);
   overlays.observe(root, {
@@ -258,7 +255,7 @@ try {
   const height = () => Math.ceil(root.getBoundingClientRect().height);
   const observer = new ResizeObserver(() =>
     notify({
-      type: "meridian-height",
+      type: "aoife-height",
       height: height(),
     }),
   );
@@ -266,7 +263,7 @@ try {
   disposers.push(() => observer.disconnect());
   document.documentElement.dataset.ready = id;
   notify({
-    type: "meridian-ready",
+    type: "aoife-ready",
     theme,
     direction,
     style,
@@ -282,6 +279,6 @@ try {
   message.textContent = error.message;
   document.getElementById("demo").replaceChildren(message);
   document.documentElement.dataset.error = "true";
-  notify({ type: "meridian-error" });
+  notify({ type: "aoife-error" });
   console.error(error);
 }

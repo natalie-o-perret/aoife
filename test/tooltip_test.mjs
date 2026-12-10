@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { tooltipPosition } from "../src/meridian_ui/tooltip_ffi.mjs";
+import { tooltipPosition } from "../src/aoife/tooltip_ffi.mjs";
 
 test("tooltips stay inside the viewport and move above controls near the bottom", () => {
   const viewport = { width: 320, height: 600 };

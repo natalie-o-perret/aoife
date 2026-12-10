@@ -1,4 +1,4 @@
-import { Input, Select, Textarea, type SelectValue } from "@meridian-ui/vue";
+import { Input, Select, Textarea, type SelectValue } from "@aoife/vue";
 import { defineComponent, h, ref } from "vue";
 
 export const Controls = defineComponent(() => {

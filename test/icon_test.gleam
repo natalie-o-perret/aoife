@@ -1,10 +1,10 @@
+import aoife/icon
+import aoife/tooltip
 import gleam/list
 import gleam/string
 import gleeunit/should
 import lustre/attribute as a
 import lustre/element
-import meridian_ui/icon
-import meridian_ui/tooltip
 
 pub fn every_icon_has_a_unique_name_and_decorative_svg_test() {
   icon.all() |> list.length |> should.equal(200)

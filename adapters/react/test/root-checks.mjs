@@ -23,29 +23,26 @@ export async function installThemeProbe(page) {
 
 export async function rootChecks(page) {
   assert.equal(
-    await page.locator(".meridian-ui").getAttribute("data-theme"),
+    await page.locator(".aoife").getAttribute("data-theme"),
     "light",
   );
   assert.equal(await page.evaluate(() => window.themeProbe.size()), 1);
   await page.evaluate(() => window.themeProbe.set(true));
   await page.waitForFunction(
-    () => document.querySelector(".meridian-ui").dataset.theme === "dark",
+    () => document.querySelector(".aoife").dataset.theme === "dark",
   );
   await page.getByRole("button", { name: "Toggle root" }).click();
   assert.equal(await page.evaluate(() => window.themeProbe.size()), 0);
   assert.equal(
     await page.evaluate(() =>
-      Object.values(window.meridianTest.refs).every((node) => node === null),
+      Object.values(window.aoifeTest.refs).every((node) => node === null),
     ),
     true,
   );
   await page.getByRole("button", { name: "Toggle root" }).click();
   assert.equal(await page.evaluate(() => window.themeProbe.size()), 1);
   await page.waitForFunction(
-    () => document.querySelector(".meridian-ui").dataset.theme === "dark",
+    () => document.querySelector(".aoife").dataset.theme === "dark",
   );
-  assert.equal(
-    await page.locator(".meridian-ui").getAttribute("data-theme"),
-    "dark",
-  );
+  assert.equal(await page.locator(".aoife").getAttribute("data-theme"), "dark");
 }

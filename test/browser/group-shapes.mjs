@@ -2,7 +2,7 @@ import { expect } from "playwright/test";
 
 export async function groupShapes(page) {
   const root = page.locator("#forms-demo");
-  const group = root.locator(".meridian-input-group").first();
+  const group = root.locator(".aoife-input-group").first();
   const input = group.locator("input");
   const initial = await input.inputValue();
   for (const style of ["rounded", "square", "playful", "fantasy"]) {

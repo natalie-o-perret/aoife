@@ -15,7 +15,7 @@ export function typeName(type) {
   if (type.kind === "fn")
     return `fn(${type.parameters.map(typeName).join(", ")}) -> ${typeName(type.return)}`;
   assert.equal(type.kind, "named", "Unknown compiled type");
-  const name = type.module.startsWith("meridian_ui/")
+  const name = type.module.startsWith("aoife/")
     ? `${type.module.split("/").at(-1)}.${type.name}`
     : type.name;
   return (

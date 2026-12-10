@@ -9,7 +9,7 @@ const technologies = (
   process.env.TECHNOLOGY ?? "vanilla,react,reagent,vue,angular"
 ).split(",");
 const engines = { chromium, firefox, webkit };
-const server = await serve("dist", "/meridian/");
+const server = await serve("dist", "/aoife/");
 test.after(() => server.close());
 
 // Each framework host owns the example state. Its DOM must match the Lustre app
@@ -21,7 +21,7 @@ async function snapshot(page, entry, technology) {
   const listener = (error) => errors.push(error.message);
   page.on("pageerror", listener);
   await page.goto(
-    `${server.url}/meridian/preview.html?${new URLSearchParams({ component: entry.id, tech: technology })}`,
+    `${server.url}/aoife/preview.html?${new URLSearchParams({ component: entry.id, tech: technology })}`,
   );
   await page.waitForFunction(
     () =>
@@ -69,7 +69,7 @@ async function snapshot(page, entry, technology) {
     const root = document.getElementById("demo-root");
     const initial = await settled();
     root?.dispatchEvent(
-      new CustomEvent("meridian-properties", { bubbles: true, detail: values }),
+      new CustomEvent("aoife-properties", { bubbles: true, detail: values }),
     );
     return {
       ready: document.documentElement.dataset.ready,

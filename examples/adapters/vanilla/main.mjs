@@ -1,10 +1,10 @@
-import { mount } from "@meridian-ui/core/legacy";
+import { mount } from "@aoife/core/legacy";
 import { controls } from "./controls.mjs";
 import { widgets } from "./widgets.mjs";
 
 const root = document.createElement("main");
 root.id = "vanilla-example";
-root.className = "meridian-ui example";
+root.className = "aoife example";
 root.dataset.theme = "light";
 root.innerHTML = controls + widgets;
 document.getElementById("app").append(root);
@@ -46,7 +46,7 @@ root.addEventListener("change", (event) => {
     }
   }
 });
-dialog.addEventListener("meridian-close", () => {
+dialog.addEventListener("aoife-close", () => {
   dialog.dataset.open = "false";
 });
 const dispose = mount(

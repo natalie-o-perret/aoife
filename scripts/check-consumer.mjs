@@ -12,14 +12,14 @@ assert.ok(
 const root = resolve(process.env.CONSUMER);
 const prefix = "/spa-dashboards/gleam-lustre/";
 const server = await serve(root, prefix);
-const code = await readFile(resolve(root, "meridian.js"), "utf8");
+const code = await readFile(resolve(root, "aoife.js"), "utf8");
 assert.ok(
   !/ProseMirror|dayGridMonth|\[ECharts\]/.test(code),
   "Unused advanced engines entered the dashboard bundle",
 );
 assert.equal(
-  await readFile(resolve(root, "meridian-ui.css"), "utf8"),
-  await readFile(new URL("../priv/meridian-ui.css", import.meta.url), "utf8"),
+  await readFile(resolve(root, "aoife.css"), "utf8"),
+  await readFile(new URL("../priv/aoife.css", import.meta.url), "utf8"),
 );
 try {
   for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {

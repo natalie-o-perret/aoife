@@ -1,4 +1,4 @@
-import { setupCodeCopy } from "../src/meridian_ui/code_copy_ffi.mjs";
+import { setupCodeCopy } from "../src/aoife/code_copy_ffi.mjs";
 
 export function codeCopyFixture(writeText = async () => {}) {
   const controller = new AbortController();
@@ -39,9 +39,9 @@ export function codeCopyFixture(writeText = async () => {}) {
     matches: () => button.disabled,
     querySelector: () => label,
     closest: (selector) =>
-      selector === ".meridian-ui"
+      selector === ".aoife"
         ? root
-        : selector === ".meridian-code-viewer"
+        : selector === ".aoife-code-viewer"
           ? viewer
           : button,
   };
@@ -53,7 +53,7 @@ export function codeCopyFixture(writeText = async () => {}) {
     querySelector: (selector) =>
       selector === "code"
         ? code
-        : selector === ".meridian-code-status"
+        : selector === ".aoife-code-status"
           ? status
           : button,
   };

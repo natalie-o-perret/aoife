@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Meridian utility fixture</title>
+    <title>Aoife utility fixture</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="../priv/meridian-ui.css" />
+    <link rel="stylesheet" href="../priv/aoife.css" />
     <link rel="stylesheet" href="./fixture.css" />
   </head>
   <body>
     <div id="utilities-fixture"></div>
     <script type="module">
-      import { main } from "../build/dev/javascript/meridian_ui/utilities_fixture.mjs";
-      import { mount } from "../build/dev/javascript/meridian_ui/meridian_ui/browser_ffi.mjs";
+      import { main } from "../build/dev/javascript/aoife/utilities_fixture.mjs";
+      import { mount } from "../build/dev/javascript/aoife/aoife/browser_ffi.mjs";
       main();
       requestAnimationFrame(() => {
-        window.disposeMeridian = [
+        window.disposeAoife = [
           mount(
             "utilities-demo",
             () => {},
             () => {},
           ),
         ];
-        window.meridianReady = true;
+        window.aoifeReady = true;
       });
     </script>
   </body>

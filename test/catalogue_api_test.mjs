@@ -63,11 +63,11 @@ test("API types come from the compiler and content/events remain distinct", () =
     typescriptName(
       {
         kind: "named",
-        module: "meridian_ui/size",
+        module: "aoife/size",
         name: "Size",
         parameters: [],
       },
-      "meridian_ui/button",
+      "aoife/button",
     ),
     "size.Size",
   );

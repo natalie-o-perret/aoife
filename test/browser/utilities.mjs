@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { expect } from "playwright/test";
 
 async function swipe(page, carousel, rtl, fraction = 0.51) {
-  const slides = carousel.locator(".meridian-carousel-slides");
+  const slides = carousel.locator(".aoife-carousel-slides");
   await slides.scrollIntoViewIfNeeded();
   const bounds = await slides.boundingBox();
   const x = bounds.x + bounds.width * (rtl ? 0.25 : 0.75);
@@ -51,7 +51,7 @@ async function swipe(page, carousel, rtl, fraction = 0.51) {
 }
 
 export async function utilities(page, scenario) {
-  await page.waitForFunction(() => window.meridianReady);
+  await page.waitForFunction(() => window.aoifeReady);
   const start = page.getByRole("button", {
     name: "Begin blocked work",
     exact: true,
@@ -113,7 +113,7 @@ export async function utilities(page, scenario) {
   await nested.click();
   await release.click();
   await page.getByRole("button", { name: "Notify", exact: true }).click();
-  const notice = page.locator("[data-meridian-toast]");
+  const notice = page.locator("[data-aoife-toast]");
   await expect(notice).toBeVisible();
   await notice
     .getByRole("button", { name: "Dismiss message", exact: true })
@@ -131,15 +131,15 @@ export async function utilities(page, scenario) {
   });
   await ripple.click();
   if (scenario.motion === "reduce")
-    await expect(page.locator(".meridian-ripple-effect")).toHaveCount(0);
+    await expect(page.locator(".aoife-ripple-effect")).toHaveCount(0);
   else {
-    const effect = page.locator(".meridian-ripple-effect");
+    const effect = page.locator(".aoife-ripple-effect");
     await expect(effect).toHaveCount(1);
     assert.equal(
       await effect.evaluate((node) =>
         node
           .getAnimations()
-          .some((animation) => animation.animationName === "meridian-ripple"),
+          .some((animation) => animation.animationName === "aoife-ripple"),
       ),
       true,
     );
@@ -181,7 +181,7 @@ export async function utilities(page, scenario) {
   await expect(carousel.getByRole("status")).toHaveText("2 of 2");
   await swipe(page, carousel, scenario.direction === "rtl");
   await expect(carousel.getByRole("status")).toHaveText("1 of 2");
-  const slides = carousel.locator(".meridian-carousel-slides");
+  const slides = carousel.locator(".aoife-carousel-slides");
   await slides.dispatchEvent("pointerdown", {
     pointerId: 21,
     isPrimary: true,
@@ -277,7 +277,7 @@ export async function utilities(page, scenario) {
   );
   const transfer = await page.evaluate(async () => {
     const { upload } =
-      await import("/build/dev/javascript/meridian_ui/meridian_ui/upload_ffi.mjs");
+      await import("/build/dev/javascript/aoife/aoife/upload_ffi.mjs");
     const files = [
       { 0: new File(["hello"], "small.txt", { type: "text/plain" }) },
     ];
@@ -334,8 +334,8 @@ export async function utilities(page, scenario) {
     page.getByRole("button", { name: "Release nested trap", exact: true }),
   ).toBeFocused();
   await page.evaluate(() => {
-    window.disposeMeridian[0]();
-    window.disposeMeridian[0]();
+    window.disposeAoife[0]();
+    window.disposeAoife[0]();
   });
   await expect(trapOpener).toBeFocused();
 }

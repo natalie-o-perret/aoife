@@ -1,3 +1,9 @@
+import aoife/button
+import aoife/code_block
+import aoife/disclosure
+import aoife/field
+import aoife/text_editor
+import aoife/toggle_switch
 import catalogue/common
 import gleam/dict
 import gleam/result
@@ -5,12 +11,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/button
-import meridian_ui/code_block
-import meridian_ui/disclosure
-import meridian_ui/field
-import meridian_ui/text_editor
-import meridian_ui/toggle_switch
 
 pub type Model {
   Model(

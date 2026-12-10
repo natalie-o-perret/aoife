@@ -25,7 +25,7 @@ export async function refinements(page, open) {
       .locator(`option[value="${name}"] svg path`)
       .getAttribute("d");
     await expect(
-      iconFrame.locator(".meridian-field-icon svg path"),
+      iconFrame.locator(".aoife-field-icon svg path"),
     ).toHaveAttribute("d", path);
     if (await page.evaluate(() => CSS.supports("appearance", "base-select")))
       await expect(iconChoice.locator("selectedcontent svg")).toBeVisible();
@@ -59,7 +59,7 @@ export async function refinements(page, open) {
   await expect(input).toHaveValue("Zig");
   await expect(suggestions).toHaveCount(0);
   await input.fill("typed");
-  await expect(suggestions.locator(".meridian-autocomplete-value")).toHaveText([
+  await expect(suggestions.locator(".aoife-autocomplete-value")).toHaveText([
     "Gleam",
     "TypeScript",
   ]);
@@ -74,7 +74,7 @@ export async function refinements(page, open) {
     const option = document.createElement("option");
     option.value = "New language";
     option.textContent = "Asynchronous result";
-    document.getElementById(node.dataset.meridianAutocomplete).append(option);
+    document.getElementById(node.dataset.aoifeAutocomplete).append(option);
   });
   await expect(suggestions.getByRole("option")).toContainText(
     "Asynchronous result",
@@ -95,7 +95,7 @@ export async function refinements(page, open) {
   await expect(suggestions).toHaveCount(0);
   await input.evaluate((node) => {
     window.nativeAutocomplete = node;
-    node.closest(".meridian-ui").remove();
+    node.closest(".aoife").remove();
   });
   await expect
     .poll(() =>
@@ -188,9 +188,9 @@ export async function refinements(page, open) {
   for (const label of ["Choose calendar date", "Review start", "Review end"]) {
     const control = frame.getByLabel(label, { exact: true });
     await control.click();
-    const popup = frame.locator(".meridian-picker-popup");
+    const popup = frame.locator(".aoife-picker-popup");
     await expect(popup).toBeVisible();
-    await expect(control).toHaveAttribute("data-meridian-picker");
+    await expect(control).toHaveAttribute("data-aoife-picker");
     await popup.press("Escape");
   }
 
@@ -206,7 +206,7 @@ export async function refinements(page, open) {
     await frame
       .getByRole("button", { name: "Open drawer", exact: true })
       .click();
-    const drawer = frame.locator(".meridian-drawer[open]");
+    const drawer = frame.locator(".aoife-drawer[open]");
     await expect(drawer).toHaveAttribute("data-side", side);
     await expect
       .poll(() =>
@@ -263,7 +263,7 @@ export async function refinements(page, open) {
   await compareProperties
     .getByLabel("On-image drag handle", { exact: true })
     .uncheck();
-  await expect(frame.locator(".meridian-compare-divider")).toHaveCount(0);
+  await expect(frame.locator(".aoife-compare-divider")).toHaveCount(0);
   await expect(control).toBeVisible();
 
   await appearanceChecks(page, open);
@@ -291,7 +291,7 @@ export async function refinements(page, open) {
   await expect(page.locator("#component-status")).toHaveCount(0);
   for (const selector of [".docs-properties", ".docs-api", ".docs-source"]) {
     const difference = await page
-      .locator(`${selector} > .meridian-panel-header`)
+      .locator(`${selector} > .aoife-panel-header`)
       .evaluate((node) => {
         const heading = node.querySelector("h2").getBoundingClientRect();
         const rect = node.getBoundingClientRect();

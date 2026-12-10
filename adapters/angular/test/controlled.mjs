@@ -54,7 +54,7 @@ export async function controlled(page) {
   await beta.click();
   assert.equal(await page.getByLabel("Panel value").inputValue(), "Keep me");
   await page.getByRole("button", { name: "Vertical tabs" }).click();
-  await page.locator('meridian-tabs[data-orientation="vertical"]').waitFor();
+  await page.locator('aoife-tabs[data-orientation="vertical"]').waitFor();
   await beta.focus();
   await beta.press("ArrowUp");
   await page.getByRole("tabpanel", { name: "Alpha" }).waitFor();

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { expect } from "playwright/test";
 
 export async function selection(page, scenario) {
-  await page.waitForFunction(() => window.meridianReady);
+  await page.waitForFunction(() => window.aoifeReady);
   const form = page.locator("#primary-form");
   if (!(await page.evaluate(() => CSS.supports("appearance", "base-select")))) {
     const picker = form.getByRole("combobox", {
@@ -45,7 +45,7 @@ export async function selection(page, scenario) {
         '<select name="choice" aria-label="Fallback choice" required><option value="">Choose one</option><option value="same">First</option><option value="same">Second</option><optgroup label="Locked" disabled><option value="locked">Unavailable</option></optgroup><option value="hidden" hidden>Hidden</option><option value="literal"></option></select>';
       fixture.querySelector('option[value="literal"]').textContent =
         "<b>Literal</b>";
-      node.closest(".meridian-ui").append(fixture);
+      node.closest(".aoife").append(fixture);
     });
     const choice = page.getByRole("combobox", {
       name: "Fallback choice",
@@ -123,7 +123,7 @@ export async function selection(page, scenario) {
       const frame = document.createElement("iframe");
       frame.title = "Embedded selection";
       frame.src = location.href;
-      node.closest(".meridian-ui").append(frame);
+      node.closest(".aoife").append(frame);
     });
     const embeddedPicker = page
       .frameLocator('iframe[title="Embedded selection"]')
@@ -144,7 +144,7 @@ export async function selection(page, scenario) {
       .locator('iframe[title="Embedded selection"]')
       .evaluate((node) => node.remove());
   }
-  await form.locator(".meridian-select-button").evaluate((group) => {
+  await form.locator(".aoife-select-button").evaluate((group) => {
     window.selectionAnimations = [];
     group.addEventListener("change", (event) => {
       if (event.target.checked)
@@ -203,7 +203,7 @@ export async function selection(page, scenario) {
     await form.evaluate((el) => new FormData(el).has("primary-precise-rating")),
     false,
   );
-  await precise.locator(".meridian-rating-zero").click();
+  await precise.locator(".aoife-rating-zero").click();
   await expect(
     precise.getByRole("radio", { name: "0 stars", exact: true }),
   ).toBeChecked();
@@ -234,7 +234,7 @@ export async function selection(page, scenario) {
     quality.getByRole("radio", { name: "1 star", exact: true }),
   ).toBeChecked();
   // Sliding over the stars picks the one under the pointer, even when they wrap.
-  const choices = quality.locator(".meridian-rating-choice");
+  const choices = quality.locator(".aoife-rating-choice");
   await quality.scrollIntoViewIfNeeded();
   const from = await choices.nth(0).boundingBox();
   const to = await choices.nth(3).boundingBox();

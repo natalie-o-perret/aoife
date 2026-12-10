@@ -17,15 +17,15 @@ test("public documentation links resolve after the guide split", async () => {
   ]) {
     const source = await readFile(file, "utf8");
     assert.ok(
-      !source.includes("gleam-lustre-meridian-ui"),
+      file === "docs/migration.md" || !/meridian/i.test(source),
       `${file}: old repository URL`,
     );
     for (const [command] of source.matchAll(
       /^(?:npm install|yarn add|pnpm add|bun add) .+$/gm,
     ))
-      if (/@meridian-ui\/(?:react|vue|angular)\b/.test(command))
+      if (/@aoife\/(?:react|vue|angular)\b/.test(command))
         assert.ok(
-          command.includes("@meridian-ui/core"),
+          command.includes("@aoife/core"),
           `${file}: importable stylesheet dependency`,
         );
     for (const [, href] of source.matchAll(/\[[^\]\n]*\]\(([^\s)]+)\)/g)) {

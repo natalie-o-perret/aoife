@@ -9,9 +9,7 @@ export async function dialogChecks(page) {
   assert.equal(await isOpen(), true);
   await page.getByRole("button", { name: "Close Example dialog" }).click();
   await page.waitForFunction(() => !document.getElementById("dialog").open);
-  await page.waitForFunction(() =>
-    window.meridianTest.events.includes("close"),
-  );
+  await page.waitForFunction(() => window.aoifeTest.events.includes("close"));
   assert.equal(
     await opener.evaluate((node) => node === document.activeElement),
     true,
@@ -21,14 +19,13 @@ export async function dialogChecks(page) {
   await page.waitForFunction(() => !document.getElementById("dialog").open);
   await page.waitForFunction(
     () =>
-      window.meridianTest.events.filter((event) => event === "close").length ===
-      2,
+      window.aoifeTest.events.filter((event) => event === "close").length === 2,
   );
   assert.equal(
     await opener.evaluate((node) => node === document.activeElement),
     true,
   );
-  assert.deepEqual(await page.evaluate(() => window.meridianTest.events), [
+  assert.deepEqual(await page.evaluate(() => window.aoifeTest.events), [
     "intent:false",
     "close",
     "cancel",
@@ -41,12 +38,12 @@ export async function dialogChecks(page) {
   assert.equal(await isOpen(), true);
   await page.getByRole("button", { name: "Close Example dialog" }).click();
   assert.equal(await isOpen(), true);
-  const previous = await page.evaluate(() => window.meridianTest.events.length);
+  const previous = await page.evaluate(() => window.aoifeTest.events.length);
   await page.getByRole("button", { name: "Native close", exact: true }).click();
   await page.waitForFunction(
     (previous) =>
-      window.meridianTest.events.length > previous &&
-      window.meridianTest.events.at(-1) === "intent:false",
+      window.aoifeTest.events.length > previous &&
+      window.aoifeTest.events.at(-1) === "intent:false",
     previous,
   );
   assert.equal(await isOpen(), true);
@@ -56,7 +53,7 @@ export async function dialogChecks(page) {
   await page.evaluate(() =>
     document.querySelector("body > #app button").click(),
   );
-  await page.waitForFunction(() => !window.meridianTest.refs.dialog);
+  await page.waitForFunction(() => !window.aoifeTest.refs.dialog);
   assert.equal(await removed.evaluate((node) => node.open), false);
   assert.equal(await page.locator("dialog:modal").count(), 0);
   await page.getByRole("button", { name: "Toggle root" }).click();

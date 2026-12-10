@@ -1,14 +1,14 @@
+import aoife/button
+import aoife/field
+import aoife/fieldset
+import aoife/panel
+import aoife/scroll_area
 import gleam/list
 import gleam/string
 import gleeunit/should
 import lustre/attribute as a
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/button
-import meridian_ui/field
-import meridian_ui/fieldset
-import meridian_ui/panel
-import meridian_ui/scroll_area
 
 pub fn panels_keep_headings_actions_and_escaped_content_test() {
   let html =
@@ -22,7 +22,7 @@ pub fn panels_keep_headings_actions_and_escaped_content_test() {
   html |> string.starts_with("<section") |> should.be_true
   html |> string.contains("id=\"project\"") |> should.be_true
   html |> string.contains("Project &lt;details&gt;</h2>") |> should.be_true
-  html |> string.contains("meridian-panel-actions") |> should.be_true
+  html |> string.contains("aoife-panel-actions") |> should.be_true
   html |> string.contains("type=\"button\"") |> should.be_true
   html |> string.contains("Safe &lt;content&gt;") |> should.be_true
 }
@@ -98,7 +98,7 @@ pub fn scroll_areas_are_labelled_keyboard_focusable_native_regions_test() {
     |> element.to_string
   list.each(
     [
-      "meridian-scroll-area",
+      "aoife-scroll-area",
       "role=\"region\"",
       "aria-label=\"Recent &lt;events&gt;\"",
       "tabindex=\"0\"",
@@ -113,6 +113,6 @@ pub fn scroll_areas_are_labelled_keyboard_focusable_native_regions_test() {
 pub fn empty_panel_actions_do_not_reserve_an_extra_header_gap_test() {
   panel.view("Details", [], [], [])
   |> element.to_string
-  |> string.contains("meridian-panel-actions")
+  |> string.contains("aoife-panel-actions")
   |> should.be_false
 }

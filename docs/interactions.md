@@ -1,6 +1,6 @@
 # Controlled interactions
 
-Mount a themed Lustre root with `meridian_ui.mount` for keyboard, pointer, overlays
+Mount a themed Lustre root with `aoife.mount` for keyboard, pointer, overlays
 and utilities. Keep state caller-owned, use unique IDs, and apply actions to the
 latest model. Native framework adapters manage their own lifecycle.
 
@@ -25,7 +25,7 @@ latest model. Native framework adapters manage their own lifecycle.
 - Virtual scrolling requires one explicit uniform row height. Variable-height rows
   need a different measured layout.
 
-Give a dialog opener `a.data("meridian-opener", dialog_id)` for reliable focus
+Give a dialog opener `a.data("aoife-opener", dialog_id)` for reliable focus
 return, including browsers that do not focus pointer-clicked buttons.
 Desktop dialog headers can be dragged. Positions clamp and reset on close.
 

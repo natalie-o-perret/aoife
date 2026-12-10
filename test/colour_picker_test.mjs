@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { hexToHsv, hsvToHex } from "../src/meridian_ui/colour_picker_ffi.mjs";
+import { hexToHsv, hsvToHex } from "../src/aoife/colour_picker_ffi.mjs";
 
 test("colour conversion preserves opaque sRGB values, greys and hue wrapping", () => {
   for (const value of [

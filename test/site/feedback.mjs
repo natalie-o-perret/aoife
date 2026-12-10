@@ -7,23 +7,17 @@ export async function feedbackChecks(page, open) {
   await codeDisclosure(page, open);
   await codeCopyFeedback(page, open);
   let frame = await open("codeblock");
-  await expect(page.locator(".docs-source .meridian-code-viewer")).toHaveCount(
-    1,
-  );
+  await expect(page.locator(".docs-source .aoife-code-viewer")).toHaveCount(1);
   await page.getByRole("tab", { name: "Full module", exact: true }).click();
   await expect(page.locator("#module-code")).toContainText(
     "pub fn code_block_example",
   );
-  await expect(page.locator(".docs-source .meridian-code-viewer")).toHaveCount(
-    2,
-  );
+  await expect(page.locator(".docs-source .aoife-code-viewer")).toHaveCount(2);
   await page.getByRole("tab", { name: "Helpers", exact: true }).click();
   await expect(page.locator("#helpers-code")).toContainText("pub fn define(");
-  await expect(page.locator(".docs-source .meridian-code-viewer")).toHaveCount(
-    3,
-  );
+  await expect(page.locator(".docs-source .aoife-code-viewer")).toHaveCount(3);
   await page.getByRole("tab", { name: "Example", exact: true }).click();
-  const viewer = frame.locator(".meridian-code-viewer");
+  const viewer = frame.locator(".aoife-code-viewer");
   const source = await viewer.getAttribute("data-code-source");
   await expect(viewer.locator("[data-code-fold]")).not.toHaveCount(0);
   await viewer
@@ -120,7 +114,7 @@ export async function feedbackChecks(page, open) {
         const box = button.getBoundingClientRect();
         const heading = button.parentElement.getBoundingClientRect();
         const icon = button
-          .querySelector(".meridian-disclosure-icon")
+          .querySelector(".aoife-disclosure-icon")
           .getBoundingClientRect();
         return (
           Math.abs(box.left - heading.left) <= 1 &&
@@ -158,7 +152,7 @@ export async function feedbackChecks(page, open) {
   );
 
   frame = await open("metergroup");
-  const legend = frame.locator(".meridian-meter-group > ul");
+  const legend = frame.locator(".aoife-meter-group > ul");
   await expect(legend).toHaveCSS("list-style-type", "none");
   await expect(legend).toHaveAttribute("role", "list");
   await expect(legend.locator(".badge")).toHaveCount(3);
@@ -193,7 +187,7 @@ export async function feedbackChecks(page, open) {
   await command.fill("help");
   await command.press("Enter");
   await expect(output).toContainText("Show available commands");
-  await expect(output.locator(".meridian-terminal-command")).toHaveCount(1);
+  await expect(output.locator(".aoife-terminal-command")).toHaveCount(1);
   await command.press("ArrowUp");
   await expect(command).toHaveValue("help");
   await command.fill("echo <script>not executable</script>");
@@ -299,7 +293,7 @@ export async function feedbackChecks(page, open) {
   });
   await timeout.fill("0");
   await timeout.press("Tab");
-  const stack = page.locator(".docs-preview-toasts .meridian-toasts");
+  const stack = page.locator(".docs-preview-toasts .aoife-toasts");
   for (const placement of [
     "top-right",
     "top-left",
@@ -311,7 +305,7 @@ export async function feedbackChecks(page, open) {
   ]) {
     await position.selectOption(placement);
     await expect(stack).toHaveAttribute("data-toast-position", placement);
-    await expect(stack.locator("[data-meridian-toast]")).toHaveCount(1);
+    await expect(stack.locator("[data-aoife-toast]")).toHaveCount(1);
     await page.evaluate(() =>
       scrollTo(0, document.documentElement.scrollHeight),
     );
@@ -353,12 +347,12 @@ export async function feedbackChecks(page, open) {
   }
   await position.selectOption("top-right");
   await expect(stack).toHaveAttribute("data-toast-position", "top-right");
-  const notice = stack.locator("[data-meridian-toast]");
+  const notice = stack.locator("[data-aoife-toast]");
   await expect(notice).toHaveCount(1);
   await notice.hover();
   await timeout.fill("800");
   await timeout.press("Tab");
-  await expect(frame.locator("[data-meridian-toast]")).toHaveAttribute(
+  await expect(frame.locator("[data-aoife-toast]")).toHaveAttribute(
     "data-timeout",
     "800",
   );
@@ -385,13 +379,13 @@ export async function feedbackChecks(page, open) {
   await stack
     .getByRole("button", { name: "Dismiss message", exact: true })
     .click();
-  await expect(stack.locator("[data-meridian-toast]")).toHaveCount(0);
-  await expect(frame.locator("[data-meridian-toast]")).toHaveCount(0);
+  await expect(stack.locator("[data-aoife-toast]")).toHaveCount(0);
+  await expect(frame.locator("[data-aoife-toast]")).toHaveCount(0);
   await position.selectOption("top-right");
   await frame
     .getByRole("button", { name: "Save project", exact: true })
     .click();
-  await expect(stack.locator("[data-meridian-toast]")).toHaveCount(1);
+  await expect(stack.locator("[data-aoife-toast]")).toHaveCount(1);
   await position.selectOption("inline");
   await expect(stack).toHaveCount(0);
   await expect(

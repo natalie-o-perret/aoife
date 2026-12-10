@@ -1,7 +1,7 @@
 import { Directive, input } from "@angular/core";
 
 @Directive({
-  selector: "button[meridianButton]",
+  selector: "button[aoifeButton]",
   standalone: true,
   host: {
     class: "button",

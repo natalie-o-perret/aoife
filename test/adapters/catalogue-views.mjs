@@ -10,18 +10,18 @@ const runtime = resolve("examples/catalogue/build/dev/javascript");
 const families = [...new Set(entries.map((entry) => entry.family))];
 const imports = families.map(
   (family) =>
-    `import * as ${family} from ${JSON.stringify(`${runtime}/meridian_catalogue/catalogue/${family}.mjs`)};`,
+    `import * as ${family} from ${JSON.stringify(`${runtime}/aoife_catalogue/catalogue/${family}.mjs`)};`,
 );
 const bundle = await build({
   stdin: {
     contents: [
-      'import { mountView } from "@meridian-ui/core/view";',
+      'import { mountView } from "@aoife/core/view";',
       ...imports,
       `window.catalogueViews = { mountView, families: { ${families.join(", ")} } };`,
     ].join("\n"),
     resolveDir: process.cwd(),
   },
-  alias: { "@meridian-ui/core/runtime": runtime },
+  alias: { "@aoife/core/runtime": runtime },
   bundle: true,
   write: false,
   format: "iife",
@@ -40,7 +40,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.stack));
       await page.setContent('<main id="host"></main>');
-      await page.addStyleTag({ path: "priv/meridian-ui.css" });
+      await page.addStyleTag({ path: "priv/aoife.css" });
       await page.addScriptTag({ content: bundle.outputFiles[0].text });
       for (const width of [1440, 320]) {
         await page.setViewportSize({ width, height: 900 });
@@ -61,7 +61,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
             const rendered = Boolean(root?.children.length);
             configuring = true;
             root.dispatchEvent(
-              new CustomEvent("meridian-properties", {
+              new CustomEvent("aoife-properties", {
                 detail: Object.fromEntries(
                   properties.map((property) => [
                     property.name,

@@ -1,32 +1,32 @@
+import aoife/carousel
+import aoife/charts
+import aoife/command_menu
+import aoife/filter_service
+import aoife/hierarchy.{Node}
+import aoife/menu
+import aoife/message
+import aoife/order_list
+import aoife/org_chart
+import aoife/orientation
+import aoife/paginator
+import aoife/pick_list
+import aoife/scheduler
+import aoife/selection
+import aoife/slider
+import aoife/table
+import aoife/task_board
+import aoife/terminal
+import aoife/text_editor
+import aoife/timeline
+import aoife/toast
+import aoife/tree
+import aoife/virtual_scroller
 import gleam/list
 import gleam/option.{None, Some}
 import gleam/string
 import gleeunit/should
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/carousel
-import meridian_ui/charts
-import meridian_ui/command_menu
-import meridian_ui/filter_service
-import meridian_ui/hierarchy.{Node}
-import meridian_ui/menu
-import meridian_ui/message
-import meridian_ui/order_list
-import meridian_ui/org_chart
-import meridian_ui/orientation
-import meridian_ui/paginator
-import meridian_ui/pick_list
-import meridian_ui/scheduler
-import meridian_ui/selection
-import meridian_ui/slider
-import meridian_ui/table
-import meridian_ui/task_board
-import meridian_ui/terminal
-import meridian_ui/text_editor
-import meridian_ui/timeline
-import meridian_ui/toast
-import meridian_ui/tree
-import meridian_ui/virtual_scroller
 
 pub fn paging_clamps_shrinking_sets_and_zero_sizes_without_losing_last_page_test() {
   paginator.pages(11, 5) |> should.equal(3)
@@ -42,12 +42,12 @@ pub fn paging_has_a_labelled_selector_and_svg_navigation_without_huge_option_lis
   html |> string.contains("<datalist") |> should.be_true
   html |> string.contains("aria-label=\"Next page\"") |> should.be_true
   html |> string.contains("data-tooltip=\"First page\"") |> should.be_true
-  html |> string.contains("meridian-icon") |> should.be_true
+  html |> string.contains("aoife-icon") |> should.be_true
   let large =
     paginator.view("Pages", 100_000, 1, 0, fn(_) { Nil }, [])
     |> element.to_string
   large |> string.contains("type=\"text\"") |> should.be_true
-  large |> string.contains("data-meridian-pages=\"100000\"") |> should.be_true
+  large |> string.contains("data-aoife-pages=\"100000\"") |> should.be_true
   should.be_true(string.length(large) < 10_000)
 }
 
@@ -239,12 +239,12 @@ pub fn reference_tables_keep_native_headers_custom_cells_and_scroll_access_test(
       table.Column("name", "Field", None, h.text),
     ])
     |> element.to_string
-  html |> string.contains("class=\"meridian-table-scroll\"") |> should.be_true
+  html |> string.contains("class=\"aoife-table-scroll\"") |> should.be_true
   html |> string.contains("tabindex=\"0\"") |> should.be_true
   html |> string.contains("scope=\"col\"") |> should.be_true
   html |> string.contains("&lt;label&gt;") |> should.be_true
   html |> string.contains("type=\"checkbox\"") |> should.be_false
-  html |> string.contains("meridian-paginator") |> should.be_false
+  html |> string.contains("aoife-paginator") |> should.be_false
 }
 
 pub fn timeline_templates_keep_native_list_semantics_and_custom_slots_test() {
@@ -264,7 +264,7 @@ pub fn timeline_templates_keep_native_list_semantics_and_custom_slots_test() {
   html |> string.contains("data-alignment=\"alternate\"") |> should.be_true
   html |> string.contains("data-orientation=\"horizontal\"") |> should.be_true
   html |> string.contains("&lt;event&gt;") |> should.be_true
-  html |> string.contains("meridian-timeline-opposite") |> should.be_true
+  html |> string.contains("aoife-timeline-opposite") |> should.be_true
 }
 
 pub fn positioned_toasts_keep_timeout_and_optional_dismissal_test() {
@@ -301,7 +301,7 @@ pub fn scheduler_options_are_explicit_and_invalid_ranges_render_an_alert_test() 
     |> element.to_string
   html |> string.contains("firstDay&quot;:1") |> should.be_true
   html |> string.contains("slotDuration&quot;:&quot;00:30:00") |> should.be_true
-  html |> string.contains("data-meridian-picker=\"date\"") |> should.be_true
+  html |> string.contains("data-aoife-picker=\"date\"") |> should.be_true
   let invalid =
     scheduler.view_with(
       "calendar",

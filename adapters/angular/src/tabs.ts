@@ -15,7 +15,7 @@ import {
   selectedTab,
   tabId,
   type TabValue,
-} from "@meridian-ui/core";
+} from "@aoife/core";
 import { Button } from "./button.js";
 
 export interface TabItem extends TabValue {
@@ -24,12 +24,12 @@ export interface TabItem extends TabValue {
 }
 
 @Component({
-  selector: "meridian-tabs",
+  selector: "aoife-tabs",
   standalone: true,
   imports: [Button, NgTemplateOutlet],
   templateUrl: "./tabs.html",
   host: {
-    class: "meridian-tabs",
+    class: "aoife-tabs",
     "[attr.id]": "id()",
     "[attr.data-orientation]": "orientation()",
   },

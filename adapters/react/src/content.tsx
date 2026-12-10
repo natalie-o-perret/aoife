@@ -1,5 +1,5 @@
 import { forwardRef, type ComponentPropsWithoutRef } from "react";
-import { classes, type Tone } from "@meridian-ui/core";
+import { classes, type Tone } from "@aoife/core";
 
 export type CardProps = ComponentPropsWithoutRef<"section">;
 export interface BadgeProps extends ComponentPropsWithoutRef<"span"> {
@@ -17,7 +17,7 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
     <section
       {...props}
       ref={ref}
-      className={classes("panel meridian-card", className)}
+      className={classes("panel aoife-card", className)}
     />
   );
 });
@@ -45,10 +45,7 @@ export const Message = forwardRef<HTMLDivElement, MessageProps>(
         {...props}
         ref={ref}
         role={role}
-        className={classes(
-          `meridian-message meridian-message-${tone}`,
-          className,
-        )}
+        className={classes(`aoife-message aoife-message-${tone}`, className)}
       />
     );
   },

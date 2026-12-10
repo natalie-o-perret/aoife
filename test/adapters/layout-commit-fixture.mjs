@@ -1,8 +1,8 @@
 import { createElement, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { CodeEditor, View } from "@meridian-ui/react";
-import { node, text } from "@meridian-ui/core/data";
-import { loadMonaco } from "@meridian-ui/core/runtime/meridian_ui/meridian_ui/monaco_ffi.mjs";
+import { CodeEditor, View } from "@aoife/react";
+import { node, text } from "@aoife/core/data";
+import { loadMonaco } from "@aoife/core/runtime/aoife/aoife/monaco_ffi.mjs";
 
 window.layoutSnapshots = [];
 let monaco;
@@ -20,13 +20,13 @@ function Example() {
       view: host.current.querySelector("button")?.textContent ?? null,
       code:
         model?.getValue() ??
-        host.current.querySelector(".meridian-code-editor-fallback")?.value ??
+        host.current.querySelector(".aoife-code-editor-fallback")?.value ??
         null,
     });
   }, [value]);
   return createElement(
     "main",
-    { ref: host, className: "meridian-ui" },
+    { ref: host, className: "aoife" },
     createElement(View, {
       tree: node("button", { onClick: () => value + 1 }, [
         text(`Count ${value}`),

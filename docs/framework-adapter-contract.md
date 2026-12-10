@@ -1,6 +1,6 @@
 # Framework adapter contract
 
-One repository and one canonical stylesheet: `priv/meridian-ui.css`.
+One repository and one canonical stylesheet: `priv/aoife.css`.
 The existing Gleam package and public API remain intact at the repository root.
 `packages/core` bundles the existing vanilla JS and copies the stylesheet/fonts.
 Framework adapters never run the legacy whole-root DOM enhancer over owned children.
@@ -15,30 +15,30 @@ and standalone Dialog/Tabs integrations. Native forms must not require a fake CV
 Additional components are welcome only when needed by these working examples.
 
 Root supports theme light/dark/system and appearance rounded/square/playful/fantasy.
-It renders `.meridian-ui[data-theme=light|dark][data-style=appearance]`.
+It renders `.aoife[data-theme=light|dark][data-style=appearance]`.
 System theme uses core observeTheme and disposes its subscription.
 
 Button uses `.button`, with variants default/primary/text/icon adding the existing
 primary-button/text-button/icon-button class. Type defaults to button, never submit.
-Input uses `.input`. Textarea also uses `.meridian-textarea`.
+Input uses `.input`. Textarea also uses `.aoife-textarea`.
 Select is a native select, not the DOM-mutating enhanced picker.
-Card is a section with `.panel.meridian-card`.
+Card is a section with `.panel.aoife-card`.
 Badge uses `.badge.badge-{success|warning|danger|accent}`.
-Message uses `.meridian-message.meridian-message-{info|success|warning|danger}`,
+Message uses `.aoife-message.aoife-message-{info|success|warning|danger}`,
 with role=status by default and caller override preserved.
 
 ## Controlled interactions
 
 Dialog accepts id, title, open and a close-intent callback.
 It keeps a native dialog mounted, uses core syncDialog on the element,
-and renders the existing meridian-dialog/header/content classes.
+and renders the existing aoife-dialog/header/content classes.
 It labels itself using `{id}-title`. A Close button and Escape request false.
 The adapter never silently changes caller state. Native focus return is preserved.
 Close an open dialog on unmount and remove subscriptions.
 
 Tabs accepts id, label, value, items and a value-change callback.
 Items have unique string value, label, optional disabled and panel content.
-Use the existing meridian-tabs/tab-list/tab/tab-panels/tab-panel classes.
+Use the existing aoife-tabs/tab-list/tab/tab-panels/tab-panel classes.
 Use core selectedTab/nextTab/tabId/panelId/focusTab, not separate keyboard logic.
 Support Home/End, arrows, disabled skipping and RTL. Value changes are caller-owned.
 Tabs are automatic activation. Panels stay mounted with the hidden attribute.

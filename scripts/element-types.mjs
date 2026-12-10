@@ -15,7 +15,7 @@ export function elementTypes(source, module, current) {
     "Handle new public aliases explicitly",
   );
   const output = [
-    'import type * as Data from "@meridian-ui/core/data";',
+    'import type * as Data from "@aoife/core/data";',
     "declare const variant: unique symbol;",
     ...declarations(module, current),
   ];

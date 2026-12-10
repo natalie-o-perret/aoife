@@ -1,4 +1,4 @@
-import { focusTab, nextTab, panelId, tabId } from "@meridian-ui/core";
+import { focusTab, nextTab, panelId, tabId } from "@aoife/core";
 import { Button } from "./button.js";
 import type { TabsProps } from "./tabs.js";
 
@@ -20,7 +20,7 @@ export function TabList({
 }: TabListProps) {
   return (
     <div
-      className="meridian-tab-list"
+      className="aoife-tab-list"
       role="tablist"
       aria-label={label}
       aria-orientation={orientation}
@@ -47,7 +47,7 @@ export function TabList({
         <Button
           key={item.value}
           id={tabId(id, item.value)}
-          className="meridian-tab"
+          className="aoife-tab"
           role="tab"
           aria-controls={panelId(id, item.value)}
           aria-selected={!item.disabled && item.value === selected}

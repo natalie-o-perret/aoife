@@ -1,11 +1,11 @@
 import { Directive, computed, effect, input, signal } from "@angular/core";
-import { observeTheme, type Appearance, type Theme } from "@meridian-ui/core";
+import { observeTheme, type Appearance, type Theme } from "@aoife/core";
 
 @Directive({
-  selector: "[meridianRoot]",
+  selector: "[aoifeRoot]",
   standalone: true,
   host: {
-    class: "meridian-ui",
+    class: "aoife",
     "[attr.data-theme]": "resolvedTheme()",
     "[attr.data-style]": "appearance()",
   },

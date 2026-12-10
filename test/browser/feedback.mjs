@@ -53,5 +53,5 @@ export async function feedback(page, scenario) {
     "aria-busy",
     "false",
   );
-  await expect(page.locator(".meridian-skeleton")).toHaveCount(0);
+  await expect(page.locator(".aoife-skeleton")).toHaveCount(0);
 }

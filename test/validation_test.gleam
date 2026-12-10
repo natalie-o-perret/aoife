@@ -1,8 +1,8 @@
+import aoife/validation
 import gleam/string
 import gleeunit/should
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/validation
 
 pub fn validation_links_only_matching_fields_and_escapes_error_text_test() {
   let errors = [validation.FieldError("email", "Use an <email>.")]

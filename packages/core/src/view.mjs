@@ -1,15 +1,15 @@
-import * as cache from "@meridian-ui/core/runtime/lustre/lustre/vdom/cache.mjs";
-import { diff } from "@meridian-ui/core/runtime/lustre/lustre/vdom/diff.mjs";
-import { Reconciler } from "@meridian-ui/core/runtime/lustre/lustre/vdom/reconciler.ffi.mjs";
-import { none } from "@meridian-ui/core/runtime/lustre/lustre/element.mjs";
-import { perform } from "@meridian-ui/core/runtime/lustre/lustre/effect.mjs";
+import * as cache from "@aoife/core/runtime/lustre/lustre/vdom/cache.mjs";
+import { diff } from "@aoife/core/runtime/lustre/lustre/vdom/diff.mjs";
+import { Reconciler } from "@aoife/core/runtime/lustre/lustre/vdom/reconciler.ffi.mjs";
+import { none } from "@aoife/core/runtime/lustre/lustre/element.mjs";
+import { perform } from "@aoife/core/runtime/lustre/lustre/effect.mjs";
 import { viewLifecycle } from "./view-lifecycle.mjs";
 
 const mounted = new WeakSet();
 
 export function mountView(host, initial, dispatch) {
   if (mounted.has(host) || host.childNodes.length)
-    throw new Error("Meridian views require an empty, unowned host");
+    throw new Error("Aoife views require an empty, unowned host");
   let active = true;
   let tree = initial;
   let events = cache.from_node(tree);

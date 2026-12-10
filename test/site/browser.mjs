@@ -25,9 +25,9 @@ assert.ok(
 );
 const scenarios = catalogueScenarios(process.env.WIDTH);
 await mkdir("test-results", { recursive: true });
-const server = await serve("dist", "/meridian/");
+const server = await serve("dist", "/aoife/");
 const origin = new URL(server.url).origin;
-const base = `${server.url}/meridian/`;
+const base = `${server.url}/aoife/`;
 
 async function accessible(frame, label) {
   await frame.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
@@ -78,7 +78,7 @@ async function setTheme(page, preference) {
 
 async function pasteCode(page, source, selection = false) {
   if (selection) {
-    const block = page.locator(".meridian-code-block:visible").first();
+    const block = page.locator(".aoife-code-block:visible").first();
     await block.focus();
     await block.evaluate((node) => {
       const range = document.createRange();
@@ -89,7 +89,7 @@ async function pasteCode(page, source, selection = false) {
     await page.keyboard.press("ControlOrMeta+c");
   } else {
     await page.getByRole("button", { name: "Copy code", exact: true }).click();
-    await expect(page.locator(".meridian-code-status:visible")).toHaveText(
+    await expect(page.locator(".aoife-code-status:visible")).toHaveText(
       "Copied.",
     );
   }
@@ -122,10 +122,10 @@ async function interactions(page) {
 
   await pasteCode(page, entries.find((entry) => entry.id === "button").snippet);
   await expect(
-    page.locator(".meridian-code-gutter:visible [data-number]").first(),
+    page.locator(".aoife-code-gutter:visible [data-number]").first(),
   ).toHaveAttribute("aria-hidden", "true");
   const sourceToggle = page
-    .locator(".meridian-code-viewer:visible > summary")
+    .locator(".aoife-code-viewer:visible > summary")
     .first();
   await sourceToggle.click();
   await expect(page.locator("#example-code")).toBeHidden();
@@ -160,7 +160,7 @@ async function interactions(page) {
   await expect(page.locator("#example-code")).toHaveText(
     entries.find((entry) => entry.id === "button").snippet,
   );
-  assert.ok(await page.locator("#example-code .meridian-code-keyword").count());
+  assert.ok(await page.locator("#example-code .aoife-code-keyword").count());
   await page.getByRole("button", { name: "Example", exact: true }).click();
   await expect(page.locator("#source-section-content")).toBeHidden();
   await page.getByRole("button", { name: "Example", exact: true }).click();
@@ -175,7 +175,7 @@ async function interactions(page) {
     };
   });
   await page.getByRole("button", { name: "Copy code", exact: true }).click();
-  await expect(page.locator(".meridian-code-status:visible")).toContainText(
+  await expect(page.locator(".aoife-code-status:visible")).toContainText(
     "Copy unavailable.",
   );
 
@@ -240,7 +240,7 @@ async function interactions(page) {
   frame = await open(page, "datepicker");
   await frame.getByLabel("Single date", { exact: true }).fill("2026-11-07");
   await frame.getByLabel("Single date", { exact: true }).click();
-  await expect(frame.locator(".meridian-picker-popup")).toBeVisible();
+  await expect(frame.locator(".aoife-picker-popup")).toBeVisible();
   await accessible(frame, "Themed date popup");
   await frame.locator('[data-date="2026-11-09"]').click();
   await expect(frame.getByLabel("Single date", { exact: true })).toHaveValue(
@@ -361,7 +361,7 @@ async function interactions(page) {
     frame.getByRole("dialog", { name: "Edit project", exact: true }),
   ).toBeVisible();
   const spacing = await frame
-    .locator(".meridian-dialog-content")
+    .locator(".aoife-dialog-content")
     .evaluate((node) => {
       const [field, action] = [...node.children].map((child) =>
         child.getBoundingClientRect(),
@@ -376,11 +376,11 @@ async function interactions(page) {
   await expect(launch).toBeFocused();
 
   frame = await open(page, "iconfield");
-  await expect(frame.locator(".meridian-field-icon > svg")).toHaveCSS(
+  await expect(frame.locator(".aoife-field-icon > svg")).toHaveCSS(
     "width",
     "20px",
   );
-  await expect(frame.locator(".meridian-field-icon > svg")).toHaveCSS(
+  await expect(frame.locator(".aoife-field-icon > svg")).toHaveCSS(
     "height",
     "20px",
   );
@@ -563,7 +563,7 @@ async function fallbackChecks(browser, name) {
     await page.addInitScript(() => {
       try {
         localStorage.setItem(
-          "meridian-catalogue",
+          "aoife-catalogue",
           JSON.stringify({ theme: "invalid", direction: "invalid" }),
         );
       } catch {}
@@ -677,11 +677,11 @@ try {
           ).toContainText('ref = "main"');
           await expect(
             page.getByLabel("Stylesheet link", { exact: true }),
-          ).toContainText("meridian-ui/meridian-ui.css");
+          ).toContainText("aoife/aoife.css");
           const starter = page.getByLabel("Component example", { exact: true });
           assert.equal(await starter.textContent(), starterSource);
           const starterToggle = page
-            .locator(".docs-setup .meridian-code-viewer")
+            .locator(".docs-setup .aoife-code-viewer")
             .filter({ has: starter })
             .locator("summary");
           for (const [label, language, count] of [
@@ -696,9 +696,9 @@ try {
             await expect(snippet.locator("[data-code-number]")).toHaveCount(
               count,
             );
-            await expect(
-              snippet.locator(".meridian-code-string"),
-            ).not.toHaveCount(0);
+            await expect(snippet.locator(".aoife-code-string")).not.toHaveCount(
+              0,
+            );
           }
           await starterToggle.focus();
           await starterToggle.press("Enter");
@@ -743,7 +743,7 @@ try {
               const heading = node.getBoundingClientRect();
               const list = group.querySelector("ul").getBoundingClientRect();
               const icon = node
-                .querySelector(".meridian-disclosure-icon")
+                .querySelector(".aoife-disclosure-icon")
                 .getBoundingClientRect();
               return getComputedStyle(node).direction === "rtl"
                 ? heading.right - list.right >= 20 &&
@@ -836,9 +836,7 @@ try {
               entry.snippet,
             );
             assert.ok(
-              await page
-                .locator("#example-code .meridian-code-keyword")
-                .count(),
+              await page.locator("#example-code .aoife-code-keyword").count(),
               `${entry.name}: highlighted source`,
             );
             assert.equal(
@@ -881,7 +879,7 @@ try {
                 .evaluate((node) => {
                   node.scrollTop = node.scrollHeight;
                 });
-              await expect(frame.locator("[data-meridian-reveal]")).toHaveCSS(
+              await expect(frame.locator("[data-aoife-reveal]")).toHaveCSS(
                 "opacity",
                 "1",
               );

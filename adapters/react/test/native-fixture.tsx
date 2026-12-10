@@ -7,7 +7,7 @@ import {
   Message,
   Select,
   Textarea,
-} from "@meridian-ui/react";
+} from "@aoife/react";
 import { capture, record } from "./dom-refs.js";
 
 export function NativeFixture() {

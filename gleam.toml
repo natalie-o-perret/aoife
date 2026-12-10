@@ -1,9 +1,9 @@
-name = "meridian_ui"
+name = "aoife"
 version = "0.1.0"
-description = "The small Lustre UI library behind the Meridian dashboard."
+description = "Aoife components, styles and browser interactions for Lustre."
 target = "javascript"
 gleam = ">= 1.19.2"
-repository = { type = "github", user = "natalie-o-perret", repo = "meridian" }
+repository = { type = "github", user = "natalie-o-perret", repo = "aoife" }
 
 [dependencies]
 gleam_stdlib = ">= 1.0.0 and < 2.0.0"

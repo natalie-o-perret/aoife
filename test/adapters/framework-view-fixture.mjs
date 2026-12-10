@@ -6,17 +6,17 @@ import {
   signal,
 } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import { View as AngularView } from "@meridian-ui/angular";
+import { View as AngularView } from "@aoife/angular";
 import { createElement, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { View as ReactView } from "@meridian-ui/react";
+import { View as ReactView } from "@aoife/react";
 import { createApp, h, shallowRef } from "vue";
-import { View as VueView } from "@meridian-ui/vue";
-import { list, node, text, properties } from "@meridian-ui/core/data";
-import { primary } from "@meridian-ui/core/components/button";
+import { View as VueView } from "@aoife/vue";
+import { list, node, text, properties } from "@aoife/core/data";
+import { primary } from "@aoife/core/components/button";
 
 const tree = (count) =>
-  node("section", { className: "meridian-ui" }, [
+  node("section", { className: "aoife" }, [
     primary(
       properties({ onClick: () => count + 1 }),
       list([text(`Count ${count}`)]),
@@ -39,7 +39,7 @@ const AngularFixture = Component({
   standalone: true,
   imports: [AngularView],
   template: `<output aria-label="Framework count">{{ count() }}</output>
-    <meridian-view [tree]="tree()" (message)="count.set($event)" />`,
+    <aoife-view [tree]="tree()" (message)="count.set($event)" />`,
 })(
   class {
     count = signal(0);

@@ -1,3 +1,25 @@
+import aoife/animate_on_scroll
+import aoife/badge
+import aoife/block_ui
+import aoife/button
+import aoife/carousel
+import aoife/compare
+import aoife/field
+import aoife/file_upload
+import aoife/focus_trap
+import aoife/gallery
+import aoife/icon
+import aoife/icon_pack
+import aoife/inplace
+import aoife/message
+import aoife/meter_group
+import aoife/orientation
+import aoife/ripple
+import aoife/scroll_area
+import aoife/scroll_top
+import aoife/terminal
+import aoife/toast
+import aoife/url
 import catalogue/common
 import gleam/dict
 import gleam/int
@@ -8,28 +30,6 @@ import lustre/effect
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/animate_on_scroll
-import meridian_ui/badge
-import meridian_ui/block_ui
-import meridian_ui/button
-import meridian_ui/carousel
-import meridian_ui/compare
-import meridian_ui/field
-import meridian_ui/file_upload
-import meridian_ui/focus_trap
-import meridian_ui/gallery
-import meridian_ui/icon
-import meridian_ui/icon_pack
-import meridian_ui/inplace
-import meridian_ui/message
-import meridian_ui/meter_group
-import meridian_ui/orientation
-import meridian_ui/ripple
-import meridian_ui/scroll_area
-import meridian_ui/scroll_top
-import meridian_ui/terminal
-import meridian_ui/toast
-import meridian_ui/url
 
 pub type Model {
   Model(
@@ -72,7 +72,7 @@ pub fn example(component: String) {
   common.define_with_effect(
     Model(
       False,
-      "Project Meridian",
+      "Project Aoife",
       "",
       0,
       50,
@@ -210,8 +210,7 @@ fn update(model: Model, msg: Msg) -> Model {
               let output = case command {
                 "help" ->
                   "help    Show available commands\nstatus  Show project status\nclear   Clear the screen\necho    Print your text"
-                "status" ->
-                  "Project Meridian: ready\nNo background jobs running"
+                "status" -> "Project Aoife: ready\nNo background jobs running"
                 _ ->
                   case string.starts_with(command, "echo ") {
                     True -> string.drop_start(command, 5)
@@ -265,7 +264,7 @@ pub fn animate_on_scroll_example(model: Model) -> Element(Msg) {
           a.id("reveal-card"),
           a.class("demo-project"),
           a.style(
-            "--meridian-reveal-duration",
+            "--aoife-reveal-duration",
             int.to_string(common.number(model.props, "duration", 300)) <> "ms",
           ),
         ],
@@ -285,7 +284,7 @@ pub fn animate_on_scroll_example(model: Model) -> Element(Msg) {
 }
 
 pub fn icons_example(model: Model) -> Element(Msg) {
-  case common.property(model.props, "pack", "meridian") {
+  case common.property(model.props, "pack", "aoife") {
     "tabler" -> pack_icons(model, icon_pack.Tabler, "tabler")
     "emoji" -> pack_icons(model, icon_pack.Emoji, "emoji")
     _ -> curated_icons(model)
@@ -568,17 +567,17 @@ pub fn terminal_example(model: Model) -> Element(Msg) {
     ]),
     terminal.view_with(
       common.property(model.props, "label", "Example terminal"),
-      common.property(model.props, "prompt", "user@meridian:~ $"),
+      common.property(model.props, "prompt", "user@aoife:~ $"),
       common.flag(model.props, "readonly", False),
       model.terminal,
       Terminal,
       [
         a.style(
-          "--meridian-terminal-height",
+          "--aoife-terminal-height",
           int.to_string(common.number(model.props, "height", 200)) <> "px",
         ),
         a.style(
-          "--meridian-terminal-wrap",
+          "--aoife-terminal-wrap",
           case common.flag(model.props, "wrap", True) {
             True -> "pre-wrap"
             False -> "pre"

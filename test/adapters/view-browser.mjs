@@ -22,11 +22,11 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       const page = await browser.newPage();
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.setContent('<main id="host" class="meridian-ui"></main>');
+      await page.setContent('<main id="host" class="aoife"></main>');
       await page.addScriptTag({ content: bundle.outputFiles[0].text });
       await page.evaluate(() => {
         const { mountView, list, node, text, properties, primary, keyed } =
-          meridian;
+          aoife;
         window.messages = [];
         window.tree = (count, order = ["a", "b"]) =>
           node("section", {}, [
@@ -71,11 +71,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       assert.equal(
         await page.evaluate(() => {
           try {
-            meridian.mountView(
-              document.getElementById("host"),
-              tree(0),
-              () => {},
-            );
+            aoife.mountView(document.getElementById("host"), tree(0), () => {});
           } catch {
             return true;
           }
@@ -93,7 +89,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       assert.equal(await page.locator("#host").innerHTML(), "");
       assert.deepEqual(await page.evaluate(() => messages), [1, 3]);
       await page.evaluate(() => {
-        view = meridian.mountView(
+        view = aoife.mountView(
           document.getElementById("host"),
           tree(7),
           () => {},
@@ -102,18 +98,18 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       assert.equal(await page.getByRole("button").textContent(), "Count 7");
       await page.evaluate(() => view.dispose());
       await page.evaluate(() => {
-        const { node, mountView } = meridian;
+        const { node, mountView } = aoife;
         const host = document.getElementById("host");
-        host.classList.remove("meridian-ui");
+        host.classList.remove("aoife");
         const tree = node(
           "section",
           {
-            className: "meridian-ui",
-            "onMeridian-viewport": (event) => event.detail,
+            className: "aoife",
+            "onAoife-viewport": (event) => event.detail,
           },
           [
             node("div", {
-              "data-meridian-virtual": "true",
+              "data-aoife-virtual": "true",
               style: "height: 100px; overflow: auto",
             }),
           ],

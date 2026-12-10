@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import test from "node:test";
-import { list, Some, Ok, properties } from "@meridian-ui/core/data";
+import { list, Some, Ok, properties } from "@aoife/core/data";
 import { elementTypes } from "../../scripts/element-types.mjs";
 import { reference } from "../../scripts/element-type-reference.mjs";
 
@@ -49,11 +49,11 @@ test("declarations keep cross-module paths and reject unsupported public aliases
     reference(
       {
         kind: "named",
-        module: "meridian_ui/table",
+        module: "aoife/table",
         name: "Model",
         parameters: [],
       },
-      "meridian_ui/tree_table",
+      "aoife/tree_table",
     ),
     'import("./table.js").Model',
   );

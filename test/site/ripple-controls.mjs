@@ -15,7 +15,7 @@ export async function rippleChecks(browser, name, base) {
       await page.addInitScript(
         (width) =>
           localStorage.setItem(
-            "meridian-catalogue",
+            "aoife-catalogue",
             JSON.stringify({
               ripple: true,
               theme: width < 900 ? "dark" : "light",
@@ -47,7 +47,7 @@ export async function rippleChecks(browser, name, base) {
       await pointerRipple(page, frame.getByRole("menuitem").first());
       await pointerRipple(
         page,
-        page.locator(".meridian-code-viewer > summary").first(),
+        page.locator(".aoife-code-viewer > summary").first(),
       );
       await rippleChoices(page, open);
       frame = await open("autocomplete");
@@ -80,11 +80,11 @@ export async function rippleChecks(browser, name, base) {
       await page.getByRole("switch", { name: "Ripple", exact: true }).uncheck();
       await page.locator("#palette").click();
       await expect(frame.locator("#demo-root")).toHaveAttribute(
-        "data-meridian-ripples",
+        "data-aoife-ripples",
         "false",
       );
       await pointerRipple(page, action, action, false);
-      await expect(frame.locator(".meridian-ripple-clip")).toHaveCount(0);
+      await expect(frame.locator(".aoife-ripple-clip")).toHaveCount(0);
       console.log(
         `${name} ${width}px: ripple targets, navigation, native choices, keyboard, zoom and suppression PASS`,
       );

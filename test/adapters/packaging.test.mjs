@@ -21,7 +21,7 @@ test("packed adapters install, import, render and typecheck outside the workspac
   assert.equal(packages.length, 4);
   assert.ok(
     packages
-      .find((pkg) => pkg.name === "@meridian-ui/core")
+      .find((pkg) => pkg.name === "@aoife/core")
       .files.some((file) => file.path === "dist/ICON-NOTICES.md"),
   );
   for (const pkg of packages) {

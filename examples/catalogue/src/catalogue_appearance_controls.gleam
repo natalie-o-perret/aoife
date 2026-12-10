@@ -1,11 +1,11 @@
+import aoife/disclosure
+import aoife/select_button.{Choice}
+import aoife/selection
+import aoife/toggle_switch
 import catalogue_appearance_palettes as palettes
 import lustre/attribute as a
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/disclosure
-import meridian_ui/select_button.{Choice}
-import meridian_ui/selection
-import meridian_ui/toggle_switch
 
 pub fn view() {
   element.fragment([

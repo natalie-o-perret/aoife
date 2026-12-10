@@ -24,11 +24,11 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         await page.route("**/test/select-probe.html", (route) =>
           route.fulfill({
             contentType: "text/html",
-            body: `<html lang="en"><link rel="stylesheet" href="/priv/meridian-ui.css">
-            <main class="meridian-ui" data-theme="${theme}" style="padding:24px;min-height:500px">
+            body: `<html lang="en"><link rel="stylesheet" href="/priv/aoife.css">
+            <main class="aoife" data-theme="${theme}" style="padding:24px;min-height:500px">
             <select aria-label="Technology"><option>React</option><option selected>Reagent</option><option>Vue</option></select>
             </main><script type="module">
-            import { setupAutocompletes } from '/src/meridian_ui/autocomplete_ffi.mjs';
+            import { setupAutocompletes } from '/src/aoife/autocomplete_ffi.mjs';
             setupAutocompletes(document.querySelector('main'), new AbortController().signal)();
             window.ready = true;</script></html>`,
           }),

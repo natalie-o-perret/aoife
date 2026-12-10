@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Message, Root } from "@meridian-ui/vue";
+import { Badge, Button, Card, Message, Root } from "@aoife/vue";
 import { defineComponent, h, ref } from "vue";
 import { Widgets } from "./widgets.js";
 
@@ -14,7 +14,7 @@ export const App = defineComponent(() => {
         class: "example",
       },
       () => [
-        h("h1", "Meridian Vue"),
+        h("h1", "Aoife Vue"),
         h(
           Button,
           { onClick: () => (dark.value = !dark.value) },
@@ -30,7 +30,7 @@ export const App = defineComponent(() => {
           " Show widgets",
         ]),
         h(Card, {}, () => [
-          h(Message, {}, () => "Shared Meridian styles, native Vue state"),
+          h(Message, {}, () => "Shared Aoife styles, native Vue state"),
           h(Badge, { tone: "success" }, () => "Vue 3"),
           show.value ? h(Widgets) : null,
         ]),

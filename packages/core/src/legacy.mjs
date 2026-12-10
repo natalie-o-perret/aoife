@@ -4,4 +4,4 @@ export {
   focusMenu,
   focusNavigation,
   isMobile,
-} from "../../../src/meridian_ui/browser_ffi.mjs";
+} from "../../../src/aoife/browser_ffi.mjs";

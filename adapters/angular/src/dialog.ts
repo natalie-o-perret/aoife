@@ -9,15 +9,15 @@ import {
   output,
   signal,
 } from "@angular/core";
-import { syncDialog } from "@meridian-ui/core";
+import { syncDialog } from "@aoife/core";
 import { Button } from "./button.js";
 
 @Component({
-  selector: "dialog[meridianDialog]",
+  selector: "dialog[aoifeDialog]",
   standalone: true,
   imports: [Button],
   host: {
-    class: "meridian-dialog",
+    class: "aoife-dialog",
     style: "inset: 0; margin: auto",
     "[attr.id]": "id()",
     "[attr.aria-labelledby]": "id() + '-title'",
@@ -25,10 +25,10 @@ import { Button } from "./button.js";
     "(close)": "closed()",
   },
   template: `
-    <header class="meridian-dialog-header">
+    <header class="aoife-dialog-header">
       <h2 [id]="id() + '-title'">{{ title() }}</h2>
       <button
-        meridianButton
+        aoifeButton
         variant="text"
         [attr.aria-label]="'Close ' + title()"
         (click)="requestClose()"
@@ -36,7 +36,7 @@ import { Button } from "./button.js";
         Close
       </button>
     </header>
-    <div class="meridian-dialog-content"><ng-content /></div>
+    <div class="aoife-dialog-content"><ng-content /></div>
   `,
 })
 export class Dialog {

@@ -1,3 +1,17 @@
+import aoife/avatar
+import aoife/badge
+import aoife/button
+import aoife/card
+import aoife/chip
+import aoife/divider
+import aoife/icon
+import aoife/message
+import aoife/progress
+import aoife/skeleton
+import aoife/slider
+import aoife/spinner
+import aoife/tooltip
+import aoife/url
 import catalogue/common
 import gleam/dict
 import gleam/int
@@ -7,20 +21,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/avatar
-import meridian_ui/badge
-import meridian_ui/button
-import meridian_ui/card
-import meridian_ui/chip
-import meridian_ui/divider
-import meridian_ui/icon
-import meridian_ui/message
-import meridian_ui/progress
-import meridian_ui/skeleton
-import meridian_ui/slider
-import meridian_ui/spinner
-import meridian_ui/tooltip
-import meridian_ui/url
 
 pub type Model {
   Model(count: Int, visible: Bool, progress: Int, props: common.Properties)
@@ -275,7 +275,7 @@ pub fn skeleton_example(model: Model) -> Element(Msg) {
   let loaded = common.flag(model.props, "loaded", False)
   let attrs = [
     a.style("animation", case common.flag(model.props, "animate", True) {
-      True -> "meridian-skeleton 1.4s linear infinite"
+      True -> "aoife-skeleton 1.4s linear infinite"
       False -> "none"
     }),
   ]
@@ -322,7 +322,7 @@ pub fn skeleton_example(model: Model) -> Element(Msg) {
             case loaded {
               True ->
                 h.h2([a.style("margin", "0"), a.style("font-size", "1rem")], [
-                  h.text("Project Meridian"),
+                  h.text("Project Aoife"),
                 ])
               False -> skeleton.view([a.style("block-size", "24px"), ..attrs])
             },

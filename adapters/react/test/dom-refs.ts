@@ -1,20 +1,20 @@
 declare global {
   interface Window {
-    meridianTest: {
+    aoifeTest: {
       refs: Record<string, Element | null>;
       events: string[];
     };
   }
 }
 
-window.meridianTest = { refs: {}, events: [] };
+window.aoifeTest = { refs: {}, events: [] };
 
 export function capture(name: string) {
   return (node: Element | null) => {
-    window.meridianTest.refs[name] = node;
+    window.aoifeTest.refs[name] = node;
   };
 }
 
 export function record(value: string) {
-  window.meridianTest.events.push(value);
+  window.aoifeTest.events.push(value);
 }

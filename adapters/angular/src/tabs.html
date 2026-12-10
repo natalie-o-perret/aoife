@@ -1,13 +1,13 @@
 <div
-  class="meridian-tab-list"
+  class="aoife-tab-list"
   role="tablist"
   [attr.aria-label]="label()"
   [attr.aria-orientation]="orientation()"
 >
   @for (item of items(); track item.value) {
   <button
-    meridianButton
-    class="meridian-tab"
+    aoifeButton
+    class="aoife-tab"
     role="tab"
     [id]="tabId(id(), item.value)"
     [attr.aria-controls]="panelId(id(), item.value)"
@@ -21,10 +21,10 @@
   </button>
   }
 </div>
-<div class="meridian-tab-panels">
+<div class="aoife-tab-panels">
   @for (item of items(); track item.value) {
   <section
-    class="meridian-tab-panel"
+    class="aoife-tab-panel"
     role="tabpanel"
     tabindex="0"
     [id]="panelId(id(), item.value)"

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { expect } from "playwright/test";
 
 export async function keyboard(page, scenario) {
-  await page.waitForFunction(() => window.meridianReady);
+  await page.waitForFunction(() => window.aoifeReady);
   const form = page.locator("#primary-form");
   const faq = form.getByRole("group", {
     name: "Project questions",
@@ -117,10 +117,7 @@ export async function keyboard(page, scenario) {
   await expect(filter).toBeFocused();
   await filter.press("x");
   await expect(filter).toHaveValue("xeditable");
-  assert.equal(
-    await bar.locator('[data-meridian-item][tabindex="0"]').count(),
-    1,
-  );
+  assert.equal(await bar.locator('[data-aoife-item][tabindex="0"]').count(), 1);
 
   const steps = form.getByRole("tablist", {
     name: "Project setup",

@@ -5,7 +5,7 @@ export async function editorChecks(page, open) {
   const json = frame.locator("#document-json");
   await expect(json.locator('code[data-language="json"]')).toHaveCount(1);
   await expect(json.locator("[data-code-number]")).not.toHaveCount(0);
-  await expect(json.locator(".meridian-code-string")).not.toHaveCount(0);
+  await expect(json.locator(".aoife-code-string")).not.toHaveCount(0);
   await frame
     .locator("summary")
     .filter({ hasText: /^Markdown$/ })

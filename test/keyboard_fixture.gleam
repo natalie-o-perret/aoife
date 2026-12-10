@@ -1,3 +1,12 @@
+import aoife/accordion
+import aoife/button
+import aoife/field
+import aoife/orientation.{Horizontal, Vertical}
+import aoife/splitter
+import aoife/stepper
+import aoife/tabs
+import aoife/toggle_switch
+import aoife/toolbar
 import gleam/int
 import gleam/list
 import lustre
@@ -5,15 +14,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/accordion
-import meridian_ui/button
-import meridian_ui/field
-import meridian_ui/orientation.{Horizontal, Vertical}
-import meridian_ui/splitter
-import meridian_ui/stepper
-import meridian_ui/tabs
-import meridian_ui/toggle_switch
-import meridian_ui/toolbar
 
 pub type State {
   State(
@@ -101,14 +101,14 @@ fn view(model: Model) -> Element(Msg) {
     h.main(
       [
         a.id("keyboard-demo"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", case model.dark {
           True -> "dark"
           False -> "light"
         }),
       ],
       [
-        h.h1([], [h.text("Meridian keyboard and layout")]),
+        h.h1([], [h.text("Aoife keyboard and layout")]),
         button.view([e.on_click(ToggleTheme)], [h.text("Toggle theme")]),
         controls("primary", model.primary) |> element.map(Primary),
       ],
@@ -116,7 +116,7 @@ fn view(model: Model) -> Element(Msg) {
     h.aside(
       [
         a.id("other-instance"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", "dark"),
         a.aria_label("Independent keyboard components"),
       ],

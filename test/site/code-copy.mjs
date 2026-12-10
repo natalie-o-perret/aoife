@@ -4,7 +4,7 @@ import { codeCopyLayout } from "./code-copy-layout.mjs";
 
 export async function codeCopyFeedback(page, open) {
   const frame = await open("codeblock");
-  const viewer = frame.locator(".meridian-code-viewer");
+  const viewer = frame.locator(".aoife-code-viewer");
   const copy = viewer.getByRole("button", { name: "Copy code", exact: true });
   const status = viewer.getByRole("status");
   const hover = await codeCopyLayout(page, viewer, copy);

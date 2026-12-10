@@ -1,3 +1,9 @@
+import aoife/app_layout
+import aoife/button
+import aoife/card
+import aoife/field
+import aoife/icon
+import aoife/shell
 import catalogue/common
 import gleam/dict
 import gleam/dynamic/decode
@@ -8,12 +14,6 @@ import lustre/effect
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/app_layout
-import meridian_ui/button
-import meridian_ui/card
-import meridian_ui/field
-import meridian_ui/icon
-import meridian_ui/shell
 
 pub type Model {
   Model(
@@ -105,11 +105,11 @@ pub fn app_layout_example(model: Model) -> Element(Msg) {
     Close,
     [
       e.on(
-        "meridian-layout-theme",
+        "aoife-layout-theme",
         decode.at(["detail"], decode.bool) |> decode.map(Theme),
       ),
       e.on(
-        "meridian-layout-viewport",
+        "aoife-layout-viewport",
         decode.at(["detail"], decode.bool) |> decode.map(Viewport),
       ),
     ],
@@ -163,7 +163,7 @@ pub fn app_layout_example(model: Model) -> Element(Msg) {
       ],
       main: [h.h1([], [h.text(model.page)]), ..content(model)],
       footer: case common.flag(model.props, "footer", True) {
-        True -> [h.text("Built with Meridian UI")]
+        True -> [h.text("Built with Aoife")]
         False -> []
       },
     ),

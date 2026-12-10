@@ -41,7 +41,7 @@ test("SSR keeps native attributes, defaults, classes and slots", async () => {
   assert.match(input, /aria-label="Email" value="a@b.test"/);
   assert.match(
     await render(Textarea, { name: "notes", value: "Hello <Vue>" }),
-    /class="input meridian-textarea" name="notes">Hello &lt;Vue&gt;<\/textarea>/,
+    /class="input aoife-textarea" name="notes">Hello &lt;Vue&gt;<\/textarea>/,
   );
   assert.match(
     await render(Select, { name: "choice" }, () =>
@@ -51,7 +51,7 @@ test("SSR keeps native attributes, defaults, classes and slots", async () => {
   );
   assert.match(
     await render(Card, {}, () => "Card"),
-    /<section class="panel meridian-card">Card<\/section>/,
+    /<section class="panel aoife-card">Card<\/section>/,
   );
   assert.match(
     await render(Badge, { tone: "warning" }, () => "Warning"),
@@ -59,7 +59,7 @@ test("SSR keeps native attributes, defaults, classes and slots", async () => {
   );
   assert.match(
     await render(Message),
-    /role="status" class="meridian-message meridian-message-info"/,
+    /role="status" class="aoife-message aoife-message-info"/,
   );
   assert.match(await render(Message, { role: "alert" }), /role="alert"/);
 });

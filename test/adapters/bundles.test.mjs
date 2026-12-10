@@ -12,7 +12,7 @@ test("the core entry stays small and independent of the legacy enhancer", async 
   );
   assert.doesNotMatch(
     source,
-    /meridian-autocomplete|meridian-code-source|echarts|prosemirror/,
+    /aoife-autocomplete|aoife-code-source|echarts|prosemirror/,
   );
   assert.ok(gzipSync(source).length < 4000, "core exceeds its 4kB gzip budget");
 });
@@ -28,10 +28,7 @@ test("npm adapters import their framework and shared core instead of bundling co
       source.includes(`"${framework}"`),
       `${name} framework remains external`,
     );
-    assert.ok(
-      source.includes('"@meridian-ui/core"'),
-      `${name} shares the core`,
-    );
+    assert.ok(source.includes('"@aoife/core"'), `${name} shares the core`);
     assert.ok(
       gzipSync(source).length < 9000,
       `${name} exceeds its 9kB gzip budget`,

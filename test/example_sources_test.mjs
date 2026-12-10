@@ -4,7 +4,7 @@ import { exampleSources } from "../scripts/example-sources.mjs";
 
 // Shaped like Gleam's JavaScript output for a catalogue family module.
 const compiled = `import { toList, listPrepend, Empty as $List$Empty } from "../gleam.mjs";
-import * as $badge from "../../meridian_ui/meridian_ui/badge.mjs";
+import * as $badge from "../../aoife/aoife/badge.mjs";
 import * as $h from "../../lustre/lustre/element/html.mjs";
 import * as $common from "./common.mjs";
 export class Pick extends $CustomType {}
@@ -38,10 +38,10 @@ test("compiled examples become readable script and ClojureScript", async () => {
     "feedback",
     "tag_example",
   );
-  assert.match(script, /import \{ list \} from "@meridian-ui\/core\/data";/);
+  assert.match(script, /import \{ list \} from "@aoife\/core\/data";/);
   assert.match(
     script,
-    /import \* as badge from "@meridian-ui\/core\/components\/badge";/,
+    /import \* as badge from "@aoife\/core\/components\/badge";/,
   );
   assert.match(script, /import \{ Pick \} from "\.\/catalogue\/feedback";/);
   assert.match(script, /^function tone\(model\)/m);
@@ -49,10 +49,7 @@ test("compiled examples become readable script and ClojureScript", async () => {
   assert.match(script, /\(var0\) => new Pick\(var0\)/);
   assert.doesNotMatch(script, /listPrepend|toList|\$List|\$common/);
   assert.match(clojure, /^\(ns app\.feedback$/m);
-  assert.match(
-    clojure,
-    /\["@meridian-ui\/core\/components\/badge" :as badge\]/,
-  );
+  assert.match(clojure, /\["@aoife\/core\/components\/badge" :as badge\]/);
   assert.match(clojure, /^\(defn- tone \[model\]$/m);
   assert.match(clojure, /\(cond$/m);
   assert.match(clojure, /:else badge\/Tone\$Success\$const/);

@@ -1,9 +1,9 @@
-import meridian_ui/select_button.{Choice}
+import aoife/select_button.{Choice}
 
 pub fn primary() {
   [
     Choice("mono", "Monochrome", False),
-    Choice("", "Meridian", False),
+    Choice("", "Aoife", False),
     Choice("#10b981", "Emerald", False),
     Choice("#22c55e", "Green", False),
     Choice("#84cc16", "Lime", False),

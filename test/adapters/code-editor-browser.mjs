@@ -43,7 +43,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           assert.equal(
             await page.evaluate(
               () =>
-                document.querySelectorAll("style[data-meridian-monaco]").length,
+                document.querySelectorAll("style[data-aoife-monaco]").length,
             ),
             0,
           );

@@ -1,22 +1,22 @@
-import { snippet_markup } from "../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue_docs.mjs";
+import { snippet_markup } from "../examples/catalogue/build/dev/javascript/aoife_catalogue/catalogue_docs.mjs";
 import { hostFile } from "./technologies.mjs";
 
-const repository = "https://github.com/natalie-o-perret/meridian";
+const repository = "https://github.com/natalie-o-perret/aoife";
 const counterTree = `const tree = (count: number) =>
-  node<number>("section", { className: "meridian-ui" }, [
+  node<number>("section", { className: "aoife" }, [
     primary(
       properties({ onClick: () => count + 1 }),
       list([text(\`Count \${count}\`)]),
     ),
   ]);`;
-const imports = `import { list, node, properties, text } from "@meridian-ui/core/data";
-import { primary } from "@meridian-ui/core/components/button";`;
+const imports = `import { list, node, properties, text } from "@aoife/core/data";
+import { primary } from "@aoife/core/components/button";`;
 
 const guides = {
   vanilla: {
     language: "javascript",
-    counter: `import "@meridian-ui/core/styles.css";
-import { mountView } from "@meridian-ui/core/view";
+    counter: `import "@aoife/core/styles.css";
+import { mountView } from "@aoife/core/view";
 ${imports}
 
 let count = 0;
@@ -28,9 +28,9 @@ const view = mountView(document.getElementById("app"), tree(), (next) => {
   },
   react: {
     language: "typescript",
-    counter: `import "@meridian-ui/core/styles.css";
+    counter: `import "@aoife/core/styles.css";
 import { useState } from "react";
-import { View } from "@meridian-ui/react";
+import { View } from "@aoife/react";
 ${imports}
 
 ${counterTree}
@@ -43,13 +43,13 @@ export function Counter() {
   reagent: {
     language: "clojure",
     counter: `(ns app.counter
-  (:require ["@meridian-ui/core/data" :as data]
-            ["@meridian-ui/core/components/button" :as button]
-            [meridian-ui.reagent :as ui]
+  (:require ["@aoife/core/data" :as data]
+            ["@aoife/core/components/button" :as button]
+            [aoife.reagent :as ui]
             [reagent.core :as r]))
 
 (defn tree [count]
-  (data/node "section" #js {:className "meridian-ui"}
+  (data/node "section" #js {:className "aoife"}
              #js [(button/primary
                    (data/properties #js {:onClick #(inc count)})
                    (data/list #js [(data/text (str "Count " count))]))]))
@@ -60,9 +60,9 @@ export function Counter() {
   },
   vue: {
     language: "typescript",
-    counter: `import "@meridian-ui/core/styles.css";
+    counter: `import "@aoife/core/styles.css";
 import { defineComponent, h, shallowRef } from "vue";
-import { View } from "@meridian-ui/vue";
+import { View } from "@aoife/vue";
 ${imports}
 
 ${counterTree}
@@ -79,7 +79,7 @@ export const Counter = defineComponent(() => {
   angular: {
     language: "typescript",
     counter: `import { Component, computed, signal } from "@angular/core";
-import { View } from "@meridian-ui/angular";
+import { View } from "@aoife/angular";
 ${imports}
 
 ${counterTree}
@@ -87,7 +87,7 @@ ${counterTree}
 @Component({
   selector: "app-counter",
   imports: [View],
-  template: \`<meridian-view [tree]="tree()" (message)="count.set($any($event))" />\`,
+  template: \`<aoife-view [tree]="tree()" (message)="count.set($any($event))" />\`,
 })
 export class Counter {
   readonly count = signal(0);
@@ -103,7 +103,7 @@ export function mountSnippet(entry, technology) {
   if (technology === "reagent")
     return `(ns app.core
   (:require ["${module}" :as ${entry.family}]
-            [meridian-catalogue.reagent :as catalogue]))
+            [aoife-catalogue.reagent :as catalogue]))
 
 (def dispose
   (catalogue/start (js/document.getElementById "app")
@@ -122,25 +122,23 @@ export function gettingStartedMarkup(technology, name) {
   const { counter, language } = guides[technology];
   const adapter = technology === "reagent" ? "react" : technology;
   const packages =
-    technology === "vanilla"
-      ? "@meridian-ui/core"
-      : `@meridian-ui/core @meridian-ui/${adapter}`;
+    technology === "vanilla" ? "@aoife/core" : `@aoife/core @aoife/${adapter}`;
   const styles =
     technology === "reagent"
       ? snippet_markup(
           "Stylesheet link",
           "html",
-          '<link rel="stylesheet" href="./meridian-ui/meridian-ui.css" />',
+          '<link rel="stylesheet" href="./aoife/aoife.css" />',
         )
       : snippet_markup(
           "Stylesheet import",
           "javascript",
-          'import "@meridian-ui/core/styles.css";',
+          'import "@aoife/core/styles.css";',
         );
   return `
     <header class="docs-component-heading">
-      <p class="eyebrow">Meridian UI</p><h1>Getting started with ${name}</h1>
-      <p class="docs-lead">Install Meridian, load the styles and render a component tree that ${name} owns.</p>
+      <p class="eyebrow">Aoife</p><h1>Getting started with ${name}</h1>
+      <p class="docs-lead">Install Aoife, load the styles and render a component tree that ${name} owns.</p>
     </header>
     <div class="docs-setup">
       <section aria-labelledby="setup-packages">
@@ -156,7 +154,7 @@ export function gettingStartedMarkup(technology, name) {
       </section>
       <section aria-labelledby="setup-component">
         <h2 id="setup-component">3. Render a component</h2>
-        <p>${name} owns the state. Meridian owns the DOM inside the view and mounts tooltips, pickers and keyboard controls itself. Builders keep Gleam's argument order.</p>
+        <p>${name} owns the state. Aoife owns the DOM inside the view and mounts tooltips, pickers and keyboard controls itself. Builders keep Gleam's argument order.</p>
         ${snippet_markup(`${name} counter`, language, counter)}
       </section>
       <section aria-labelledby="setup-examples">

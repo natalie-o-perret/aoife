@@ -1,5 +1,5 @@
 import { Component, signal } from "@angular/core";
-import { Badge, Button, Dialog, Message, Tabs } from "@meridian-ui/angular";
+import { Badge, Button, Dialog, Message, Tabs } from "@aoife/angular";
 import { NativeForm } from "./native-form";
 
 @Component({
@@ -8,9 +8,9 @@ import { NativeForm } from "./native-form";
   imports: [Badge, Button, Dialog, Message, Tabs, NativeForm],
   template: `
     <example-native-form />
-    <p meridianMessage>Angular owns this content and state.</p>
-    <span meridianBadge tone="success">Ready</span>
-    <meridian-tabs
+    <p aoifeMessage>Angular owns this content and state.</p>
+    <span aoifeBadge tone="success">Ready</span>
+    <aoife-tabs
       id="example-tabs"
       label="Example tabs"
       [value]="value()"
@@ -29,16 +29,16 @@ import { NativeForm } from "./native-form";
       <ng-template #first>First panel</ng-template>
       <ng-template #disabled>Disabled panel</ng-template>
       <ng-template #second>Second panel</ng-template>
-    </meridian-tabs>
-    <button meridianButton (click)="open.set(true)">Open dialog</button>
+    </aoife-tabs>
+    <button aoifeButton (click)="open.set(true)">Open dialog</button>
     <dialog
-      meridianDialog
+      aoifeDialog
       id="example-dialog"
       title="Example dialog"
       [open]="open()"
       (openChange)="open.set($event)"
     >
-      <button meridianButton (click)="open.set(false)">Confirm</button>
+      <button aoifeButton (click)="open.set(false)">Confirm</button>
     </dialog>
   `,
   styles: `

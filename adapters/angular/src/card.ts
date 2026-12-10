@@ -1,8 +1,8 @@
 import { Directive } from "@angular/core";
 
 @Directive({
-  selector: "section[meridianCard]",
+  selector: "section[aoifeCard]",
   standalone: true,
-  host: { class: "panel meridian-card" },
+  host: { class: "panel aoife-card" },
 })
 export class Card {}

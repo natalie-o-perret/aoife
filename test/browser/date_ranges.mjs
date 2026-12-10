@@ -5,7 +5,7 @@ export async function dateRanges(page) {
   const form = page.locator("#primary-form");
   const start = form.getByLabel("Start date", { exact: true });
   const end = form.getByLabel("End date", { exact: true });
-  const popup = page.locator("#forms-demo .meridian-picker-popup");
+  const popup = page.locator("#forms-demo .aoife-picker-popup");
   await start.evaluate((input) => {
     window.rangeStart = input;
   });

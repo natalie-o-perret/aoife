@@ -3,7 +3,7 @@ import {
   panel_markup,
   table_markup,
   icon_choice_markup,
-} from "../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue_docs.mjs";
+} from "../examples/catalogue/build/dev/javascript/aoife_catalogue/catalogue_docs.mjs";
 
 const node = (tag, text, className) => {
   const element = document.createElement(tag);
@@ -26,9 +26,7 @@ function section(title, className, open = false, id = className) {
   host.innerHTML = panel_markup(id, title, open);
   const panel = host.firstElementChild;
   panel.classList.add(className);
-  panel
-    .querySelector(".meridian-disclosure-toggle")
-    .classList.add("docs-toggle");
+  panel.querySelector(".aoife-disclosure-toggle").classList.add("docs-toggle");
   return panel;
 }
 
@@ -45,7 +43,7 @@ function onOpen(panel, render) {
   panel.querySelector(".docs-toggle").addEventListener(
     "click",
     () => {
-      render(panel.querySelector(":scope > .meridian-panel-content"));
+      render(panel.querySelector(":scope > .aoife-panel-content"));
     },
     { once: true },
   );
@@ -55,7 +53,7 @@ export function componentDocs(entry, frame, technology = "lustre") {
   const lustre = technology === "lustre";
   const short = entry.module?.split("/").at(-1);
   const properties = section("Properties & examples", "docs-properties", true);
-  const content = properties.querySelector(":scope > .meridian-panel-content");
+  const content = properties.querySelector(":scope > .aoife-panel-content");
   content.classList.add("docs-properties-content");
   const examples = node("label", undefined, "docs-example-selector");
   examples.append(node("span", "Example"));
@@ -135,7 +133,7 @@ export function componentDocs(entry, frame, technology = "lustre") {
     });
     controls.set(property.name, control);
     if (property.type === "boolean") {
-      // Same markup as Meridian's checkbox component, without nesting labels.
+      // Same markup as Aoife's checkbox component, without nesting labels.
       const box = node("span", undefined, "selection-checkbox");
       const mark = node("span", undefined, "checkbox-mark");
       mark.setAttribute("aria-hidden", "true");
@@ -146,11 +144,11 @@ export function componentDocs(entry, frame, technology = "lustre") {
   }
   const send = (changed = values) =>
     frame.contentWindow.postMessage(
-      { type: "meridian-properties", component: entry.id, values: changed },
+      { type: "aoife-properties", component: entry.id, values: changed },
       location.origin,
     );
   let configuredRoot;
-  frame.addEventListener("meridian-preview-ready", () => {
+  frame.addEventListener("aoife-preview-ready", () => {
     const root = frame.contentDocument.getElementById("demo-root");
     if (root !== configuredRoot) {
       configuredRoot = root;
@@ -193,17 +191,17 @@ export function componentDocs(entry, frame, technology = "lustre") {
   );
 
   const api = section("API reference", "docs-api");
-  const reference = api.querySelector(":scope > .meridian-panel-content");
+  const reference = api.querySelector(":scope > .aoife-panel-content");
   reference.classList.add("docs-api-content");
   reference.append(
     prose(
       lustre
         ? entry.module
           ? "Gleam arguments are explicit, not optional component props. Callback messages update caller-owned state. Native defaults can be overridden through `attrs`."
-          : "This entry uses native HTML and Lustre, not a Meridian wrapper. Use ordinary Lustre attributes, events and child elements."
+          : "This entry uses native HTML and Lustre, not a Aoife wrapper. Use ordinary Lustre attributes, events and child elements."
         : entry.module
-          ? `Import from \`@meridian-ui/core/components/${short}\`. Builders keep Gleam's argument order. Build lists and options with \`@meridian-ui/core/data\`. Callbacks return messages for state your host owns.`
-          : "This entry uses native HTML, not a Meridian wrapper. Build it with `node`, `properties` and `text` from `@meridian-ui/core/data`.",
+          ? `Import from \`@aoife/core/components/${short}\`. Builders keep Gleam's argument order. Build lists and options with \`@aoife/core/data\`. Callbacks return messages for state your host owns.`
+          : "This entry uses native HTML, not a Aoife wrapper. Build it with `node`, `properties` and `text` from `@aoife/core/data`.",
     ),
   );
   reference.append(

@@ -23,7 +23,7 @@ export const Input = defineComponent<
         ),
       ),
   {
-    name: "MeridianInput",
+    name: "AoifeInput",
     inheritAttrs: false,
     props: ["value"],
     emits: { "update:value": (_value: string) => true },

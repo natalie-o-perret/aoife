@@ -1,3 +1,11 @@
+import aoife/button
+import aoife/confirm_dialog
+import aoife/confirm_popup
+import aoife/date_picker
+import aoife/dialog
+import aoife/drawer
+import aoife/field
+import aoife/popover
 import gleam/int
 import gleam/list
 import lustre
@@ -5,14 +13,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/button
-import meridian_ui/confirm_dialog
-import meridian_ui/confirm_popup
-import meridian_ui/date_picker
-import meridian_ui/dialog
-import meridian_ui/drawer
-import meridian_ui/field
-import meridian_ui/popover
 
 pub type State {
   State(open: List(String), approvals: Int, side: String)
@@ -80,14 +80,14 @@ fn view(model: Model) -> Element(Msg) {
     h.main(
       [
         a.id("overlays-demo"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", case model.dark {
           True -> "dark"
           False -> "light"
         }),
       ],
       [
-        h.h1([], [h.text("Meridian overlays")]),
+        h.h1([], [h.text("Aoife overlays")]),
         button.view([e.on_click(ToggleTheme)], [h.text("Toggle theme")]),
         controls("primary", model.primary) |> element.map(Primary),
       ],
@@ -95,7 +95,7 @@ fn view(model: Model) -> Element(Msg) {
     h.aside(
       [
         a.id("other-instance"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", "dark"),
         a.aria_label("Independent overlays"),
       ],

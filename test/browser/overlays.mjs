@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { expect } from "playwright/test";
 
 export async function overlays(page, scenario) {
-  await page.waitForFunction(() => window.meridianReady);
+  await page.waitForFunction(() => window.aoifeReady);
   const root = page.locator("#primary-controls");
   const opener = root.getByRole("button", { name: "Open modal", exact: true });
   const modal = root.getByRole("dialog", { name: "Edit project", exact: true });
@@ -16,7 +16,7 @@ export async function overlays(page, scenario) {
   await expect(input).toBeFocused();
   if (scenario.width > 800) {
     // Desktop dialogs move with their header, and stay on screen.
-    const header = modal.locator(":scope > .meridian-dialog-header");
+    const header = modal.locator(":scope > .aoife-dialog-header");
     const before = await modal.boundingBox();
     // Grab the title: the close button sits at the start in RTL.
     const grip = await header.locator("h2").boundingBox();
@@ -33,7 +33,7 @@ export async function overlays(page, scenario) {
   await input.fill("Retained é <项目>");
   const date = modal.getByLabel("Project date", { exact: true });
   await date.click();
-  const calendar = modal.locator(".meridian-picker-popup");
+  const calendar = modal.locator(".aoife-picker-popup");
   await expect(calendar).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(calendar).toHaveCount(0);

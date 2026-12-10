@@ -20,7 +20,7 @@ submission needs that state. It is not itself a successful form control.
 
 `password.view(id, label, visible, on_toggle, attrs)` leaves text and reveal state
 in the caller. IDs must be unique. Disabling the input also disables reveal.
-Meridian does not invent a password-strength policy.
+Aoife does not invent a password-strength policy.
 
 ## Groups, labels and validation
 
@@ -34,7 +34,7 @@ placeholder lets an empty floating label remain inside its input:
 ```gleam
 import lustre/attribute as a
 import lustre/event
-import meridian_ui/field
+import aoife/field
 
 pub fn title_input(value, on_change) {
   field.floating("project-title", "Project title", [], field.input([

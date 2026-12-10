@@ -13,12 +13,12 @@ as the `npm-packages` artifact. See [installation](installation.md#local-package
 The manual `Prepare npm release` workflow defaults to verification and tarballs
 only. Before enabling publication:
 
-- Confirm ownership of the `@meridian-ui` scope
+- Confirm ownership of the `@aoife` scope
 - Choose the root licence and add its identifier to each package
 - Configure the `npm` environment's required reviewers
 - Configure trusted publishing or an `NPM_TOKEN`
 - Obtain explicit publication approval
 
 Publication refuses missing licence metadata. It publishes the tested tarballs,
-not a separate unchecked rebuild. Repository renames do not rename the package
-scope, Gleam modules or public component APIs.
+not a separate unchecked rebuild. Use matching source and npm assets.
+See [migration](migration.md) for the pre-release package and module rename.

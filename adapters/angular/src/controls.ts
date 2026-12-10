@@ -1,21 +1,21 @@
 import { Directive } from "@angular/core";
 
 @Directive({
-  selector: "input[meridianInput]",
+  selector: "input[aoifeInput]",
   standalone: true,
   host: { class: "input" },
 })
 export class Input {}
 
 @Directive({
-  selector: "textarea[meridianTextarea]",
+  selector: "textarea[aoifeTextarea]",
   standalone: true,
-  host: { class: "input meridian-textarea" },
+  host: { class: "input aoife-textarea" },
 })
 export class Textarea {}
 
 @Directive({
-  selector: "select[meridianSelect]",
+  selector: "select[aoifeSelect]",
   standalone: true,
   host: { class: "input" },
 })

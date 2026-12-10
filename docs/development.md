@@ -1,4 +1,4 @@
-# Develop and verify Meridian
+# Develop and verify Aoife
 
 Use Node 24 from `.nvmrc`, Gleam 1.19.2, Java 21 and Clojure CLI 1.12.5.1664.
 The complete catalogue builds a Reagent host, so Java/Clojure are required even
@@ -12,7 +12,7 @@ npm run build:site
 npm run serve:site
 ```
 
-Open the printed `/meridian/` URL. The static output is `dist/`. The public
+Open the printed `/aoife/` URL. The static output is `dist/`. The public
 catalogue runs 106 entries in Lustre, vanilla JavaScript, React, Reagent, Vue and
 Angular. Its technology selector switches the live preview, source, API and setup.
 Choose **Technology** in the header. On narrow screens, open **Components** to

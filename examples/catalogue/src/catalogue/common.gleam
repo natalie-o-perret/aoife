@@ -1,3 +1,7 @@
+import aoife/hierarchy
+import aoife/orientation.{type Orientation, Horizontal, Vertical}
+import aoife/selection.{type Mode, Multiple, Single}
+import aoife/url
 import catalogue/definition
 import gleam/dict.{type Dict}
 import gleam/float
@@ -8,10 +12,6 @@ import lustre/attribute.{type Attribute} as a
 import lustre/effect
 import lustre/element.{type Element}
 import lustre/element/html as h
-import meridian_ui/hierarchy
-import meridian_ui/orientation.{type Orientation, Horizontal, Vertical}
-import meridian_ui/selection.{type Mode, Multiple, Single}
-import meridian_ui/url
 
 pub type Properties =
   Dict(String, String)

@@ -42,7 +42,7 @@ export async function tabsChecks(page) {
   await first.click();
   assert.equal(await selected(second), "true");
   assert.ok(
-    (await page.evaluate(() => window.meridianTest.events)).includes("keydown"),
+    (await page.evaluate(() => window.aoifeTest.events)).includes("keydown"),
   );
   assert.deepEqual(
     await page.locator("#tabs [role=tab]").evaluateAll((nodes) =>

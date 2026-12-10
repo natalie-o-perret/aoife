@@ -11,7 +11,7 @@ import {
   mountCodeEditor,
   type CodeEditor as Editor,
   type CodeEditorOptions,
-} from "@meridian-ui/core/code-editor";
+} from "@aoife/core/code-editor";
 
 export interface CodeEditorProps
   extends
@@ -64,17 +64,17 @@ export const CodeEditor = defineComponent<
     );
     onBeforeUnmount(() => editor?.dispose());
     return () =>
-      h("div", { ...attrs, class: ["meridian-code-editor", attrs.class] }, [
+      h("div", { ...attrs, class: ["aoife-code-editor", attrs.class] }, [
         h("div", { ref: host }),
         h(
           "p",
-          { class: "meridian-code-editor-hint" },
+          { class: "aoife-code-editor-hint" },
           "Tab indents. Ctrl+M toggles Tab navigation (Ctrl+Shift+M on macOS).",
         ),
       ]);
   },
   {
-    name: "MeridianCodeEditor",
+    name: "AoifeCodeEditor",
     inheritAttrs: false,
     props: [
       "modelValue",

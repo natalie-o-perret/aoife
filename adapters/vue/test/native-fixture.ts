@@ -1,10 +1,4 @@
-import {
-  Button,
-  Input,
-  Select,
-  Textarea,
-  type SelectValue,
-} from "@meridian-ui/vue";
+import { Button, Input, Select, Textarea, type SelectValue } from "@aoife/vue";
 import { defineComponent, h, reactive, ref } from "vue";
 
 export const NativeFixture = defineComponent(() => {

@@ -1,15 +1,15 @@
 {
-  "name": "@meridian-ui/core",
+  "name": "@aoife/core",
   "version": "0.1.0",
-  "description": "Shared Meridian components, styles and browser interactions.",
+  "description": "Shared Aoife components, styles and browser interactions.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/natalie-o-perret/meridian.git",
+    "url": "git+https://github.com/natalie-o-perret/aoife.git",
     "directory": "packages/core"
   },
-  "homepage": "https://natalie-o-perret.github.io/meridian/",
+  "homepage": "https://natalie-o-perret.github.io/aoife/",
   "bugs": {
-    "url": "https://github.com/natalie-o-perret/meridian/issues"
+    "url": "https://github.com/natalie-o-perret/aoife/issues"
   },
   "type": "module",
   "files": [
@@ -43,8 +43,8 @@
     },
     "./components/*": {
       "types": "./dist/types/*.d.ts",
-      "import": "./dist/runtime/meridian_ui/meridian_ui/*.mjs",
-      "default": "./dist/runtime/meridian_ui/meridian_ui/*.mjs"
+      "import": "./dist/runtime/aoife/aoife/*.mjs",
+      "default": "./dist/runtime/aoife/aoife/*.mjs"
     },
     "./attribute": "./dist/runtime/lustre/lustre/attribute.mjs",
     "./effect": "./dist/runtime/lustre/lustre/effect.mjs",
@@ -56,7 +56,7 @@
     "./gleam/prelude": "./dist/runtime/prelude.mjs",
     "./gleam/*": "./dist/runtime/gleam_stdlib/gleam/*.mjs",
     "./runtime/*": "./dist/runtime/*",
-    "./styles.css": "./dist/meridian-ui.css",
+    "./styles.css": "./dist/aoife.css",
     "./fonts/*": "./dist/fonts/*"
   }
 }

@@ -1,3 +1,5 @@
+import aoife/charts
+import aoife/field
 import catalogue/common
 import gleam/dict
 import gleam/list
@@ -6,8 +8,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/charts
-import meridian_ui/field
 
 pub type Model {
   Model(kind: String, selected: String, props: common.Properties)
@@ -81,7 +81,7 @@ pub fn charts_example(model: Model) -> Element(Msg) {
       Select,
       [
         a.style(
-          "--meridian-chart-height",
+          "--aoife-chart-height",
           common.property(model.props, "height", "384") <> "px",
         ),
       ],

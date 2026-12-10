@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { pageSuggestions } from "../src/meridian_ui/pagination_ffi.mjs";
+import { pageSuggestions } from "../src/aoife/pagination_ffi.mjs";
 
 test("page autocomplete offers bounded prefix matches without allocating every page", () => {
   assert.deepEqual(pageSuggestions(3, ""), ["1", "2", "3"]);

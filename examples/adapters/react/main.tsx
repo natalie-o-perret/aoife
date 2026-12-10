@@ -1,6 +1,6 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Badge, Button, Card, Message, Root } from "@meridian-ui/react";
+import { Badge, Button, Card, Message, Root } from "@aoife/react";
 import { Fields } from "./fields.js";
 import { Widgets } from "./widgets.js";
 
@@ -11,7 +11,7 @@ export function Example() {
   return (
     <Root theme={theme} className="example">
       <Card style={{ maxWidth: "42rem", margin: "auto" }}>
-        <h1>Meridian React</h1>
+        <h1>Aoife React</h1>
         <Button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
           Toggle theme
         </Button>
@@ -20,7 +20,7 @@ export function Example() {
           Increment
         </Button>
         <output aria-label="Count">{count}</output>
-        <Message>Framework-owned state, shared Meridian styles.</Message>
+        <Message>Framework-owned state, shared Aoife styles.</Message>
         <Badge tone="success">Ready</Badge>
         <label>
           <input

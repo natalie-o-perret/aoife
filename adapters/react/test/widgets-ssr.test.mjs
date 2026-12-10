@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import { Dialog, Tabs } from "@meridian-ui/react";
+import { Dialog, Tabs } from "@aoife/react";
 
 test("controlled dialogs and rich tab panels are SSR-safe", () => {
   const dialog = renderToString(

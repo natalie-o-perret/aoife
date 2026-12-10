@@ -3,7 +3,7 @@ import {
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
-import { classes, panelId, selectedTab, tabId } from "@meridian-ui/core";
+import { classes, panelId, selectedTab, tabId } from "@aoife/core";
 import { TabList } from "./tab-list.js";
 
 export interface TabItem {
@@ -44,7 +44,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       {...props}
       ref={ref}
       id={id}
-      className={classes("meridian-tabs", className)}
+      className={classes("aoife-tabs", className)}
       data-orientation={orientation}
     >
       <TabList
@@ -55,12 +55,12 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         onValueChange={onValueChange}
         orientation={orientation}
       />
-      <div className="meridian-tab-panels">
+      <div className="aoife-tab-panels">
         {items.map((item) => (
           <div
             key={item.value}
             id={panelId(id, item.value)}
-            className="meridian-tab-panel"
+            className="aoife-tab-panel"
             role="tabpanel"
             aria-labelledby={tabId(id, item.value)}
             tabIndex={0}

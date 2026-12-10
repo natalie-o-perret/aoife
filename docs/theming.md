@@ -1,11 +1,11 @@
 # Themes, appearance and assets
 
-Set `data-theme="light"` or `data-theme="dark"` on each `.meridian-ui` root.
+Set `data-theme="light"` or `data-theme="dark"` on each `.aoife` root.
 Native adapters provide `Root` with `light`, `dark` and `system` preferences.
 For Lustre, `theme.is_dark(preference, system_dark)` resolves System mode.
 Sibling roots can use independent themes.
 
-Styles and resets stay inside `.meridian-ui`. Customise CSS variables on that
+Styles and resets stay inside `.aoife`. Customise CSS variables on that
 root, including `--accent`, `--accent-soft`, `--bg`, `--panel`, `--ink`, `--muted`,
 `--border` and `--font`. Keep the bundled `fonts/` directory beside a copied
 stylesheet. Manrope has an [OFL licence](../priv/fonts/OFL.txt) and a system
@@ -33,7 +33,7 @@ and standalone previews.
 
 ## Optional ripple
 
-Set `data-meridian-ripples="true"` on the themed root for buttons, links,
+Set `data-aoife-ripples="true"` on the themed root for buttons, links,
 disclosures, menu/list/tree items, tabs and native choice/toggle faces. Text fields
 retain native editing. Ink stays clipped without clipping focus rings or changing
 form values.
@@ -44,10 +44,10 @@ colours suppress the effect. The catalogue starts with ripple disabled.
 
 ## Page scrollbars
 
-For a full-page application, optionally put `class="meridian-page"` on `<html>`.
+For a full-page application, optionally put `class="aoife-page"` on `<html>`.
 This gives native scrollbars the shared theme and an 8px grab area. It follows
 dark mode when any UI root is dark, so omit it when embedding independently themed
 roots. Modern CSS nesting and `:has()` are required.
 
-Scrollbar visibility follows browser/OS preferences. Meridian does not replace
+Scrollbar visibility follows browser/OS preferences. Aoife does not replace
 native scrolling with a simulated overlay scrollbar.

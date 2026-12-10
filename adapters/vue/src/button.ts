@@ -23,5 +23,5 @@ export const Button = defineComponent<ButtonProps>(
         ),
         slots.default?.(),
       ),
-  { name: "MeridianButton", inheritAttrs: false, props: ["variant"] },
+  { name: "AoifeButton", inheritAttrs: false, props: ["variant"] },
 );

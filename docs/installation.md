@@ -1,7 +1,7 @@
 # Installation
 
-Meridian's package names stay under `@meridian-ui`, independently of the
-[repository name](https://github.com/natalie-o-perret/meridian).
+Aoife's npm packages use the `@aoife` scope. The Gleam package is `aoife`.
+See [migration](migration.md) when upgrading from the previous names.
 
 > Registry publication is pending. The commands below document the normal
 > installation interface. Until publication, use the tested tarballs described
@@ -11,14 +11,14 @@ Meridian's package names stay under `@meridian-ui`, independently of the
 
 | Application        | Package                                     | Tested peer                              |
 | ------------------ | ------------------------------------------- | ---------------------------------------- |
-| Vanilla JavaScript | `@meridian-ui/core`                         | Modern browser                           |
-| React              | `@meridian-ui/react`                        | React and React DOM 18.3.1               |
-| Vue                | `@meridian-ui/vue`                          | Vue 3.5                                  |
-| Angular            | `@meridian-ui/angular`                      | Angular core/common/forms 21.2.27        |
+| Vanilla JavaScript | `@aoife/core`                               | Modern browser                           |
+| React              | `@aoife/react`                              | React and React DOM 18.3.1               |
+| Vue                | `@aoife/vue`                                | Vue 3.5                                  |
+| Angular            | `@aoife/angular`                            | Angular core/common/forms 21.2.27        |
 | Reagent            | React package and `adapters/reagent` source | Reagent 1.3.0 or 2.0.1 with React 18.3.1 |
-| Lustre             | `meridian_ui` Git dependency                | Gleam 1.19.2 and Lustre 5.7              |
+| Lustre             | `aoife` Git dependency                      | Gleam 1.19.2 and Lustre 5.7              |
 
-Adapters depend on matching Core versions. Use one version across the Meridian
+Adapters depend on matching Core versions. Use one version across the Aoife
 packages in an application. Do not mix copied runtimes or linked framework instances.
 
 ## npm
@@ -26,10 +26,10 @@ packages in an application. Do not mix copied runtimes or linked framework insta
 For an existing React 18.3 application:
 
 ```sh
-npm install @meridian-ui/core @meridian-ui/react
+npm install @aoife/core @aoife/react
 ```
 
-Replace the React adapter with `@meridian-ui/vue` or `@meridian-ui/angular` for
+Replace the React adapter with `@aoife/vue` or `@aoife/angular` for
 those frameworks. Keep your framework's peer dependencies in the application.
 Install Core explicitly when importing its stylesheet, including with pnpm and
 Yarn Plug'n'Play. Vanilla applications only need Core.
@@ -37,19 +37,19 @@ Yarn Plug'n'Play. Vanilla applications only need Core.
 ## Yarn
 
 ```sh
-yarn add @meridian-ui/core @meridian-ui/react
+yarn add @aoife/core @aoife/react
 ```
 
 ## pnpm
 
 ```sh
-pnpm add @meridian-ui/core @meridian-ui/react
+pnpm add @aoife/core @aoife/react
 ```
 
 ## Bun
 
 ```sh
-bun add @meridian-ui/core @meridian-ui/react
+bun add @aoife/core @aoife/react
 ```
 
 ## Load the styles
@@ -57,15 +57,15 @@ bun add @meridian-ui/core @meridian-ui/react
 Import the same stylesheet in every integration:
 
 ```ts
-import "@meridian-ui/core/styles.css";
+import "@aoife/core/styles.css";
 ```
 
 Put native components inside their adapter's `Root`, or wrap canonical markup in
-`.meridian-ui`. The stylesheet loads locally bundled Manrope. If you copy assets
+`.aoife`. The stylesheet loads locally bundled Manrope. If you copy assets
 instead of bundling them, preserve the `fonts/` directory beside the stylesheet.
 No Tailwind, remote font or framework-specific stylesheet is needed.
 
-Native adapters own their DOM. Do not run `@meridian-ui/core/legacy` over their
+Native adapters own their DOM. Do not run `@aoife/core/legacy` over their
 children. Use the [shared-tree boundary](frameworks.md#shared-component-trees)
 when you need canonical builders beyond the native wrapper set.
 
@@ -86,7 +86,7 @@ The packed-consumer checks leave the actual tested packages in
 `test-results/packages/`. Install Core and the chosen adapter together:
 
 ```sh
-npm install /path/to/meridian/test-results/packages/meridian-ui-core-0.1.0.tgz /path/to/meridian/test-results/packages/meridian-ui-react-0.1.0.tgz
+npm install /path/to/aoife/test-results/packages/aoife-core-0.1.0.tgz /path/to/aoife/test-results/packages/aoife-react-0.1.0.tgz
 ```
 
 Yarn, pnpm and Bun accept the same tarball paths with `add`. Keep these files in

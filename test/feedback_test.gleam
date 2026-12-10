@@ -1,3 +1,10 @@
+import aoife/avatar
+import aoife/chip
+import aoife/divider
+import aoife/message
+import aoife/progress
+import aoife/skeleton
+import aoife/spinner
 import gleam/list
 import gleam/option.{None, Some}
 import gleam/string
@@ -5,20 +12,13 @@ import gleeunit/should
 import lustre/attribute as a
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/avatar
-import meridian_ui/chip
-import meridian_ui/divider
-import meridian_ui/message
-import meridian_ui/progress
-import meridian_ui/skeleton
-import meridian_ui/spinner
 
 pub fn skeletons_are_decorative_and_allow_shapes_and_sizing_test() {
   let html =
     skeleton.circle([a.class("person"), a.style("width", "48px")])
     |> element.to_string
   html
-  |> string.contains("meridian-skeleton meridian-skeleton-circle person")
+  |> string.contains("aoife-skeleton aoife-skeleton-circle person")
   |> should.be_true
   html |> string.contains("aria-hidden=\"true\"") |> should.be_true
   html |> string.contains("width:48px") |> should.be_true
@@ -54,7 +54,7 @@ pub fn spinner_exposes_progress_but_hides_its_svg_test() {
     html |> string.contains("indeterminate") |> should.be_false
   })
   let html = spinner.view("Loading", None, []) |> element.to_string
-  html |> string.contains("meridian-spinner-indeterminate") |> should.be_true
+  html |> string.contains("aoife-spinner-indeterminate") |> should.be_true
   html |> string.contains("aria-valuenow") |> should.be_false
 }
 
@@ -69,7 +69,7 @@ pub fn messages_keep_tone_live_region_and_native_dismissal_test() {
     fn(item) {
       message.view(item.0, [], [h.text("Saved <record>")])
       |> element.to_string
-      |> string.contains("meridian-message-" <> item.1)
+      |> string.contains("aoife-message-" <> item.1)
       |> should.be_true
     },
   )
@@ -109,7 +109,7 @@ pub fn chips_have_labelled_native_removal_without_submission_test() {
   let html =
     chip.removable("Design", Nil, [a.class("selected")], [h.text("Design")])
     |> element.to_string
-  html |> string.contains("meridian-chip selected") |> should.be_true
+  html |> string.contains("aoife-chip selected") |> should.be_true
   html |> string.contains("aria-label=\"Remove Design\"") |> should.be_true
   html |> string.contains("type=\"button\"") |> should.be_true
 }

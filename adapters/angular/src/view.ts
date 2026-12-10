@@ -7,11 +7,11 @@ import {
   input,
   output,
 } from "@angular/core";
-import { mountView, type View as MountedView } from "@meridian-ui/core/view";
-import type { Tree } from "@meridian-ui/core/data";
+import { mountView, type View as MountedView } from "@aoife/core/view";
+import type { Tree } from "@aoife/core/data";
 
 @Component({
-  selector: "meridian-view",
+  selector: "aoife-view",
   standalone: true,
   template: "",
 })

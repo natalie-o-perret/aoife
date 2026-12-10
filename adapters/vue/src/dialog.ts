@@ -1,4 +1,4 @@
-import { syncDialog } from "@meridian-ui/core";
+import { syncDialog } from "@aoife/core";
 import {
   defineComponent,
   h,
@@ -38,7 +38,7 @@ export const Dialog = defineComponent<
         mergeProps({ style: { inset: "0", margin: "auto" } }, attrs, {
           ref: element,
           id: props.id,
-          class: "meridian-dialog",
+          class: "aoife-dialog",
           "aria-labelledby": `${props.id}-title`,
           onCancel: (event: Event) => {
             event.preventDefault();
@@ -52,7 +52,7 @@ export const Dialog = defineComponent<
           },
         }),
         [
-          h("header", { class: "meridian-dialog-header" }, [
+          h("header", { class: "aoife-dialog-header" }, [
             h("h2", { id: `${props.id}-title` }, props.title),
             h(
               Button,
@@ -64,12 +64,12 @@ export const Dialog = defineComponent<
               () => "×",
             ),
           ]),
-          h("div", { class: "meridian-dialog-content" }, slots.default?.()),
+          h("div", { class: "aoife-dialog-content" }, slots.default?.()),
         ],
       );
   },
   {
-    name: "MeridianDialog",
+    name: "AoifeDialog",
     inheritAttrs: false,
     props: {
       id: { type: String, required: true },

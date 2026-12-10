@@ -1,4 +1,4 @@
-# Working on Meridian UI
+# Working on Aoife
 
 Follow the [agent workflow](docs/agent-practices/agent-workflow.md) to keep work
 focused, efficient and safe to coordinate.
@@ -15,9 +15,9 @@ focused, efficient and safe to coordinate.
 ## Keep changes small and shared
 
 - Read the component, its callers, examples and tests before editing it.
-- Fix shared component behaviour in `src/meridian_ui/`, not in catalogue-only
+- Fix shared component behaviour in `src/aoife/`, not in catalogue-only
   workarounds. Update affected callers, fixtures and examples in the same change.
-- Reuse Meridian components, icons and interactions. Don't build a second picker,
+- Reuse Aoife components, icons and interactions. Don't build a second picker,
   disclosure, table or code viewer just for the catalogue.
 - Keep application state, networking and business rules caller-owned. Preserve
   native form values, validation, keyboard editing and fallbacks when enhancing

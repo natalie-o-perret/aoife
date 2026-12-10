@@ -1,9 +1,9 @@
+import aoife/selection
+import aoife/tree
 import gleam/string
 import gleeunit/should
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/selection
-import meridian_ui/tree
 
 pub fn branch_activation_keeps_selection_and_expansion_atomic_test() {
   tree.Model([], [])

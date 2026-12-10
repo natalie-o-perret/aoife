@@ -30,7 +30,7 @@ test("framework setup documents package managers and the current tarball fallbac
   ]) {
     const markup = gettingStartedMarkup(technology, technology);
     const text = markup.replace(/<[^>]*>/g, "");
-    const packages = `@meridian-ui/core${packageName === "core" ? "" : ` @meridian-ui/${packageName}`}`;
+    const packages = `@aoife/core${packageName === "core" ? "" : ` @aoife/${packageName}`}`;
     for (const command of ["npm install", "yarn add", "pnpm add", "bun add"])
       assert.ok(text.includes(`${command} ${packages}`), technology);
     assert.ok(text.includes("Registry publication is pending"), technology);
@@ -115,8 +115,8 @@ test("Pages output contains only distributable assets, local art and dependency 
   await access("dist/.nojekyll");
   assert.ok(!(await readdir("dist")).includes("node_modules"));
   assert.equal(
-    await readFile("dist/meridian-ui.css", "utf8"),
-    await readFile("priv/meridian-ui.css", "utf8"),
+    await readFile("dist/aoife.css", "utf8"),
+    await readFile("priv/aoife.css", "utf8"),
   );
   const notices = await readFile("dist/licences.txt", "utf8");
   for (const name of [
@@ -169,7 +169,7 @@ test("every page has a public API or platform reference, editable properties and
 });
 
 test("the site and sources are served beneath a repository prefix with correct MIME types", async () => {
-  const server = await serve("dist", "/meridian/");
+  const server = await serve("dist", "/aoife/");
   try {
     for (const [path, type] of [
       ["", "text/html"],
@@ -179,7 +179,7 @@ test("the site and sources are served beneath a repository prefix with correct M
       ["source/forms.gleam", "text/plain"],
       ["licences.txt", "text/plain"],
     ]) {
-      const response = await fetch(`${server.url}/meridian/${path}`);
+      const response = await fetch(`${server.url}/aoife/${path}`);
       assert.equal(response.status, 200, path);
       assert.equal(response.headers.get("content-type"), type);
     }

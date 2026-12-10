@@ -11,21 +11,21 @@ import {
   Tabs,
   View,
   CodeEditor,
-} from "@meridian-ui/react";
-import * as Vue from "@meridian-ui/vue";
-import * as Angular from "@meridian-ui/angular";
+} from "@aoife/react";
+import * as Vue from "@aoife/vue";
+import * as Angular from "@aoife/angular";
 import { h } from "vue";
-import type { Theme, TabValue } from "@meridian-ui/core";
-import { list, node, properties, text } from "@meridian-ui/core/data";
-import { primary } from "@meridian-ui/core/components/button";
+import type { Theme, TabValue } from "@aoife/core";
+import { list, node, properties, text } from "@aoife/core/data";
+import { primary } from "@aoife/core/components/button";
 import {
   File,
   Folder,
   default_icon,
   view_with_icons,
-} from "@meridian-ui/core/components/file_tree";
-import { Model } from "@meridian-ui/core/components/tree";
-import { Single } from "@meridian-ui/core/components/selection";
+} from "@aoife/core/components/file_tree";
+import { Model } from "@aoife/core/components/tree";
+import { Single } from "@aoife/core/components/selection";
 
 const theme: Theme = "dark";
 const items: TabValue[] = [];
@@ -41,7 +41,7 @@ const files = view_with_icons(
   (entry, expanded) =>
     entry.id === "app" ? text(entry.name) : default_icon(entry, expanded),
 );
-const tree = node<number>("section", { className: "meridian-ui" }, [
+const tree = node<number>("section", { className: "aoife" }, [
   primary<number>(properties({ onClick: () => 1 }), list([text("Count")])),
 ]);
 const view = (

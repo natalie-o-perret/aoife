@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { positionOverlay } from "../src/meridian_ui/overlays_ffi.mjs";
+import { positionOverlay } from "../src/aoife/overlays_ffi.mjs";
 
 test("tall anchored lists shrink beside the input instead of covering it", () => {
   for (const [top, bottom, expectedTop, available] of [
@@ -15,7 +15,7 @@ test("tall anchored lists shrink beside the input instead of covering it", () =>
     const popup = {
       offsetWidth: 200,
       get offsetHeight() {
-        return Math.min(320, parseFloat(style["--meridian-overlay-height"]));
+        return Math.min(320, parseFloat(style["--aoife-overlay-height"]));
       },
       style,
     };
@@ -31,7 +31,7 @@ test("tall anchored lists shrink beside the input instead of covering it", () =>
       },
       true,
     );
-    assert.equal(style["--meridian-overlay-height"], `${available}px`);
+    assert.equal(style["--aoife-overlay-height"], `${available}px`);
     assert.equal(parseFloat(style.top), expectedTop);
     assert.ok(
       parseFloat(style.top) >= bottom ||
@@ -49,7 +49,7 @@ test("header anchors leave room for the protected header before sizing the popup
   const popup = {
     offsetWidth: 200,
     get offsetHeight() {
-      return parseFloat(style["--meridian-overlay-height"]);
+      return parseFloat(style["--aoife-overlay-height"]);
     },
     style,
   };
@@ -71,7 +71,7 @@ test("header anchors leave room for the protected header before sizing the popup
     },
     true,
   );
-  assert.equal(style["--meridian-overlay-height"], "480px");
+  assert.equal(style["--aoife-overlay-height"], "480px");
   assert.equal(style.top, "80px");
   assert.ok(parseFloat(style.top) + popup.offsetHeight <= 560);
 });

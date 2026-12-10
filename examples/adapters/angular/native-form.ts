@@ -1,29 +1,25 @@
 import { Component, signal } from "@angular/core";
-import { Button, Card, Input, Select, Textarea } from "@meridian-ui/angular";
+import { Button, Card, Input, Select, Textarea } from "@aoife/angular";
 
 @Component({
   selector: "example-native-form",
   standalone: true,
   imports: [Button, Card, Input, Select, Textarea],
   template: `
-    <section meridianCard aria-label="Native controls">
+    <section aoifeCard aria-label="Native controls">
       <form>
-        <label>Name <input meridianInput name="name" required /></label>
+        <label>Name <input aoifeInput name="name" required /></label>
         <label>
           Choice
-          <select meridianSelect name="choice">
+          <select aoifeSelect name="choice">
             <option value="first">First choice</option>
             <option value="second">Second choice</option>
           </select>
         </label>
         <label>
-          Notes <textarea meridianTextarea name="notes" rows="3"></textarea>
+          Notes <textarea aoifeTextarea name="notes" rows="3"></textarea>
         </label>
-        <button
-          meridianButton
-          variant="primary"
-          (click)="count.set(count() + 1)"
-        >
+        <button aoifeButton variant="primary" (click)="count.set(count() + 1)">
           Increment
         </button>
         <output aria-label="Count">{{ count() }}</output>

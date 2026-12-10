@@ -25,7 +25,7 @@ export async function themeChecks(page) {
   assert.equal(await page.evaluate(() => window.themeSubscriptions), 1);
   await page.emulateMedia({ colorScheme: "dark" });
   await page.waitForFunction(
-    () => document.querySelector(".meridian-ui").dataset.theme === "dark",
+    () => document.querySelector(".aoife").dataset.theme === "dark",
   );
   await page.evaluate(() => (window.vueAppearance.theme = "light"));
   assert.equal(await page.evaluate(() => window.themeSubscriptions), 0);

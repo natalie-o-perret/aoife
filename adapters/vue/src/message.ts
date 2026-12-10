@@ -1,4 +1,4 @@
-import type { Tone } from "@meridian-ui/core";
+import type { Tone } from "@aoife/core";
 import { defineComponent, h, mergeProps, type HTMLAttributes } from "vue";
 
 export interface MessageProps extends HTMLAttributes {
@@ -13,11 +13,11 @@ export const Message = defineComponent<MessageProps>(
         mergeProps(
           {
             role: "status",
-            class: `meridian-message meridian-message-${props.tone ?? "info"}`,
+            class: `aoife-message aoife-message-${props.tone ?? "info"}`,
           },
           attrs,
         ),
         slots.default?.(),
       ),
-  { name: "MeridianMessage", inheritAttrs: false, props: ["tone"] },
+  { name: "AoifeMessage", inheritAttrs: false, props: ["tone"] },
 );

@@ -1,6 +1,6 @@
-# Meridian for Angular
+# Aoife for Angular
 
-Standalone Angular 21 directives and components, using the same Meridian core and
+Standalone Angular 21 directives and components, using the same Aoife core and
 stylesheet as the other adapters. No global mount is needed.
 
 ## Install
@@ -8,33 +8,33 @@ stylesheet as the other adapters. No global mount is needed.
 Choose your package manager in an existing Angular 21 application:
 
 Registry publication is pending. Use the tested tarballs until release.
-See [installation](https://github.com/natalie-o-perret/meridian/blob/main/docs/installation.md).
+See [installation](https://github.com/natalie-o-perret/aoife/blob/main/docs/installation.md).
 
 ```sh
-npm install @meridian-ui/core @meridian-ui/angular
-yarn add @meridian-ui/core @meridian-ui/angular
-pnpm add @meridian-ui/core @meridian-ui/angular
-bun add @meridian-ui/core @meridian-ui/angular
+npm install @aoife/core @aoife/angular
+yarn add @aoife/core @aoife/angular
+pnpm add @aoife/core @aoife/angular
+bun add @aoife/core @aoife/angular
 ```
 
 ## Components
 
-Import `@meridian-ui/core/styles.css` once in your application's global styles.
-Import the standalone classes you use from `@meridian-ui/angular`:
+Import `@aoife/core/styles.css` once in your application's global styles.
+Import the standalone classes you use from `@aoife/angular`:
 
-| Export       | Host                         | Inputs                                                                                  |
-| ------------ | ---------------------------- | --------------------------------------------------------------------------------------- |
-| `Root`       | `[meridianRoot]`             | `theme` light/dark/system, `appearance` rounded/square/playful/fantasy                  |
-| `Button`     | `button[meridianButton]`     | `variant` default/primary/text/icon, `type` defaults to button                          |
-| `Input`      | `input[meridianInput]`       | Native attributes and Angular forms                                                     |
-| `Textarea`   | `textarea[meridianTextarea]` | Native attributes and Angular forms                                                     |
-| `Select`     | `select[meridianSelect]`     | Native select and options                                                               |
-| `Card`       | `section[meridianCard]`      | Native attributes                                                                       |
-| `Badge`      | `[meridianBadge]`            | `tone` success/warning/danger/accent                                                    |
-| `Message`    | `[meridianMessage]`          | `tone` info/success/warning/danger, `role` defaults to status                           |
-| `Dialog`     | `dialog[meridianDialog]`     | Required `id`, `title`, controlled `open` and `openChange`                              |
-| `Tabs`       | `meridian-tabs`              | Required `id`, `label`, `items`, controlled `value` and `valueChange`, `orientation`    |
-| `CodeEditor` | `meridian-code-editor`       | `value` / `valueChange`, label, language and editor options, or an Angular form control |
+| Export       | Host                      | Inputs                                                                                  |
+| ------------ | ------------------------- | --------------------------------------------------------------------------------------- |
+| `Root`       | `[aoifeRoot]`             | `theme` light/dark/system, `appearance` rounded/square/playful/fantasy                  |
+| `Button`     | `button[aoifeButton]`     | `variant` default/primary/text/icon, `type` defaults to button                          |
+| `Input`      | `input[aoifeInput]`       | Native attributes and Angular forms                                                     |
+| `Textarea`   | `textarea[aoifeTextarea]` | Native attributes and Angular forms                                                     |
+| `Select`     | `select[aoifeSelect]`     | Native select and options                                                               |
+| `Card`       | `section[aoifeCard]`      | Native attributes                                                                       |
+| `Badge`      | `[aoifeBadge]`            | `tone` success/warning/danger/accent                                                    |
+| `Message`    | `[aoifeMessage]`          | `tone` info/success/warning/danger, `role` defaults to status                           |
+| `Dialog`     | `dialog[aoifeDialog]`     | Required `id`, `title`, controlled `open` and `openChange`                              |
+| `Tabs`       | `aoife-tabs`              | Required `id`, `label`, `items`, controlled `value` and `valueChange`, `orientation`    |
+| `CodeEditor` | `aoife-code-editor`       | `value` / `valueChange`, label, language and editor options, or an Angular form control |
 
 `Root` defaults to light and rounded. Native controls keep their element identity,
 events, names, constraints and refs. Use `formControl`, `formControlName` or `ngModel`
@@ -42,7 +42,7 @@ on the actual input/select/textarea with your usual Angular forms imports.
 
 `CodeEditor` provides a `ControlValueAccessor` for `formControl`, disabled and
 touched state. Import `ReactiveFormsModule` when using reactive forms.
-See [code editor setup](https://github.com/natalie-o-perret/meridian/blob/main/docs/frameworks.md#code-editor).
+See [code editor setup](https://github.com/natalie-o-perret/aoife/blob/main/docs/frameworks.md#code-editor).
 
 ## Controlled components
 
@@ -52,8 +52,8 @@ returns focus when closed. Destruction closes it and disposes Angular listeners.
 Use property binding for `open`, not the native static `open` attribute.
 
 ```html
-<dialog meridianDialog id="confirm" title="Confirm" [(open)]="open">
-  <button meridianButton (click)="open = false">Confirm</button>
+<dialog aoifeDialog id="confirm" title="Confirm" [(open)]="open">
+  <button aoifeButton (click)="open = false">Confirm</button>
 </dialog>
 ```
 
@@ -63,7 +63,7 @@ templates and reference them in the items. Every panel remains mounted when hidd
 Keyboard navigation uses the shared core, including disabled skipping and inherited RTL.
 
 ```html
-<meridian-tabs
+<aoife-tabs
   id="details"
   label="Details"
   [(value)]="value"
@@ -74,7 +74,7 @@ Keyboard navigation uses the shared core, including disabled skipping and inheri
 >
   <ng-template #first>First panel</ng-template>
   <ng-template #second>Second panel</ng-template>
-</meridian-tabs>
+</aoife-tabs>
 ```
 
 ## Build and verify

@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 
 test("all adapters distribute the canonical stylesheet and font unchanged", async () => {
   for (const name of [
-    "meridian-ui.css",
+    "aoife.css",
     "fonts/manrope-latin-variable.woff2",
     "fonts/OFL.txt",
   ]) {

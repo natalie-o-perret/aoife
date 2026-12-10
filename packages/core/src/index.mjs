@@ -5,9 +5,9 @@ export {
   readTheme,
   saveTheme,
   systemDark,
-} from "../../../src/meridian_ui/theme_ffi.mjs";
+} from "../../../src/aoife/theme_ffi.mjs";
 export {
   viewportBounds,
   positionOverlay,
   watchViewport,
-} from "../../../src/meridian_ui/overlays_ffi.mjs";
+} from "../../../src/aoife/overlays_ffi.mjs";

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { syncDialog, observeTheme } from "@meridian-ui/core";
+import { syncDialog, observeTheme } from "@aoife/core";
 
 test("dialog synchronisation is controlled, idempotent and safe before attachment", () => {
   let opened = 0,

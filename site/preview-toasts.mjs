@@ -4,13 +4,13 @@ export function previewToasts(frame) {
   const view = frame.contentWindow;
   const doc = frame.ownerDocument;
   const host = doc.createElement("div");
-  host.className = "meridian-ui docs-preview-toasts";
+  host.className = "aoife docs-preview-toasts";
   doc.body.append(host);
   const controller = new AbortController();
   const stacks = new Map();
   const pause = (original, paused) =>
     original.dispatchEvent(
-      new view.CustomEvent("meridian-toast-pause", {
+      new view.CustomEvent("aoife-toast-pause", {
         bubbles: true,
         detail: paused,
       }),
@@ -45,7 +45,7 @@ export function previewToasts(frame) {
       )
         remove(original, stack);
     for (const original of source.querySelectorAll(
-      '.meridian-toasts:not([data-toast-position="inline"])',
+      '.aoife-toasts:not([data-toast-position="inline"])',
     )) {
       let stack = stacks.get(original);
       if (!stack) {

@@ -4,7 +4,7 @@ import { expect } from "playwright/test";
 export async function colourPickers(page) {
   const form = page.locator("#primary-form");
   const colour = form.getByLabel("Theme colour", { exact: true });
-  const popup = page.locator("#forms-demo .meridian-colour-popup");
+  const popup = page.locator("#forms-demo .aoife-colour-popup");
   await colour.evaluate((input) => {
     window.colourInput = input;
   });
@@ -36,7 +36,7 @@ export async function colourPickers(page) {
     "#316a91",
   );
   await colour.click();
-  const plane = popup.locator(".meridian-colour-plane");
+  const plane = popup.locator(".aoife-colour-plane");
   const box = await plane.boundingBox();
   await page.mouse.move(box.x + box.width / 4, box.y + box.height / 4);
   await page.mouse.down();

@@ -5,7 +5,7 @@ import { block, expression } from "./example-clojure.mjs";
 import { list, print, vector } from "./clojure-print.mjs";
 import { scriptSource } from "./example-script.mjs";
 
-// Public @meridian-ui/core entry points for the compiled Lustre modules.
+// Public @aoife/core entry points for the compiled Lustre modules.
 const lustre = {
   "lustre/lustre/attribute.mjs": "attribute",
   "lustre/lustre/effect.mjs": "effect",
@@ -18,18 +18,18 @@ const lustre = {
 
 // Compiled Gleam imports, mapped to what an application imports.
 function packagePath(specifier) {
-  const path = posix.join("meridian_catalogue/catalogue", specifier);
-  if (["gleam.mjs", "meridian_catalogue/gleam.mjs"].includes(path))
-    return "@meridian-ui/core/gleam/prelude";
-  const component = /^meridian_ui\/meridian_ui\/(\w+)\.mjs$/.exec(path);
-  if (component) return `@meridian-ui/core/components/${component[1]}`;
-  if (lustre[path]) return `@meridian-ui/core/${lustre[path]}`;
+  const path = posix.join("aoife_catalogue/catalogue", specifier);
+  if (["gleam.mjs", "aoife_catalogue/gleam.mjs"].includes(path))
+    return "@aoife/core/gleam/prelude";
+  const component = /^aoife\/aoife\/(\w+)\.mjs$/.exec(path);
+  if (component) return `@aoife/core/components/${component[1]}`;
+  if (lustre[path]) return `@aoife/core/${lustre[path]}`;
   const stdlib = /^gleam_stdlib\/gleam\/(.+)\.mjs$/.exec(path);
-  if (stdlib) return `@meridian-ui/core/gleam/${stdlib[1]}`;
+  if (stdlib) return `@aoife/core/gleam/${stdlib[1]}`;
   // Catalogue helpers are example code that lives beside the example.
-  const local = /^meridian_catalogue\/(.+)\.mjs$/.exec(path);
+  const local = /^aoife_catalogue\/(.+)\.mjs$/.exec(path);
   if (local) return `./${local[1]}`;
-  return `@meridian-ui/core/runtime/${path}`;
+  return `@aoife/core/runtime/${path}`;
 }
 
 // Free identifiers only: member names like `badge.view` are not bindings.
@@ -132,8 +132,8 @@ export async function exampleSources(compiled, family, name) {
     ...(lists
       ? [
           names.has("$list")
-            ? 'import { list as listOf } from "@meridian-ui/core/data";'
-            : 'import { list } from "@meridian-ui/core/data";',
+            ? 'import { list as listOf } from "@aoife/core/data";'
+            : 'import { list } from "@aoife/core/data";',
         ]
       : []),
     ...modules.map(([alias, path]) => `import * as ${alias} from "${path}";`),
@@ -148,7 +148,7 @@ export async function exampleSources(compiled, family, name) {
   ].join("\n");
   const kebab = (value) => value.replaceAll("_", "-");
   const requires = [
-    ...(lists ? [vector('"@meridian-ui/core/data"', ":as", "data")] : []),
+    ...(lists ? [vector('"@aoife/core/data"', ":as", "data")] : []),
     ...modules.map(([alias, path]) =>
       vector(JSON.stringify(path), ":as", kebab(alias)),
     ),

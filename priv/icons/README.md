@@ -13,4 +13,4 @@ Append new orders rather than reordering existing glyphs. Paths use the shared
 
 Run `npm run build:icons` with the pinned Gleam toolchain after editing the data.
 `npm run check:icons` checks that the generated public module is current. Keep
-renderer behaviour in `src/meridian_ui/internal/icon_svg.gleam`, not the generator.
+renderer behaviour in `src/aoife/internal/icon_svg.gleam`, not the generator.

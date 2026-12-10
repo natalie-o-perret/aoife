@@ -1,3 +1,5 @@
+import aoife/button
+import aoife/task_board
 import catalogue/common
 import gleam/dict
 import gleam/int
@@ -6,8 +8,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/button
-import meridian_ui/task_board
 
 pub type Model {
   Model(

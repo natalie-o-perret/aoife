@@ -1,4 +1,4 @@
-import { Root, type Theme } from "@meridian-ui/vue";
+import { Root, type Theme } from "@aoife/vue";
 import { createApp, h, reactive } from "vue";
 import { NativeFixture } from "./native-fixture.js";
 import { ControlledFixture } from "./controlled-fixture.js";

@@ -57,7 +57,7 @@ export async function appearanceChecks(page, open) {
   await expect(popup).toBeHidden();
   await expect(button).toHaveAttribute("aria-expanded", "false");
 
-  await frame.locator(".meridian-code-block").first().focus();
+  await frame.locator(".aoife-code-block").first().focus();
   await appearanceColours(page, frame);
   await appearancePresets(page, open);
   await appearanceRipple(page, open);

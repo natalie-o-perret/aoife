@@ -3,7 +3,7 @@ import { test } from "node:test";
 import {
   matchingSuggestions,
   setupAutocompletes,
-} from "../src/meridian_ui/autocomplete_ffi.mjs";
+} from "../src/aoife/autocomplete_ffi.mjs";
 
 test("autocomplete matches values and descriptions without case/accents or disabled options", () => {
   const options = [

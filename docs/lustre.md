@@ -1,26 +1,26 @@
-# Use Meridian with Lustre
+# Use Aoife with Lustre
 
 Add the Git dependency to `gleam.toml`:
 
 ```toml
 [dependencies]
-meridian_ui = { git = "https://github.com/natalie-o-perret/meridian.git", ref = "main" }
+aoife = { git = "https://github.com/natalie-o-perret/aoife.git", ref = "main" }
 ```
 
 Use an immutable commit instead of `main` for reproducible applications, then run
-`gleam deps download`. Copy `build/packages/meridian_ui/priv/meridian-ui.css` and
-its sibling `fonts/` directory to your public assets. Load Meridian before your
+`gleam deps download`. Copy `build/packages/aoife/priv/aoife.css` and
+its sibling `fonts/` directory to your public assets. Load Aoife before your
 application styles.
 
 ```gleam
 import lustre/attribute as a
 import lustre/element/html as h
 import lustre/event
-import meridian_ui/button
-import meridian_ui/card
+import aoife/button
+import aoife/card
 
 pub fn view(on_save) {
-  h.div([a.class("meridian-ui"), a.data("theme", "light")], [
+  h.div([a.class("aoife"), a.data("theme", "light")], [
     card.section([a.aria_label("Settings")], [
       button.primary([event.on_click(on_save)], [h.text("Save")]),
     ]),

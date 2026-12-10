@@ -1,6 +1,6 @@
-# Use Meridian in your framework
+# Use Aoife in your framework
 
-Meridian has one canonical stylesheet, local font assets and shared JavaScript.
+Aoife has one canonical stylesheet, local font assets and shared JavaScript.
 The root Gleam package remains the Lustre integration. The npm packages and the
 Reagent source live alongside it in this repository.
 
@@ -39,14 +39,14 @@ integrations, with no framework-specific palette.
 
 ## Vanilla JavaScript
 
-`@meridian-ui/core` exports the small shared theme, tab, dialog and overlay helpers.
+`@aoife/core` exports the small shared theme, tab, dialog and overlay helpers.
 It can be imported without a browser. DOM helpers need actual browser elements.
-Use `@meridian-ui/core/legacy` for existing data-attribute interactions:
+Use `@aoife/core/legacy` for existing data-attribute interactions:
 
 ```js
-import { mount } from "@meridian-ui/core/legacy";
+import { mount } from "@aoife/core/legacy";
 const dispose = mount(
-  "my-meridian-root",
+  "my-aoife-root",
   () => {},
   () => {},
 );
@@ -59,20 +59,20 @@ mount the legacy enhancer over React, Vue, Angular or Reagent-owned children.
 ## Shared component trees
 
 Each adapter also exposes `View` for canonical component trees. The framework owns
-an empty host and application state. Meridian owns the host's descendants and
+an empty host and application state. Aoife owns the host's descendants and
 their interactions. This is an explicit DOM boundary, not a second set of native
 framework components. Do not pass framework children into it or mount the legacy
-enhancer over it. Include a `.meridian-ui` root inside the tree for widget behaviour.
+enhancer over it. Include a `.aoife` root inside the tree for widget behaviour.
 
 ```tsx
 import { useState } from "react";
-import { View } from "@meridian-ui/react";
-import { list, node, properties, text } from "@meridian-ui/core/data";
-import { primary } from "@meridian-ui/core/components/button";
+import { View } from "@aoife/react";
+import { list, node, properties, text } from "@aoife/core/data";
+import { primary } from "@aoife/core/components/button";
 
 export function Counter() {
   const [count, setCount] = useState(0);
-  const tree = node<number>("section", { className: "meridian-ui" }, [
+  const tree = node<number>("section", { className: "aoife" }, [
     primary(
       properties({ onClick: () => count + 1 }),
       list([text(String(count))]),
@@ -83,18 +83,18 @@ export function Counter() {
 ```
 
 Builders retain Gleam's argument order. Use `list`, `Some` and `none` from
-`@meridian-ui/core/data` for canonical values. Declarations come from the compiler.
+`@aoife/core/data` for canonical values. Declarations come from the compiler.
 Event callbacks receive the browser event and return a message for caller state.
 
 - Vue: supply `tree` and handle `message`. Use `shallowRef` for compiled values.
 - Angular: import `View`, then use
-  `<meridian-view [tree]="tree()" (message)="changed($event)" />`.
+  `<aoife-view [tree]="tree()" (message)="changed($event)" />`.
 - Reagent: use `[ui/view {:tree tree :on-message changed}]` with JavaScript trees.
-- Vanilla: `mountView(host, tree, onMessage)` from `@meridian-ui/core/view` returns
+- Vanilla: `mountView(host, tree, onMessage)` from `@aoife/core/view` returns
   `update(tree)` and `dispose()`. The host must be empty and unowned.
 
 The caller handles business logic. Gleam `update` functions return Lustre effects:
-pass them to `runEffect(effect, dispatch, root)` from `@meridian-ui/core/view`.
+pass them to `runEffect(effect, dispatch, root)` from `@aoife/core/view`.
 Paint effects run after the next frame. Unmounting disposes the renderer and widget
 resources. `View` renders an empty host during SSR. Use native adapters when
 server-rendered component markup is needed.
@@ -116,23 +116,23 @@ Lustre, before and after a preset, for all 106 entries.
 ## Code editor
 
 All integrations share a lazy, locally bundled Monaco engine and caller-owned
-text. Include the canonical CSS and place the editor inside a `.meridian-ui`
+text. Include the canonical CSS and place the editor inside a `.aoife`
 root. The engine follows that root's theme and accent. Monaco shares one syntax
 theme across editors on a page. Workers need `worker-src blob:` in a strict CSP.
 Its bundled stylesheet is inserted on first mount. Set
-`--meridian-code-editor-height` to change the default 20rem height.
+`--aoife-code-editor-height` to change the default 20rem height.
 
 - Lustre: `code_editor.view(id, label, language, value, Changed, attrs)`, then
   `code_editor.mount(id)`. Keep and call the returned disposer. `view_with` accepts
   `Options` for read-only mode, line numbers, wrapping and the minimap.
 - React: `<CodeEditor value={code} onChange={setCode} language="typescript" label="Code" />`.
 - Vue: `<CodeEditor v-model="code" language="typescript" label="Code" />`.
-- Angular: `<meridian-code-editor [formControl]="code" language="typescript" label="Code" />`.
+- Angular: `<aoife-code-editor [formControl]="code" language="typescript" label="Code" />`.
   Import `CodeEditor` and `ReactiveFormsModule`. Signal bindings can use `[value]`
   and `(valueChange)` instead. Form disabled and touched states are supported.
 - Reagent: `[ui/code-editor {:value @code :on-change #(reset! code %) :language "clojure" :label "Code"}]`.
 - Vanilla: `mountCodeEditor(host, { value, onChange, language, label })` from
-  `@meridian-ui/core/code-editor` returns `ready`, `update(options)` and `dispose()`.
+  `@aoife/core/code-editor` returns `ready`, `update(options)` and `dispose()`.
   The host must be empty and unowned. The promise settles after the engine loads
   or a plain-text fallback is retained, indicated by `data-editor-state="error"`.
 

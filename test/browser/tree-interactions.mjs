@@ -24,7 +24,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           reducedMotion: motion,
         });
         await page.goto(`${server.url}/test/data.html`);
-        await page.waitForFunction(() => window.meridianReady);
+        await page.waitForFunction(() => window.aoifeReady);
         await page.evaluate(
           (dir) => (document.documentElement.dir = dir),
           direction,
@@ -35,7 +35,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         });
         const folder = tree.locator('[data-tree-id="files-src"]');
         const label = folder.locator(
-          ":scope > .meridian-tree-row [data-tree-select]",
+          ":scope > .aoife-tree-row [data-tree-select]",
         );
         await label.dblclick();
         await expect(folder).toHaveAttribute("aria-expanded", "true");
@@ -46,7 +46,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         const leaf = tree.locator('[data-tree-id="files-readme"]');
         assert.equal(
           await leaf
-            .locator(":scope > .meridian-tree-row")
+            .locator(":scope > .aoife-tree-row")
             .evaluate(
               (el) => getComputedStyle(el, "::before").borderBlockEndStyle,
             ),
@@ -54,7 +54,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         );
         assert.equal(
           await leaf
-            .locator(":scope > .meridian-tree-row")
+            .locator(":scope > .aoife-tree-row")
             .evaluate(
               (el) => getComputedStyle(el, "::before").borderInlineStartStyle,
             ),
@@ -66,7 +66,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         await tree.evaluate((el) => (el.dataset.treeLines = "false"));
         assert.equal(
           await leaf
-            .locator(":scope > .meridian-tree-row")
+            .locator(":scope > .aoife-tree-row")
             .evaluate(
               (el) => getComputedStyle(el, "::before").borderInlineStartWidth,
             ),
@@ -84,7 +84,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           reducedMotion: motion,
         });
         await page.goto(`${server.url}/test/data.html`);
-        await page.waitForFunction(() => window.meridianReady);
+        await page.waitForFunction(() => window.aoifeReady);
         const folder = page.locator('[data-tree-id="files-src"]');
         await folder.scrollIntoViewIfNeeded();
         const result = await folder.evaluate(async (item) => {

@@ -25,7 +25,7 @@ test("the coverage ledger accounts for all 97 core entries without duplicate rou
       routes.push(name);
       await access(new URL(`../${source}`, import.meta.url));
       if (status === "Base") {
-        const module = coverage.match(/`(meridian_ui\/[a-z_]+)`/)[1];
+        const module = coverage.match(/`(aoife\/[a-z_]+)`/)[1];
         await access(new URL(`../src/${module}.gleam`, import.meta.url));
       }
     }
@@ -42,7 +42,7 @@ test("advanced widgets and additional controls have their own modules and exampl
     .split("## Utilities\n")[0];
   const products = [
     ...advanced.matchAll(
-      /^\|\s+\[[^\]]+\]\([^)]+\)\s+\|\s+Base\s+\|\s+`(meridian_ui\/[a-z_]+)`/gm,
+      /^\|\s+\[[^\]]+\]\([^)]+\)\s+\|\s+Base\s+\|\s+`(aoife\/[a-z_]+)`/gm,
     ),
   ];
   assert.equal(products.length, 4);

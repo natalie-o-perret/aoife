@@ -1,4 +1,4 @@
-import { observeTheme, type Appearance, type Theme } from "@meridian-ui/core";
+import { observeTheme, type Appearance, type Theme } from "@aoife/core";
 import {
   defineComponent,
   h,
@@ -31,7 +31,7 @@ export const Root = defineComponent<RootProps>(
       h(
         "div",
         mergeProps(attrs, {
-          class: "meridian-ui",
+          class: "aoife",
           "data-theme":
             props.theme === "system" ? system.value : (props.theme ?? "light"),
           "data-style": props.appearance ?? "rounded",
@@ -39,5 +39,5 @@ export const Root = defineComponent<RootProps>(
         slots.default?.(),
       );
   },
-  { name: "MeridianRoot", inheritAttrs: false, props: ["theme", "appearance"] },
+  { name: "AoifeRoot", inheritAttrs: false, props: ["theme", "appearance"] },
 );

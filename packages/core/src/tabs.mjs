@@ -1,4 +1,4 @@
-import { keyDestination } from "../../../src/meridian_ui/widgets_ffi.mjs";
+import { keyDestination } from "../../../src/aoife/widgets_ffi.mjs";
 
 export const tabId = (id, value) => `${id}-tab-${encodeURIComponent(value)}`;
 export const panelId = (id, value) =>

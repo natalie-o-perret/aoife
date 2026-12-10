@@ -23,8 +23,8 @@ export async function polishChecks(page, open) {
   );
 
   frame = await open("organizationchart");
-  const chart = frame.locator(".meridian-org-chart");
-  for (const node of await chart.locator(".meridian-org-node").all()) {
+  const chart = frame.locator(".aoife-org-chart");
+  for (const node of await chart.locator(".aoife-org-node").all()) {
     await node.evaluate((node) =>
       node.scrollIntoView({
         block: "nearest",
@@ -149,27 +149,27 @@ export async function polishChecks(page, open) {
   await reveal.evaluate((card) => {
     window.revealAnimations = [];
     window.revealObserver = new MutationObserver(() => {
-      if (card.dataset.meridianEntered === "true")
+      if (card.dataset.aoifeEntered === "true")
         window.revealAnimations.push(card.getAnimations().length);
     });
     window.revealObserver.observe(card, {
       attributes: true,
-      attributeFilter: ["data-meridian-entered"],
+      attributeFilter: ["data-aoife-entered"],
     });
   });
   await viewport.evaluate((node) => {
     node.scrollTop = node.scrollHeight;
   });
-  await expect(reveal).toHaveAttribute("data-meridian-entered", "true");
+  await expect(reveal).toHaveAttribute("data-aoife-entered", "true");
   await expect(reveal).toHaveCSS("opacity", "1");
   await viewport.evaluate((node) => {
     node.scrollTop = 0;
   });
-  await expect(reveal).not.toHaveAttribute("data-meridian-entered");
+  await expect(reveal).not.toHaveAttribute("data-aoife-entered");
   await frame
     .getByRole("button", { name: "Replay animation", exact: true })
     .click();
-  await expect(reveal).toHaveAttribute("data-meridian-entered", "true");
+  await expect(reveal).toHaveAttribute("data-aoife-entered", "true");
   const reveals = await frame.evaluate(() => {
     window.revealObserver.disconnect();
     return window.revealAnimations;
@@ -209,7 +209,7 @@ export async function polishChecks(page, open) {
   );
   await infrastructureIcons(page, frame);
   frame = await open("dock");
-  await expect(frame.locator(".meridian-dock svg")).toHaveCount(3);
+  await expect(frame.locator(".aoife-dock svg")).toHaveCount(3);
 
   const theme = page.locator("#theme");
   const original = await theme.getAttribute("data-preference");

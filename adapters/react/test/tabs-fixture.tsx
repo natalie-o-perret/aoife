@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Tabs } from "@meridian-ui/react";
+import { Tabs } from "@aoife/react";
 import { capture, record } from "./dom-refs.js";
 
 const items = [

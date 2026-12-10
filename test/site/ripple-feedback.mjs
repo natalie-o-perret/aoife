@@ -8,9 +8,9 @@ async function observe(host) {
       const added = records.flatMap((record) => [...record.addedNodes]);
       const effect = added
         .map((node) =>
-          node.matches?.(".meridian-ripple-effect")
+          node.matches?.(".aoife-ripple-effect")
             ? node
-            : node.querySelector?.(".meridian-ripple-effect"),
+            : node.querySelector?.(".aoife-ripple-effect"),
         )
         .find(Boolean);
       if (!effect) return;
@@ -20,7 +20,7 @@ async function observe(host) {
       host.rippleProbe = {
         animated: effect
           .getAnimations()
-          .some((animation) => animation.animationName === "meridian-ripple"),
+          .some((animation) => animation.animationName === "aoife-ripple"),
         clipped: getComputedStyle(clip).overflow === "hidden",
         originInside:
           x >= -1 &&

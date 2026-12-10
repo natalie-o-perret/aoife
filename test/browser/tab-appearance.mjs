@@ -18,14 +18,14 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           viewport: { width, height: 900 },
         });
         await page.goto(`${server.url}/test/keyboard.html`);
-        await page.locator(".meridian-tabs").first().waitFor();
+        await page.locator(".aoife-tabs").first().waitFor();
         for (const direction of ["ltr", "rtl"]) {
           await page.evaluate(
             (dir) => (document.documentElement.dir = dir),
             direction,
           );
           const positions = await page
-            .locator('.meridian-tabs[data-orientation="horizontal"]')
+            .locator('.aoife-tabs[data-orientation="horizontal"]')
             .evaluateAll((tabs) =>
               tabs.map((tabs) => {
                 const list = tabs.querySelector('[role="tablist"]'),
@@ -46,7 +46,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
             );
           const list = page
             .locator(
-              '.meridian-tabs[data-orientation="horizontal"] [role="tablist"]',
+              '.aoife-tabs[data-orientation="horizontal"] [role="tablist"]',
             )
             .first();
           await list.getByRole("tab").first().press("End");

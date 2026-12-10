@@ -24,9 +24,9 @@ for (const directory of root.workspaces) {
     version,
     `${pkg.name}: update the lockfile`,
   );
-  if (pkg.name !== "@meridian-ui/core")
+  if (pkg.name !== "@aoife/core")
     assert.equal(
-      pkg.dependencies["@meridian-ui/core"],
+      pkg.dependencies["@aoife/core"],
       version,
       `${pkg.name}: pin matching Core assets`,
     );

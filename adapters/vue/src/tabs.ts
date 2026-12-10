@@ -1,10 +1,4 @@
-import {
-  focusTab,
-  nextTab,
-  panelId,
-  selectedTab,
-  tabId,
-} from "@meridian-ui/core";
+import { focusTab, nextTab, panelId, selectedTab, tabId } from "@aoife/core";
 import { defineComponent, h, mergeProps, ref } from "vue";
 import { Button } from "./button.js";
 import { tabPanels } from "./tab-panels.js";
@@ -46,14 +40,14 @@ export const Tabs = defineComponent<
         mergeProps(attrs, {
           ref: root,
           id: props.id,
-          class: "meridian-tabs",
+          class: "aoife-tabs",
           "data-orientation": props.orientation ?? "horizontal",
         }),
         [
           h(
             "div",
             {
-              class: "meridian-tab-list",
+              class: "aoife-tab-list",
               role: "tablist",
               "aria-label": props.label,
               "aria-orientation": props.orientation ?? "horizontal",
@@ -65,7 +59,7 @@ export const Tabs = defineComponent<
                 {
                   key: item.value,
                   id: tabId(props.id, item.value),
-                  class: "meridian-tab",
+                  class: "aoife-tab",
                   role: "tab",
                   "aria-controls": panelId(props.id, item.value),
                   "aria-selected": item.value === selected,
@@ -84,7 +78,7 @@ export const Tabs = defineComponent<
     };
   },
   {
-    name: "MeridianTabs",
+    name: "AoifeTabs",
     inheritAttrs: false,
     props: ["id", "label", "value", "items", "orientation"],
     emits: { "update:value": (_value: string) => true },

@@ -16,10 +16,10 @@ export async function treeAppearance(page, open) {
     const table = id === "treetable";
     const tree = frame.locator(
       table
-        ? ".meridian-table-scroll"
+        ? ".aoife-table-scroll"
         : id === "treeselect"
-          ? ".meridian-tree-select"
-          : ".meridian-tree",
+          ? ".aoife-tree-select"
+          : ".aoife-tree",
     );
     const toggle = frame
       .locator(table ? "[data-tree-table-toggle]" : "[data-tree-expand]")
@@ -37,7 +37,7 @@ export async function treeAppearance(page, open) {
             .filter(
               (animation) =>
                 !("transitionProperty" in animation) &&
-                animation.animationName !== "meridian-ripple",
+                animation.animationName !== "aoife-ripple",
             ).length,
         );
       });
@@ -68,7 +68,7 @@ export async function treeAppearance(page, open) {
     await properties
       .getByLabel("Accent-coloured toggles", { exact: true })
       .check();
-    const decoration = table ? toggle.locator(".meridian-tree-toggle") : toggle;
+    const decoration = table ? toggle.locator(".aoife-tree-toggle") : toggle;
     await properties.getByLabel("Show +/- toggles", { exact: true }).uncheck();
     await expect(decoration).toBeHidden();
     await properties.getByLabel("Show +/- toggles", { exact: true }).check();
@@ -76,7 +76,7 @@ export async function treeAppearance(page, open) {
     if (id === "filetree") {
       const state = await expanded.getAttribute("aria-expanded");
       const label = expanded.locator(
-        ":scope > .meridian-tree-row [data-tree-select]",
+        ":scope > .aoife-tree-row [data-tree-select]",
       );
       const activation = properties.getByRole("combobox", {
         name: "Expand folders on",
@@ -144,7 +144,7 @@ export async function treeAppearance(page, open) {
               .filter(
                 (animation) =>
                   !("transitionProperty" in animation) &&
-                  animation.animationName !== "meridian-ripple",
+                  animation.animationName !== "aoife-ripple",
               ).length,
         ),
       )
@@ -160,7 +160,7 @@ export async function treeAppearance(page, open) {
               .filter(
                 (animation) =>
                   !("transitionProperty" in animation) &&
-                  animation.animationName !== "meridian-ripple",
+                  animation.animationName !== "aoife-ripple",
               ).length,
         ),
       )
@@ -191,7 +191,7 @@ export async function treeAppearance(page, open) {
             .filter(
               (animation) =>
                 !("transitionProperty" in animation) &&
-                animation.animationName !== "meridian-ripple",
+                animation.animationName !== "aoife-ripple",
             ).length,
       ),
       0,
@@ -212,7 +212,7 @@ export async function treeAppearance(page, open) {
               .filter(
                 (animation) =>
                   !("transitionProperty" in animation) &&
-                  animation.animationName !== "meridian-ripple",
+                  animation.animationName !== "aoife-ripple",
               ).length,
         ),
       )
@@ -234,7 +234,7 @@ export async function treeAppearance(page, open) {
         await toggle.evaluate((node) => {
           const bounds = node.getBoundingClientRect();
           const scroll = node
-            .closest(".meridian-table-scroll")
+            .closest(".aoife-table-scroll")
             .getBoundingClientRect();
           return bounds.left >= scroll.left && bounds.right <= scroll.right;
         }),

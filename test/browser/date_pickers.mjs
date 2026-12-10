@@ -5,7 +5,7 @@ import { dateRanges } from "./date_ranges.mjs";
 export async function datePickers(page, scenario) {
   const form = page.locator("#primary-form");
   const date = form.getByLabel("Appointment date", { exact: true });
-  const popup = page.locator("#forms-demo .meridian-picker-popup");
+  const popup = page.locator("#forms-demo .aoife-picker-popup");
   const forward = scenario.direction === "rtl" ? "ArrowLeft" : "ArrowRight";
   await date.evaluate((input) => {
     window.pickerInput = input;
@@ -38,9 +38,7 @@ export async function datePickers(page, scenario) {
   await expect(date).toHaveValue("2024-02-29");
   await expect(popup).toBeVisible();
   await popup.getByRole("button", { name: "Next month", exact: true }).click();
-  await expect(popup.locator(".meridian-picker-title")).toHaveText(
-    "March 2024",
-  );
+  await expect(popup.locator(".aoife-picker-title")).toHaveText("March 2024");
   await popup
     .getByRole("button", { name: "Previous month", exact: true })
     .click();
@@ -54,12 +52,12 @@ export async function datePickers(page, scenario) {
   await expect(date).toBeFocused();
 
   await date.click();
-  await popup.locator(".meridian-picker-title").click();
-  await popup.locator(".meridian-picker-title").click();
-  await expect(popup.locator(".meridian-picker-title")).toHaveText("2020-2029");
+  await popup.locator(".aoife-picker-title").click();
+  await popup.locator(".aoife-picker-title").click();
+  await expect(popup.locator(".aoife-picker-title")).toHaveText("2020-2029");
   await expect(popup.locator('[data-year="2024"]')).toBeFocused();
   await page.keyboard.press("PageUp");
-  await expect(popup.locator(".meridian-picker-title")).toHaveText("2010-2019");
+  await expect(popup.locator(".aoife-picker-title")).toHaveText("2010-2019");
   await expect(date).toHaveValue("2024-02-29");
   await page.keyboard.press("PageDown");
   await popup.locator('[data-year="2024"]').click();
@@ -170,9 +168,9 @@ export async function datePickers(page, scenario) {
     true,
   );
   await date.click();
-  await page.evaluate(() => window.disposeMeridian[0]());
+  await page.evaluate(() => window.disposeAoife[0]());
   await expect(popup).toHaveCount(0);
-  await expect(date).not.toHaveAttribute("data-meridian-picker-ready");
+  await expect(date).not.toHaveAttribute("data-aoife-picker-ready");
   await expect(date).not.toHaveAttribute("aria-controls");
   await date.evaluate((input) => {
     input.min = "2024-02-27";

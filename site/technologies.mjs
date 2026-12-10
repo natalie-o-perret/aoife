@@ -5,7 +5,7 @@ export const technologies = [
   {
     id: "reagent",
     name: "Reagent",
-    host: "reagent/meridian_catalogue/reagent.cljs",
+    host: "reagent/aoife_catalogue/reagent.cljs",
   },
   { id: "vue", name: "Vue", host: "vue.ts" },
   {

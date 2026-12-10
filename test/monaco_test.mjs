@@ -5,7 +5,7 @@ import {
   applyTheme,
   workerKind,
   themeRules,
-} from "../src/meridian_ui/monaco_ffi.mjs";
+} from "../src/aoife/monaco_ffi.mjs";
 
 test("Monaco uses language-service workers only for supported services", () => {
   for (const [language, worker] of [
@@ -19,7 +19,7 @@ test("Monaco uses language-service workers only for supported services", () => {
     assert.equal(workerKind(language), worker);
 });
 
-test("Monaco syntax rules use valid Meridian colours", () => {
+test("Monaco syntax rules use valid Aoife colours", () => {
   const tokens = {
     "--ink": "#2c2535",
     "--accent": "#b41472",
@@ -72,7 +72,7 @@ test("text updates reuse the Monaco theme while palette changes redefine it", ()
   monaco.editor.setTheme("caller-theme");
   applyTheme(monaco, element, false);
   assert.equal(definitions.length, 1);
-  assert.equal(active, "meridian");
+  assert.equal(active, "aoife");
   tokens["--accent"] = "#123456";
   applyTheme(monaco, element, false);
   assert.equal(definitions.length, 2);
@@ -88,7 +88,7 @@ test("text updates reuse the Monaco theme while palette changes redefine it", ()
 
 test("the Monaco bundle uses the pinned sanitizer, not its embedded copy", async () => {
   const source = await readFile(
-    "src/meridian_ui/internal/vendor/monaco/editor.mjs",
+    "src/aoife/internal/vendor/monaco/editor.mjs",
     "utf8",
   );
   assert.match(source, /DOMPurify 3\.5\.1/);

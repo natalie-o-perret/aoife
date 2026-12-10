@@ -1,16 +1,16 @@
+import aoife/button
+import aoife/field
+import aoife/password
+import aoife/radio
+import aoife/slider
+import aoife/toggle_button
+import aoife/toggle_switch
 import gleam/list
 import gleam/string
 import gleeunit/should
 import lustre/attribute as a
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/button
-import meridian_ui/field
-import meridian_ui/password
-import meridian_ui/radio
-import meridian_ui/slider
-import meridian_ui/toggle_button
-import meridian_ui/toggle_switch
 
 pub fn radios_preserve_group_values_and_native_constraints_test() {
   let html =
@@ -132,9 +132,9 @@ pub fn groups_keep_addons_and_buttons_as_semantic_children_test() {
       ]),
     ])
     |> element.to_string
-  html |> string.contains("meridian-fluid") |> should.be_true
-  html |> string.contains("meridian-input-group") |> should.be_true
-  html |> string.contains("meridian-input-addon") |> should.be_true
+  html |> string.contains("aoife-fluid") |> should.be_true
+  html |> string.contains("aoife-input-group") |> should.be_true
+  html |> string.contains("aoife-input-addon") |> should.be_true
   html |> string.contains(">EUR</span>") |> should.be_true
   html |> string.contains("type=\"button\"") |> should.be_true
 }
@@ -164,7 +164,7 @@ pub fn implicit_float_labels_do_not_need_shared_generated_ids_test() {
     field.floating_label("Search <projects>", [], field.input([]))
     |> element.to_string
   html
-  |> string.contains("<label class=\"meridian-float-field\">")
+  |> string.contains("<label class=\"aoife-float-field\">")
   |> should.be_true
   html |> string.contains("Search &lt;projects&gt;") |> should.be_true
   html |> string.contains("for=") |> should.be_false
@@ -178,7 +178,7 @@ pub fn icon_fields_hide_decorations_without_hiding_the_control_test() {
     ],
     fn(control) {
       let html = control |> element.to_string
-      html |> string.contains("meridian-field-icon") |> should.be_true
+      html |> string.contains("aoife-field-icon") |> should.be_true
       html |> string.contains("aria-hidden=\"true\"") |> should.be_true
       html |> string.contains("aria-label=\"Email\"") |> should.be_true
     },

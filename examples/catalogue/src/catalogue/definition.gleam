@@ -39,9 +39,9 @@ pub fn create_with_effect(
     h.div(
       [
         a.id("demo-root"),
-        a.class("meridian-ui demo-root"),
+        a.class("aoife demo-root"),
         event.on(
-          "meridian-properties",
+          "aoife-properties",
           decode.at(["detail"], decode.dict(decode.string, decode.string))
             |> decode.map(on_properties),
         ),

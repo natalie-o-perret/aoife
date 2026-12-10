@@ -1,7 +1,7 @@
 import {
   markup,
   navigation_icon,
-} from "../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue_appearance.mjs";
+} from "../examples/catalogue/build/dev/javascript/aoife_catalogue/catalogue_appearance.mjs";
 
 export function appearanceMenu() {
   document.getElementById("open-navigation").innerHTML = navigation_icon();
@@ -35,7 +35,7 @@ export function appearanceMenu() {
       if (name.textContent !== text) name.textContent = text;
     };
     const showName = (event) => {
-      const label = event.target.closest(".meridian-select-choice");
+      const label = event.target.closest(".aoife-select-choice");
       if (label && name.textContent !== label.textContent)
         name.textContent = label.textContent;
     };
@@ -53,7 +53,7 @@ export function appearanceMenu() {
     button.focus({ preventScroll: true });
     setOpen(popup.dataset.open !== "true");
   });
-  popup.addEventListener("meridian-close", () => setOpen(false));
+  popup.addEventListener("aoife-close", () => setOpen(false));
   return () => {
     if (popup.dataset.open === "true") setOpen(false);
   };

@@ -1,14 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dialRatio } from "../src/meridian_ui/knob_ffi.mjs";
-import {
-  positionOverlay,
-  preserveScroll,
-} from "../src/meridian_ui/overlays_ffi.mjs";
-import {
-  keyDestination,
-  clampPercent,
-} from "../src/meridian_ui/widgets_ffi.mjs";
+import { dialRatio } from "../src/aoife/knob_ffi.mjs";
+import { positionOverlay, preserveScroll } from "../src/aoife/overlays_ffi.mjs";
+import { keyDestination, clampPercent } from "../src/aoife/widgets_ffi.mjs";
 
 test("roving keys wrap, respect orientation/RTL and ignore unrelated keys", () => {
   assert.equal(keyDestination("ArrowRight", 2, 3, "horizontal"), 0);
@@ -168,8 +162,8 @@ test("overlays respect the visible part of scaled frames and visual viewports", 
     }),
   };
   positionOverlay(popup, anchor, view);
-  assert.equal(style["--meridian-overlay-width"], "334px");
-  assert.equal(style["--meridian-overlay-height"], "144px");
+  assert.equal(style["--aoife-overlay-width"], "334px");
+  assert.equal(style["--aoife-overlay-height"], "144px");
   assert.equal(style.top, "124px");
   assert.equal(style.left, "10px");
   popup.dataset = { contextX: "500", contextY: "500" };
@@ -202,8 +196,8 @@ test("CSS zoom keeps popup dimensions and positions in layout coordinates", () =
     innerHeight: 600,
     getComputedStyle: () => ({ direction: "ltr" }),
   });
-  assert.equal(popup.style["--meridian-overlay-width"], "384px");
-  assert.equal(popup.style["--meridian-overlay-height"], "284px");
+  assert.equal(popup.style["--aoife-overlay-width"], "384px");
+  assert.equal(popup.style["--aoife-overlay-height"], "284px");
   assert.equal(popup.style.left, "192px");
   assert.equal(popup.style.top, "46px");
 });

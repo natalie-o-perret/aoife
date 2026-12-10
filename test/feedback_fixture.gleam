@@ -1,3 +1,11 @@
+import aoife/avatar
+import aoife/button
+import aoife/chip
+import aoife/divider
+import aoife/message
+import aoife/progress
+import aoife/skeleton
+import aoife/spinner
 import gleam/dynamic.{type Dynamic}
 import gleam/int
 import gleam/option.{None, Some}
@@ -7,14 +15,6 @@ import lustre/effect.{type Effect}
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/avatar
-import meridian_ui/button
-import meridian_ui/chip
-import meridian_ui/divider
-import meridian_ui/message
-import meridian_ui/progress
-import meridian_ui/skeleton
-import meridian_ui/spinner
 
 pub type Model {
   Model(value: Int, loading: Bool, notice: Bool, selected: Bool, dark: Bool)
@@ -71,14 +71,14 @@ fn view(model: Model) -> Element(Msg) {
     h.main(
       [
         a.id("component-demo"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", case model.dark {
           True -> "dark"
           False -> "light"
         }),
       ],
       [
-        h.h1([], [h.text("Meridian loading and feedback")]),
+        h.h1([], [h.text("Aoife loading and feedback")]),
         h.div([a.class("fixture-row")], [
           button.view([e.on_click(ToggleTheme)], [h.text("Toggle theme")]),
           button.view([e.on_click(Reset)], [h.text("Reset preview")]),
@@ -188,7 +188,7 @@ fn view(model: Model) -> Element(Msg) {
     h.aside(
       [
         a.id("other-instance"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", "dark"),
         a.aria_label("Independent theme"),
       ],

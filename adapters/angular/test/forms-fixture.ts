@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
-import { Button, Input, Select, Textarea } from "@meridian-ui/angular";
+import { Button, Input, Select, Textarea } from "@aoife/angular";
 
 @Component({
   selector: "bound-controls",
@@ -10,19 +10,15 @@ import { Button, Input, Select, Textarea } from "@meridian-ui/angular";
     <form id="bound-form" [formGroup]="form">
       <label
         >Bound name
-        <input meridianInput name="name" formControlName="name" required
+        <input aoifeInput name="name" formControlName="name" required
       /></label>
       <label
         >Bound notes
-        <textarea
-          meridianTextarea
-          name="notes"
-          formControlName="notes"
-        ></textarea>
+        <textarea aoifeTextarea name="notes" formControlName="notes"></textarea>
       </label>
       <label
         >Bound choice
-        <select meridianSelect name="choice" formControlName="choice">
+        <select aoifeSelect name="choice" formControlName="choice">
           <option value="one">One</option>
           <option value="two">Two</option>
         </select></label
@@ -33,14 +29,14 @@ import { Button, Input, Select, Textarea } from "@meridian-ui/angular";
         }}</output
       >
       <button
-        meridianButton
+        aoifeButton
         (click)="
           form.setValue({ name: 'Model', notes: 'Updated', choice: 'one' })
         "
       >
         Set bound model
       </button>
-      <button meridianButton (click)="form.controls.name.disable()">
+      <button aoifeButton (click)="form.controls.name.disable()">
         Disable bound name
       </button>
     </form>

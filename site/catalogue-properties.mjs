@@ -150,7 +150,7 @@ const definitions = {
   ],
   floatlabel: [
     label("Project name"),
-    text("value", "Value", "", "Meridian"),
+    text("value", "Value", "", "Aoife"),
     disabled(),
     ...textConstraints,
   ],
@@ -161,7 +161,7 @@ const definitions = {
   ],
   iftalabel: [
     label("Project reference"),
-    text("value", "Value", "", "Meridian"),
+    text("value", "Value", "", "Aoife"),
     disabled(),
     ...textConstraints,
   ],
@@ -212,7 +212,7 @@ const definitions = {
   ],
   inputtext: [
     label("Your name"),
-    text("value", "Value", "", "Meridian"),
+    text("value", "Value", "", "Aoife"),
     disabled(),
     required(),
     ...textConstraints,
@@ -493,7 +493,7 @@ const definitions = {
       "text",
       "Dialog content",
       "The title and content come from ordinary application state.",
-      "Meridian: 3 team members, 2 active projects, ready for review.",
+      "Aoife: 3 team members, 2 active projects, ready for review.",
     ),
   ],
   popover: [
@@ -515,7 +515,7 @@ const definitions = {
   ],
   breadcrumb: [
     label("Project location"),
-    text("labelText", "Current item", "Meridian", "Your project"),
+    text("labelText", "Current item", "Aoife", "Your project"),
     flag("workspace", "Include workspace link", true),
   ],
   commandmenu: [
@@ -676,7 +676,7 @@ const definitions = {
   ],
   focustrap: [flag("active", "Trap active")],
   inplace: [
-    text("text", "Value", "Project Meridian", "Workspace Meridian"),
+    text("text", "Value", "Project Aoife", "Workspace Aoife"),
     flag("active", "Editing"),
   ],
   metergroup: [
@@ -718,7 +718,7 @@ const definitions = {
   terminal: [
     text("label", "Label", "Example terminal", "Command console"),
     text("draft", "Command draft", "", "status"),
-    text("prompt", "Prompt", "user@meridian:~ $", "❯"),
+    text("prompt", "Prompt", "user@aoife:~ $", "❯"),
     number("height", "History height (px)", 200, 80, 600, 320),
     flag("wrap", "Wrap long lines", true),
     flag("readonly", "Read-only"),
@@ -847,8 +847,8 @@ const definitions = {
     text(
       "value",
       "Code",
-      'const greeting = "Hello, Meridian";\nconsole.log(greeting);\n',
-      '{"project":"Meridian","ready":true}',
+      'const greeting = "Hello, Aoife";\nconsole.log(greeting);\n',
+      '{"project":"Aoife","ready":true}',
     ),
   ],
   codeblock: [
@@ -862,12 +862,12 @@ const definitions = {
     text(
       "source",
       "Source",
-      'import gleam/io\n\n// A small, typed greeting\npub fn main() {\n  let name = "Meridian"\n  io.println("Hello, " <> name)\n}\n',
+      'import gleam/io\n\n// A small, typed greeting\npub fn main() {\n  let name = "Aoife"\n  io.println("Hello, " <> name)\n}\n',
       "pub fn answer() { 42 }",
     ),
   ],
   icons: [
-    choice("pack", "Icon pack", "meridian", ["meridian", "tabler", "emoji"]),
+    choice("pack", "Icon pack", "aoife", ["aoife", "tabler", "emoji"]),
     choice("style", "Icon treatment", "auto", [
       "auto",
       "outline",
@@ -921,7 +921,7 @@ export function propertiesFor(id) {
             ? {
                 label: "JSON configuration",
                 source:
-                  '{\n  "project": "Meridian",\n  "enabled": true,\n  "count": 3\n}',
+                  '{\n  "project": "Aoife",\n  "enabled": true,\n  "count": 3\n}',
               }
             : {}),
           ...(id === "button" && property.name === "iconPosition"

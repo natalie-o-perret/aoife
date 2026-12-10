@@ -6,31 +6,31 @@ APIs. State, authorisation, persistence and networking remain caller-owned.
 
 ## Components
 
-| Module                      | Exports                                                          |
-| --------------------------- | ---------------------------------------------------------------- |
-| `meridian_ui/button`        | `view`, `primary`, `text`, `icon`                                |
-| `meridian_ui/card`          | `section`, `article`                                             |
-| `meridian_ui/badge`         | `view` with `Success`, `Warning`, `Danger`, `Accent`             |
-| `meridian_ui/field`         | Native fields, labels, icons, addons, groups and fluid layouts   |
-| `meridian_ui/checkbox`      | `view` with an accessible label and optional hint text           |
-| `meridian_ui/tooltip`       | `hint` attribute, activated by `meridian_ui.mount`               |
-| `meridian_ui/theme`         | Light/Dark/System cycle, OS preference and keyed persistence     |
-| `meridian_ui/shell`         | Responsive shell, menu/close buttons and scoped focus helpers    |
-| `meridian_ui/skeleton`      | Decorative loading placeholders and circles                      |
-| `meridian_ui/spinner`       | Labelled determinate and indeterminate progress rings            |
-| `meridian_ui/progress`      | Native percentage bars and unknown-duration loading bars         |
-| `meridian_ui/message`       | Status messages, tones and controlled dismissal                  |
-| `meridian_ui/avatar`        | Named initials, images, custom content and groups                |
-| `meridian_ui/chip`          | Content chips with optional labelled removal                     |
-| `meridian_ui/divider`       | Native, vertical and labelled separators                         |
-| `meridian_ui/radio`         | Labelled native radio inputs                                     |
-| `meridian_ui/toggle_switch` | Native checkbox with switch semantics                            |
-| `meridian_ui/toggle_button` | Native button with controlled pressed state                      |
-| `meridian_ui/slider`        | Native scalar range input                                        |
-| `meridian_ui/password`      | Labelled masked field and controlled reveal                      |
-| `meridian_ui/panel`         | Headed panels, independent actions and controlled collapse       |
-| `meridian_ui/fieldset`      | Native grouping, legends, disabled state and controlled collapse |
-| `meridian_ui/scroll_area`   | Labelled, keyboard-focusable native scrolling                    |
+| Module                | Exports                                                          |
+| --------------------- | ---------------------------------------------------------------- |
+| `aoife/button`        | `view`, `primary`, `text`, `icon`                                |
+| `aoife/card`          | `section`, `article`                                             |
+| `aoife/badge`         | `view` with `Success`, `Warning`, `Danger`, `Accent`             |
+| `aoife/field`         | Native fields, labels, icons, addons, groups and fluid layouts   |
+| `aoife/checkbox`      | `view` with an accessible label and optional hint text           |
+| `aoife/tooltip`       | `hint` attribute, activated by `aoife.mount`                     |
+| `aoife/theme`         | Light/Dark/System cycle, OS preference and keyed persistence     |
+| `aoife/shell`         | Responsive shell, menu/close buttons and scoped focus helpers    |
+| `aoife/skeleton`      | Decorative loading placeholders and circles                      |
+| `aoife/spinner`       | Labelled determinate and indeterminate progress rings            |
+| `aoife/progress`      | Native percentage bars and unknown-duration loading bars         |
+| `aoife/message`       | Status messages, tones and controlled dismissal                  |
+| `aoife/avatar`        | Named initials, images, custom content and groups                |
+| `aoife/chip`          | Content chips with optional labelled removal                     |
+| `aoife/divider`       | Native, vertical and labelled separators                         |
+| `aoife/radio`         | Labelled native radio inputs                                     |
+| `aoife/toggle_switch` | Native checkbox with switch semantics                            |
+| `aoife/toggle_button` | Native button with controlled pressed state                      |
+| `aoife/slider`        | Native scalar range input                                        |
+| `aoife/password`      | Labelled masked field and controlled reveal                      |
+| `aoife/panel`         | Headed panels, independent actions and controlled collapse       |
+| `aoife/fieldset`      | Native grouping, legends, disabled state and controlled collapse |
+| `aoife/scroll_area`   | Labelled, keyboard-focusable native scrolling                    |
 
 The [coverage ledger](../COMPONENTS.md) lists the complete catalogue. Additional
 families live in their own modules:
@@ -82,8 +82,8 @@ containing region busy and replace them when data arrives:
 import gleam/option.{None}
 import lustre/attribute as a
 import lustre/element/html as h
-import meridian_ui/skeleton
-import meridian_ui/spinner
+import aoife/skeleton
+import aoife/spinner
 
 pub fn loading() {
   h.section([a.aria_label("Projects"), a.aria_busy(True)], [
@@ -206,20 +206,20 @@ visible manual-copy instructions instead.
 Gutter buttons fold individual bodies. Folding ignores braces in comments and
 strings. Source text is retained when folded.
 
-`icon.view(icon.Home, attrs)` renders one of Meridian's 200 SVG icons.
+`icon.view(icon.Home, attrs)` renders one of Aoife's 200 SVG icons.
 Icons inherit the surrounding colour and are decorative by default. Label their
 button or link. `icon.all()`, `icon.name()` and `icon.category()` power the gallery.
 `icon.view_with` offers Auto, Outline, Soft and Duotone treatments. Auto follows the
-root's component style. The GitHub mark is official GitHub artwork, not Meridian's.
+root's component style. The GitHub mark is official GitHub artwork, not Aoife's.
 Brand marks retain their official shape and fill.
 Infrastructure icons cover cloud, compute, storage, networking, containers and
 operations, plus security and development tools. Use `icon.S3` for S3-compatible
 object storage, `icon.LoadBalancer`, `icon.Kubernetes` or `icon.Cpu` in the same way.
-These infrastructure glyphs are Meridian illustrations, not official service logos.
+These infrastructure glyphs are Aoife illustrations, not official service logos.
 Icon data lives in `priv/icons/`, grouped by domain. Run `npm run build:icons` after
 editing it. The generated flat `Icon` API and existing glyph order stay stable.
 
-For anything else, `meridian_ui/icon_pack` adds about 6,900 Tabler line icons and
+For anything else, `aoife/icon_pack` adds about 6,900 Tabler line icons and
 3,100 colour Fluent emoji by name: `icon_pack.view(icon_pack.Tabler, "rocket", [])`
 or `icon_pack.labelled(icon_pack.Emoji, "cat", "Cat", [])`. Link
 `icon-packs/tabler.css` or `icon-packs/emoji.css` from `priv/` beside the main
@@ -273,7 +273,7 @@ existing all-day, editability and recurrence settings. Calendar fetching belongs
 to the caller.
 
 `terminal.view_with` adds a custom inline prompt and read-only mode. Set
-`--meridian-terminal-height` and `--meridian-terminal-wrap` through ordinary styles.
+`--aoife-terminal-height` and `--aoife-terminal-wrap` through ordinary styles.
 The terminal sends actions to your application. It never executes a shell.
 
 `toast.view_with` supports inline and viewport placements, tones and optional

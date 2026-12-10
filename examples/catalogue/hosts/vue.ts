@@ -1,9 +1,9 @@
 import { createApp, h, shallowRef } from "vue";
-import { runEffect } from "@meridian-ui/core/view";
-import { View } from "@meridian-ui/vue";
+import { runEffect } from "@aoife/core/view";
+import { View } from "@aoife/vue";
 import type { Example } from "./example";
 
-// Vue owns the model. Meridian owns the DOM inside <MeridianView>.
+// Vue owns the model. Aoife owns the DOM inside <AoifeView>.
 export function start(host: HTMLElement, example: Example) {
   const app = createApp({
     setup() {

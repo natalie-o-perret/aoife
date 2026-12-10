@@ -29,7 +29,7 @@ async function checkCalendar(page) {
 }
 
 export async function pro(page, scenario) {
-  await page.waitForFunction(() => window.meridianReady);
+  await page.waitForFunction(() => window.aoifeReady);
   const chart = page.locator("#requests-chart");
   await expect(chart.locator("svg")).toBeVisible();
   await page.getByRole("button", { name: "Change chart", exact: true }).click();
@@ -93,7 +93,7 @@ export async function pro(page, scenario) {
   await expect(page.locator("#selected-event")).toHaveText("Selected: review");
   await page.evaluate(async () => {
     const { Calendar } =
-      await import("/build/dev/javascript/meridian_ui/meridian_ui/internal/vendor/calendar.mjs");
+      await import("/build/dev/javascript/aoife/aoife/internal/vendor/calendar.mjs");
     const add = Calendar.prototype.addEventSource;
     Calendar.prototype.addEventSource = function (...args) {
       const result = add.apply(this, args);
@@ -290,11 +290,11 @@ export async function pro(page, scenario) {
   await expect(editor.locator("table")).toHaveCount(1);
   const lifecycle = await page.evaluate(async () => {
     const { mount: chart } =
-      await import("/build/dev/javascript/meridian_ui/meridian_ui/charts_ffi.mjs");
+      await import("/build/dev/javascript/aoife/aoife/charts_ffi.mjs");
     const { mount: calendar } =
-      await import("/build/dev/javascript/meridian_ui/meridian_ui/scheduler_ffi.mjs");
+      await import("/build/dev/javascript/aoife/aoife/scheduler_ffi.mjs");
     const { mount: editor } =
-      await import("/build/dev/javascript/meridian_ui/meridian_ui/editor_ffi.mjs");
+      await import("/build/dev/javascript/aoife/aoife/editor_ffi.mjs");
     for (const dispose of window.disposeEngines) {
       dispose();
       dispose();
@@ -302,7 +302,7 @@ export async function pro(page, scenario) {
     const disposed = [
       document.querySelectorAll("#requests-chart svg").length,
       document.querySelectorAll("#calendar .fc-view").length,
-      document.querySelectorAll("#notes .meridian-rich-text").length,
+      document.querySelectorAll("#notes .aoife-rich-text").length,
     ];
     window.disposeEngines = [
       chart("requests-chart"),
@@ -314,6 +314,6 @@ export async function pro(page, scenario) {
   assert.deepEqual(lifecycle, [0, 0, 0]);
   await expect(chart.locator("svg")).toHaveCount(1);
   await expect(calendar.locator(".fc-view")).toHaveCount(1);
-  await expect(page.locator("#notes .meridian-rich-text")).toHaveCount(1);
+  await expect(page.locator("#notes .aoife-rich-text")).toHaveCount(1);
   await expect(page.locator("#notes table")).toHaveCount(1);
 }

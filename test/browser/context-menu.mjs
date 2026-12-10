@@ -17,7 +17,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         console.error(`${name}: ${error.message}`),
       );
       await page.goto(`${server.url}/test/data.html`);
-      await page.waitForFunction(() => window.meridianReady);
+      await page.waitForFunction(() => window.aoifeReady);
       const target = page.getByRole("button", {
         name: "Context target",
         exact: true,

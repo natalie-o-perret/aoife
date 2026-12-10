@@ -100,7 +100,7 @@ try {
             await suite.check(page, scenario);
             if (scenario.forcedColors) {
               const colours = await page
-                .locator(".meridian-ui.fixture")
+                .locator(".aoife.fixture")
                 .evaluateAll((roots) =>
                   roots.map((root) => {
                     const style = getComputedStyle(root);

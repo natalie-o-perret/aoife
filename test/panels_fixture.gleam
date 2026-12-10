@@ -1,3 +1,8 @@
+import aoife/button
+import aoife/field
+import aoife/fieldset
+import aoife/panel
+import aoife/scroll_area
 import gleam/int
 import gleam/list
 import lustre
@@ -5,11 +10,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/button
-import meridian_ui/field
-import meridian_ui/fieldset
-import meridian_ui/panel
-import meridian_ui/scroll_area
 
 pub type State {
   State(
@@ -77,14 +77,14 @@ fn view(model: Model) -> Element(Msg) {
     h.main(
       [
         a.id("panels-demo"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", case model.dark {
           True -> "dark"
           False -> "light"
         }),
       ],
       [
-        h.h1([], [h.text("Meridian panels and scrolling")]),
+        h.h1([], [h.text("Aoife panels and scrolling")]),
         button.view([e.on_click(ToggleTheme)], [h.text("Toggle theme")]),
         form("primary", model.primary) |> element.map(Primary),
       ],
@@ -92,7 +92,7 @@ fn view(model: Model) -> Element(Msg) {
     h.aside(
       [
         a.id("other-instance"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", "dark"),
         a.aria_label("Independent panels"),
       ],

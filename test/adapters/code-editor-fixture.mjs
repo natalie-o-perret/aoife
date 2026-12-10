@@ -6,13 +6,13 @@ import {
 } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { CodeEditor as AngularEditor } from "@meridian-ui/angular";
+import { CodeEditor as AngularEditor } from "@aoife/angular";
 import { createElement, StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { CodeEditor as ReactEditor } from "@meridian-ui/react";
+import { CodeEditor as ReactEditor } from "@aoife/react";
 import { createApp, h, shallowRef } from "vue";
-import { CodeEditor as VueEditor } from "@meridian-ui/vue";
-import { mountCodeEditor } from "@meridian-ui/core/code-editor";
+import { CodeEditor as VueEditor } from "@aoife/vue";
+import { mountCodeEditor } from "@aoife/core/code-editor";
 
 const initial = "const count = 1;";
 const common = { language: "typescript", label: "Project code" };
@@ -37,7 +37,7 @@ const AngularFixture = Component({
   standalone: true,
   imports: [AngularEditor, ReactiveFormsModule],
   template:
-    '<meridian-code-editor [formControl]="code" label="Project code" language="typescript" [readOnly]="readOnly()" />',
+    '<aoife-code-editor [formControl]="code" label="Project code" language="typescript" [readOnly]="readOnly()" />',
 })(
   class {
     code = new FormControl(initial, { nonNullable: true });

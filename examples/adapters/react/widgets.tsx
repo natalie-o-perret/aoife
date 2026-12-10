@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Dialog, Tabs } from "@meridian-ui/react";
+import { Button, Dialog, Tabs } from "@aoife/react";
 
 const items = [
   { value: "first", label: "First", panel: <p>First panel</p> },

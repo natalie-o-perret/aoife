@@ -1,5 +1,5 @@
 import { forwardRef, type ComponentPropsWithoutRef } from "react";
-import { classes } from "@meridian-ui/core";
+import { classes } from "@aoife/core";
 
 export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
   variant?: "default" | "primary" | "text" | "icon";

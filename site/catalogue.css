@@ -64,7 +64,7 @@ body.docs {
   justify-content: center;
   padding: 10px;
 }
-.docs-github .meridian-icon {
+.docs-github .aoife-icon {
   inline-size: 20px;
   block-size: 20px;
 }
@@ -123,7 +123,7 @@ body.docs {
   align-items: center;
   gap: 8px;
 }
-.docs-icon-option .meridian-icon {
+.docs-icon-option .aoife-icon {
   inline-size: 18px;
   block-size: 18px;
 }
@@ -132,7 +132,7 @@ body.docs {
   padding: 8px 12px;
   border-radius: var(--radius-small, 6px);
 }
-.docs-nav-heading .meridian-disclosure-icon {
+.docs-nav-heading .aoife-disclosure-icon {
   inline-size: 14px;
   block-size: 14px;
 }
@@ -197,7 +197,7 @@ body.docs {
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.docs-setup pre:not(.meridian-code-block) {
+.docs-setup pre:not(.aoife-code-block) {
   max-inline-size: 100%;
   overflow: auto;
   margin: 0;
@@ -289,27 +289,27 @@ body.docs {
   padding: 12px 12px 0;
   font-size: 12px;
 }
-.docs-source > .meridian-panel-content {
+.docs-source > .aoife-panel-content {
   padding: 0;
 }
-.docs-source > .meridian-panel-header {
+.docs-source > .aoife-panel-header {
   padding: 8px 12px;
 }
-.docs-source .meridian-panel-heading {
+.docs-source .aoife-panel-heading {
   flex-basis: auto;
   font-size: 14px;
 }
-.docs-source .meridian-tabs {
+.docs-source .aoife-tabs {
   margin: 12px;
   border: 0;
   border-radius: 0;
   box-shadow: none;
 }
-.docs-source .meridian-tab-list {
+.docs-source .aoife-tab-list {
   border-radius: 0;
   background: transparent;
 }
-.docs-source .meridian-tab-panel {
+.docs-source .aoife-tab-panel {
   padding: 16px 0 0;
 }
 .docs-tools .theme-toggle {
@@ -325,12 +325,12 @@ body.docs {
   margin-block-end: 20px;
   overflow: hidden;
 }
-.docs-properties > .meridian-panel-header,
-.docs-api > .meridian-panel-header {
+.docs-properties > .aoife-panel-header,
+.docs-api > .aoife-panel-header {
   padding: 8px 12px;
 }
-.docs-properties .meridian-panel-heading,
-.docs-api > .meridian-panel-header .meridian-panel-heading {
+.docs-properties .aoife-panel-heading,
+.docs-api > .aoife-panel-header .aoife-panel-heading {
   font-size: 14px;
 }
 .docs-example .docs-toggle,
@@ -396,11 +396,11 @@ body.docs {
 .docs-api-table td:nth-child(2) {
   font-family: ui-monospace, monospace;
 }
-.docs-api-function .meridian-panel-heading {
+.docs-api-function .aoife-panel-heading {
   font-size: 13px;
   font-family: ui-monospace, monospace;
 }
-.docs-api-function > .meridian-panel-content {
+.docs-api-function > .aoife-panel-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
@@ -533,22 +533,22 @@ body.docs {
     margin-block-end: 20px;
   }
   .docs-section-bar,
-  .docs-source > .meridian-panel-header {
+  .docs-source > .aoife-panel-header {
     min-block-size: 0;
     padding: 8px 12px;
   }
-  .docs-source .meridian-tabs {
+  .docs-source .aoife-tabs {
     margin: 12px;
   }
-  .docs-source .meridian-tab {
+  .docs-source .aoife-tab {
     padding: 8px 10px;
     font-size: 12px;
   }
   .docs-source-note {
     padding: 12px 12px 0;
   }
-  .docs-properties > .meridian-panel-header,
-  .docs-api > .meridian-panel-header,
+  .docs-properties > .aoife-panel-header,
+  .docs-api > .aoife-panel-header,
   .docs-properties-content,
   .docs-api-content {
     padding: 8px 12px;

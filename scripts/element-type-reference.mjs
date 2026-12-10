@@ -47,7 +47,7 @@ export function reference(type, current) {
   if (type.module === "gleam" && type.name === "Result")
     return `Data.Result${args}`;
   if (type.module === "gleam/dynamic") return "unknown";
-  if (type.module.startsWith("meridian_ui/")) {
+  if (type.module.startsWith("aoife/")) {
     if (type.module === current) return `${type.name}${args}`;
     const path = relative(dirname(current), type.module);
     return `import(${JSON.stringify(path.startsWith(".") ? `${path}.js` : `./${path}.js`)}).${type.name}${args}`;

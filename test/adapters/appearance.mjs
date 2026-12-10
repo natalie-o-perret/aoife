@@ -4,14 +4,14 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 
 export async function appearance(page, theme) {
-  const root = page.locator(".meridian-ui").first();
+  const root = page.locator(".aoife").first();
   assert.equal(await root.getAttribute("data-theme"), "light");
   if (theme === "dark") {
     await page
       .getByRole("button", { name: "Toggle theme", exact: true })
       .click();
     await page.waitForFunction(
-      () => document.querySelector(".meridian-ui").dataset.theme === "dark",
+      () => document.querySelector(".aoife").dataset.theme === "dark",
     );
   }
   const colour = await root.evaluate((node) =>
@@ -20,7 +20,7 @@ export async function appearance(page, theme) {
   assert.equal(colour, theme === "dark" ? "#0d0e10" : "#f6f4f8");
   assert.ok(await page.locator(".badge").first().isVisible());
   assert.equal(
-    await page.locator(".meridian-message").first().getAttribute("role"),
+    await page.locator(".aoife-message").first().getAttribute("role"),
     "status",
   );
   const overflow = await page.evaluate(

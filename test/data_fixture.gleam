@@ -1,3 +1,29 @@
+import aoife/breadcrumb
+import aoife/button
+import aoife/command_menu
+import aoife/context_menu
+import aoife/data_view
+import aoife/dock
+import aoife/field
+import aoife/file_tree
+import aoife/hierarchy.{Node}
+import aoife/mega_menu
+import aoife/menu
+import aoife/menubar
+import aoife/order_list
+import aoife/org_chart
+import aoife/pick_list
+import aoife/selection
+import aoife/sidebar
+import aoife/speed_dial
+import aoife/split_button
+import aoife/table
+import aoife/tiered_menu
+import aoife/tree
+import aoife/tree_select
+import aoife/tree_table
+import aoife/url
+import aoife/virtual_scroller
 import gleam/int
 import gleam/list
 import gleam/option.{None, Some}
@@ -7,32 +33,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/breadcrumb
-import meridian_ui/button
-import meridian_ui/command_menu
-import meridian_ui/context_menu
-import meridian_ui/data_view
-import meridian_ui/dock
-import meridian_ui/field
-import meridian_ui/file_tree
-import meridian_ui/hierarchy.{Node}
-import meridian_ui/mega_menu
-import meridian_ui/menu
-import meridian_ui/menubar
-import meridian_ui/order_list
-import meridian_ui/org_chart
-import meridian_ui/pick_list
-import meridian_ui/selection
-import meridian_ui/sidebar
-import meridian_ui/speed_dial
-import meridian_ui/split_button
-import meridian_ui/table
-import meridian_ui/tiered_menu
-import meridian_ui/tree
-import meridian_ui/tree_select
-import meridian_ui/tree_table
-import meridian_ui/url
-import meridian_ui/virtual_scroller
 
 pub type Model {
   Model(
@@ -169,7 +169,7 @@ fn view(model: Model) -> Element(Msg) {
   h.main(
     [
       a.id("data-demo"),
-      a.class("meridian-ui fixture"),
+      a.class("aoife fixture"),
       a.data("theme", case model.dark {
         True -> "dark"
         False -> "light"

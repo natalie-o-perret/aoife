@@ -5,7 +5,7 @@ import {
   signal,
 } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import { Button, Dialog, Message, Root } from "@meridian-ui/angular";
+import { Button, Dialog, Message, Root } from "@aoife/angular";
 import { ControlledTabs } from "./controlled-tabs";
 import { FormsFixture } from "./forms-fixture";
 
@@ -15,34 +15,32 @@ import { FormsFixture } from "./forms-fixture";
   imports: [Button, Dialog, Message, Root, ControlledTabs, FormsFixture],
   template: `
     <main>
-      <button meridianButton (click)="show.set(!show())">Toggle fixture</button>
-      <button meridianButton (click)="system.set(!system())">
-        Toggle system
-      </button>
-      <button meridianButton (click)="open.set(true)">Open controlled</button>
+      <button aoifeButton (click)="show.set(!show())">Toggle fixture</button>
+      <button aoifeButton (click)="system.set(!system())">Toggle system</button>
+      <button aoifeButton (click)="open.set(true)">Open controlled</button>
       <output aria-label="Close intents">{{ intents() }}</output>
       @if (show()) {
         <div
-          meridianRoot
+          aoifeRoot
           [theme]="system() ? 'system' : 'light'"
           appearance="fantasy"
         >
-          <p meridianMessage tone="danger" role="alert">Caller alert</p>
-          <button meridianButton type="submit" variant="icon">Submit</button>
-          <button meridianButton type="reset" variant="text">Reset</button>
-          <button meridianButton disabled>Unavailable</button>
+          <p aoifeMessage tone="danger" role="alert">Caller alert</p>
+          <button aoifeButton type="submit" variant="icon">Submit</button>
+          <button aoifeButton type="reset" variant="text">Reset</button>
+          <button aoifeButton disabled>Unavailable</button>
           <dialog
-            meridianDialog
+            aoifeDialog
             id="controlled-dialog"
             title="Controlled dialog"
             [open]="open()"
             (openChange)="changed($event)"
           >
-            <button meridianButton (click)="accept.set(true)">
+            <button aoifeButton (click)="accept.set(true)">
               Accept dialog
             </button>
             <form method="dialog">
-              <button meridianButton type="submit">Native close</button>
+              <button aoifeButton type="submit">Native close</button>
             </form>
           </dialog>
           <controlled-tabs />

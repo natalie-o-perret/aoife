@@ -36,7 +36,7 @@ export async function appearancePresets(page, open) {
     "fantasy",
   );
   await expect(frame.locator("#demo-root")).toHaveAttribute(
-    "data-meridian-ripples",
+    "data-aoife-ripples",
     "false",
   );
   for (const name of [

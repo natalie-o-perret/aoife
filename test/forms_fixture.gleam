@@ -1,17 +1,17 @@
+import aoife/button
+import aoife/date_picker
+import aoife/field
+import aoife/password
+import aoife/radio
+import aoife/slider
+import aoife/toggle_button
+import aoife/toggle_switch
 import gleam/int
 import lustre
 import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/button
-import meridian_ui/date_picker
-import meridian_ui/field
-import meridian_ui/password
-import meridian_ui/radio
-import meridian_ui/slider
-import meridian_ui/toggle_button
-import meridian_ui/toggle_switch
 
 pub type FormState {
   FormState(
@@ -133,14 +133,14 @@ fn view(model: Model) -> Element(Msg) {
     h.main(
       [
         a.id("forms-demo"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", case model.dark {
           True -> "dark"
           False -> "light"
         }),
       ],
       [
-        h.h1([], [h.text("Meridian native forms")]),
+        h.h1([], [h.text("Aoife native forms")]),
         button.view([e.on_click(ToggleTheme)], [h.text("Toggle theme")]),
         form("primary", model.primary) |> element.map(Primary),
       ],
@@ -148,7 +148,7 @@ fn view(model: Model) -> Element(Msg) {
     h.aside(
       [
         a.id("other-instance"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", "dark"),
         a.aria_label("Independent form"),
       ],

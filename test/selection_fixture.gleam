@@ -1,3 +1,22 @@
+import aoife/autocomplete
+import aoife/badge
+import aoife/button
+import aoife/cascade_select
+import aoife/date_picker
+import aoife/field
+import aoife/hierarchy.{Node}
+import aoife/input_mask
+import aoife/input_otp
+import aoife/input_tags
+import aoife/key_filter
+import aoife/knob
+import aoife/listbox
+import aoife/rating
+import aoife/select
+import aoife/select_button
+import aoife/selection
+import aoife/slider
+import aoife/toggle_switch
 import gleam/int
 import gleam/list
 import gleam/option.{type Option, Some}
@@ -6,25 +25,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/autocomplete
-import meridian_ui/badge
-import meridian_ui/button
-import meridian_ui/cascade_select
-import meridian_ui/date_picker
-import meridian_ui/field
-import meridian_ui/hierarchy.{Node}
-import meridian_ui/input_mask
-import meridian_ui/input_otp
-import meridian_ui/input_tags
-import meridian_ui/key_filter
-import meridian_ui/knob
-import meridian_ui/listbox
-import meridian_ui/rating
-import meridian_ui/select
-import meridian_ui/select_button
-import meridian_ui/selection
-import meridian_ui/slider
-import meridian_ui/toggle_switch
 
 pub type State {
   State(
@@ -142,7 +142,7 @@ fn view(model: Model) -> Element(Msg) {
     h.main(
       [
         a.id("selection-demo"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", case model.dark {
           True -> "dark"
           False -> "light"
@@ -157,7 +157,7 @@ fn view(model: Model) -> Element(Msg) {
     h.aside(
       [
         a.id("other-instance"),
-        a.class("meridian-ui fixture"),
+        a.class("aoife fixture"),
         a.data("theme", "dark"),
         a.aria_label("Independent selections"),
       ],

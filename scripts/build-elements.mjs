@@ -31,20 +31,20 @@ export async function buildElements(outdir) {
             return false;
           const local = relative(directory, path);
           return (
-            entry.name !== "meridian_ui" ||
+            entry.name !== "aoife" ||
             !local ||
             local === "gleam.mjs" ||
-            local === "meridian_ui.mjs" ||
-            local === "meridian_ui" ||
-            local.startsWith("meridian_ui/")
+            local === "aoife.mjs" ||
+            local === "aoife" ||
+            local.startsWith("aoife/")
           );
         },
       });
     }
   }
   for (const [name, module] of Object.entries(api.modules)) {
-    if (!name.startsWith("meridian_ui/")) continue;
-    const file = `${outdir}/types/${name.slice("meridian_ui/".length)}.d.ts`;
+    if (!name.startsWith("aoife/")) continue;
+    const file = `${outdir}/types/${name.slice("aoife/".length)}.d.ts`;
     await mkdir(file.slice(0, file.lastIndexOf("/")), { recursive: true });
     const source = await readFile(`src/${name}.gleam`, "utf8");
     await writeFile(file, elementTypes(source, module, name));
@@ -60,7 +60,7 @@ export async function buildElements(outdir) {
   ])
     await cp(`packages/core/src/${file}`, `${outdir}/${file}`);
   await cp(
-    "src/meridian_ui/internal/vendor/LICENCES.md",
+    "src/aoife/internal/vendor/LICENCES.md",
     `${outdir}/ENGINE-NOTICES.md`,
   );
   let notices = "# Compiled runtime dependencies\n";

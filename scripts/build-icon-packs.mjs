@@ -53,7 +53,7 @@ for (const [pack, { source, colour }] of Object.entries(packs)) {
     // resolve against the page instead of this stylesheet.
     .map(
       ([name, file]) =>
-        `.meridian-pack-${pack}-${name}{${colour ? "background-image" : "mask-image"}:url(${pack}/${file}.svg)}`,
+        `.aoife-pack-${pack}-${name}{${colour ? "background-image" : "mask-image"}:url(${pack}/${file}.svg)}`,
     )
     .join("\n");
   const outputs = new Map([

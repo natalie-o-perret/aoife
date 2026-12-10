@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Dialog } from "@meridian-ui/react";
+import { Button, Dialog } from "@aoife/react";
 import { capture, record } from "./dom-refs.js";
 
 export function DialogFixture() {

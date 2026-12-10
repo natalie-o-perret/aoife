@@ -23,12 +23,12 @@ export async function watchTheme(page) {
 }
 
 export async function lifecycle(page) {
-  const root = page.locator("[meridianRoot]");
+  const root = page.locator("[aoifeRoot]");
   await page.waitForFunction(() => window.themeListeners === 1);
   assert.equal(await root.getAttribute("data-style"), "fantasy");
   await page.emulateMedia({ colorScheme: "dark" });
   await page.waitForFunction(
-    () => document.querySelector(".meridian-ui").dataset.theme === "dark",
+    () => document.querySelector(".aoife").dataset.theme === "dark",
   );
   await page.getByRole("button", { name: "Toggle system" }).click();
   await page.waitForFunction(() => window.themeListeners === 0);

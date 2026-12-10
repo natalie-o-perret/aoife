@@ -12,7 +12,7 @@ export async function appearanceColours(page, frame) {
     .focus();
   await button.click();
   await page.locator('#style label:has(input[value="square"])').click();
-  await expect(page.locator(".docs-source .meridian-tab").first()).toHaveCSS(
+  await expect(page.locator(".docs-source .aoife-tab").first()).toHaveCSS(
     "border-top-left-radius",
     "2px",
   );
@@ -22,7 +22,7 @@ export async function appearanceColours(page, frame) {
     ["secondary-colour", "#663399"],
   ]) {
     await page.locator(`#${id}`).click();
-    const picker = page.locator(".meridian-colour-popup");
+    const picker = page.locator(".aoife-colour-popup");
     await picker
       .getByRole("textbox", { name: "Hex colour", exact: true })
       .fill(colour);
@@ -55,7 +55,7 @@ export async function appearanceColours(page, frame) {
   await expect(popup).toBeHidden();
   assert.deepEqual(
     await page.evaluate(() => {
-      const saved = JSON.parse(localStorage.getItem("meridian-catalogue"));
+      const saved = JSON.parse(localStorage.getItem("aoife-catalogue"));
       return [saved.primary, saved.secondary];
     }),
     ["#228b22", "#663399"],

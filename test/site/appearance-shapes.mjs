@@ -13,9 +13,10 @@ export async function appearanceShapes(page, open) {
     await input.locator("..").click();
     await expect(input).toBeChecked();
     await expect(page.locator("body")).toHaveAttribute("data-style", style);
-    await expect(
-      page.locator("#style .meridian-select-button-options"),
-    ).toHaveCSS("border-radius", radius);
+    await expect(page.locator("#style .aoife-select-button-options")).toHaveCSS(
+      "border-radius",
+      radius,
+    );
     for (const face of await page.locator("#style label > span").all())
       await expect(face).toHaveCSS("border-radius", small);
     await expect(
@@ -34,7 +35,7 @@ export async function appearanceShapes(page, open) {
       await expect(button).toHaveCSS("border-radius", radius);
     const choices = await open("selectbutton");
     for (const face of await choices
-      .locator(".meridian-select-choice > span")
+      .locator(".aoife-select-choice > span")
       .all())
       await expect(face).toHaveCSS("border-radius", radius);
     const chips = await open("chip");

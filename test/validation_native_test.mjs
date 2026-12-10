@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { check } from "../build/dev/javascript/meridian_ui/meridian_ui/validation_ffi.mjs";
+import { check } from "../build/dev/javascript/aoife/aoife/validation_ffi.mjs";
 
 test("validation keeps native messages, skips barred controls and rejects missing forms or field IDs", (t) => {
   const original = globalThis.document;

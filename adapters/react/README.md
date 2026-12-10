@@ -1,6 +1,6 @@
-# Meridian for React
+# Aoife for React
 
-React 18.3.1 components backed by `@meridian-ui/core` and Meridian's canonical CSS.
+React 18.3.1 components backed by `@aoife/core` and Aoife's canonical CSS.
 No legacy DOM enhancer runs inside React-owned elements.
 
 ## Install
@@ -8,13 +8,13 @@ No legacy DOM enhancer runs inside React-owned elements.
 Choose your package manager in an existing React 18.3 application:
 
 Registry publication is pending. Use the tested tarballs until release.
-See [installation](https://github.com/natalie-o-perret/meridian/blob/main/docs/installation.md).
+See [installation](https://github.com/natalie-o-perret/aoife/blob/main/docs/installation.md).
 
 ```sh
-npm install @meridian-ui/core @meridian-ui/react
-yarn add @meridian-ui/core @meridian-ui/react
-pnpm add @meridian-ui/core @meridian-ui/react
-bun add @meridian-ui/core @meridian-ui/react
+npm install @aoife/core @aoife/react
+yarn add @aoife/core @aoife/react
+pnpm add @aoife/core @aoife/react
+bun add @aoife/core @aoife/react
 ```
 
 Import the shared CSS once.
@@ -22,8 +22,8 @@ Import the shared CSS once.
 ## Quick start
 
 ```tsx
-import { Root, Button, Input, Dialog, Tabs } from "@meridian-ui/react";
-import "@meridian-ui/core/styles.css";
+import { Root, Button, Input, Dialog, Tabs } from "@aoife/react";
+import "@aoife/core/styles.css";
 
 <Root theme="system" appearance="rounded">
   <label>
@@ -67,7 +67,7 @@ import "@meridian-ui/core/styles.css";
 Native-element components forward refs to their outer element and merge `className`.
 `CodeEditor` takes controlled `value` / `onChange(string)`, `label`, `language`,
 `readOnly`, `disabled`, `lineNumbers`, `wordWrap` and `minimap`. It owns the editor
-DOM and disposes it on unmount. See [code editor setup](https://github.com/natalie-o-perret/meridian/blob/main/docs/frameworks.md#code-editor).
+DOM and disposes it on unmount. See [code editor setup](https://github.com/natalie-o-perret/aoife/blob/main/docs/frameworks.md#code-editor).
 Application state and events remain caller-owned. IDs must be unique in the page.
 Focus the dialog opener in its click handler when pointer clicks must restore
 opener focus on browsers that do not focus clicked buttons, such as Safari.

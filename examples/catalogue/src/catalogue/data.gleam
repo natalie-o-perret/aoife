@@ -1,3 +1,25 @@
+import aoife/badge
+import aoife/button
+import aoife/card
+import aoife/data_view
+import aoife/field
+import aoife/file_tree
+import aoife/filter_service
+import aoife/hierarchy
+import aoife/icon
+import aoife/order_list
+import aoife/org_chart
+import aoife/orientation
+import aoife/paginator
+import aoife/pick_list
+import aoife/selection
+import aoife/table
+import aoife/timeline
+import aoife/toggle_switch
+import aoife/tree
+import aoife/tree_select
+import aoife/tree_table
+import aoife/virtual_scroller
 import catalogue/common
 import gleam/dict
 import gleam/int
@@ -10,28 +32,6 @@ import lustre/effect
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/badge
-import meridian_ui/button
-import meridian_ui/card
-import meridian_ui/data_view
-import meridian_ui/field
-import meridian_ui/file_tree
-import meridian_ui/filter_service
-import meridian_ui/hierarchy
-import meridian_ui/icon
-import meridian_ui/order_list
-import meridian_ui/org_chart
-import meridian_ui/orientation
-import meridian_ui/paginator
-import meridian_ui/pick_list
-import meridian_ui/selection
-import meridian_ui/table
-import meridian_ui/timeline
-import meridian_ui/toggle_switch
-import meridian_ui/tree
-import meridian_ui/tree_select
-import meridian_ui/tree_table
-import meridian_ui/virtual_scroller
 
 pub type Model {
   Model(
@@ -226,7 +226,7 @@ fn names() {
     "Éire",
     "Fieldnote",
     "Harbour",
-    "Meridian",
+    "Aoife",
   ]
 }
 
@@ -675,7 +675,7 @@ pub fn timeline_example(model: Model) -> Element(Msg) {
     fn(_) {
       case common.property(model.props, "marker", "dot") {
         "icon" -> icon.view(icon.Check, [])
-        _ -> h.span([a.class("meridian-timeline-dot")], [])
+        _ -> h.span([a.class("aoife-timeline-dot")], [])
       }
     },
   )

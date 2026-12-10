@@ -9,7 +9,7 @@ import {
   observeTheme,
   type Appearance,
   type Theme,
-} from "@meridian-ui/core";
+} from "@aoife/core";
 
 export interface RootProps extends ComponentPropsWithoutRef<"div"> {
   theme?: Theme;
@@ -28,7 +28,7 @@ export const Root = forwardRef<HTMLDivElement, RootProps>(function Root(
     <div
       {...props}
       ref={ref}
-      className={classes("meridian-ui", className)}
+      className={classes("aoife", className)}
       data-theme={theme === "system" ? systemTheme : theme}
       data-style={appearance}
     />

@@ -96,16 +96,16 @@ export async function propertyInteractions(page, open) {
     .getByRole("combobox", { name: "Item content", exact: true })
     .selectOption("plain");
   await page.locator("iframe").scrollIntoViewIfNeeded();
-  await expect(
-    frame.locator(".meridian-search-select option .badge"),
-  ).toHaveCount(0);
+  await expect(frame.locator(".aoife-search-select option .badge")).toHaveCount(
+    0,
+  );
   await form
     .getByRole("combobox", { name: "Item content", exact: true })
     .selectOption("tags");
   await page.locator("iframe").scrollIntoViewIfNeeded();
-  await expect(
-    frame.locator(".meridian-search-select option .badge"),
-  ).toHaveCount(3);
+  await expect(frame.locator(".aoife-search-select option .badge")).toHaveCount(
+    3,
+  );
   const select = frame.getByRole("combobox", { name: "Team", exact: true });
   await select.selectOption("engineering");
   await form.getByLabel("Disabled", { exact: true }).check();

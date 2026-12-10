@@ -1,4 +1,4 @@
-import { Dialog, Tabs, type TabItem } from "@meridian-ui/vue";
+import { Dialog, Tabs, type TabItem } from "@aoife/vue";
 import { defineComponent, h, reactive } from "vue";
 
 const items: TabItem[] = [

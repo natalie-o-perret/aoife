@@ -1,10 +1,10 @@
 import { StrictMode, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { runEffect } from "@meridian-ui/core/view";
-import { View } from "@meridian-ui/react";
+import { runEffect } from "@aoife/core/view";
+import { View } from "@aoife/react";
 import type { Example } from "./example";
 
-// React owns the model. Meridian owns the DOM inside <View>.
+// React owns the model. Aoife owns the DOM inside <View>.
 function CatalogueExample(props: { example: Example; host: HTMLElement }) {
   const { example, host } = props;
   const model = useRef(example.initial);

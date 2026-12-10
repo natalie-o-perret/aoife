@@ -1,3 +1,18 @@
+import aoife/breadcrumb
+import aoife/button
+import aoife/command_menu
+import aoife/context_menu
+import aoife/dock
+import aoife/field
+import aoife/filter_service
+import aoife/icon
+import aoife/mega_menu
+import aoife/menu
+import aoife/menubar
+import aoife/sidebar
+import aoife/speed_dial
+import aoife/split_button
+import aoife/tiered_menu
 import catalogue/common
 import gleam/dict
 import gleam/int
@@ -6,21 +21,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/breadcrumb
-import meridian_ui/button
-import meridian_ui/command_menu
-import meridian_ui/context_menu
-import meridian_ui/dock
-import meridian_ui/field
-import meridian_ui/filter_service
-import meridian_ui/icon
-import meridian_ui/mega_menu
-import meridian_ui/menu
-import meridian_ui/menubar
-import meridian_ui/sidebar
-import meridian_ui/speed_dial
-import meridian_ui/split_button
-import meridian_ui/tiered_menu
 
 pub type Model {
   Model(
@@ -145,7 +145,7 @@ pub fn breadcrumb_example(model: Model) -> Element(Msg) {
         breadcrumb.Crumb("Projects", common.destination()),
       ],
     ),
-    common.property(model.props, "labelText", "Meridian"),
+    common.property(model.props, "labelText", "Aoife"),
     [],
   )
 }

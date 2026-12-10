@@ -13,5 +13,5 @@ await build({
 });
 await writeFile(
   `${directory}/index.html`,
-  '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CodeEditor test</title><link rel="stylesheet" href="/priv/meridian-ui.css"><body class="meridian-ui" style="margin:0;padding:16px;background:var(--bg)"><h1>Code editor</h1><main id="host"></main><button>After editor</button><script type="module" src="./fixture.js"></script></body></html>',
+  '<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CodeEditor test</title><link rel="stylesheet" href="/priv/aoife.css"><body class="aoife" style="margin:0;padding:16px;background:var(--bg)"><h1>Code editor</h1><main id="host"></main><button>After editor</button><script type="module" src="./fixture.js"></script></body></html>',
 );

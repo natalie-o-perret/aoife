@@ -6,8 +6,8 @@ import {
   shallowRef,
   watch,
 } from "vue";
-import { mountView, type View as MountedView } from "@meridian-ui/core/view";
-import type { Tree } from "@meridian-ui/core/data";
+import { mountView, type View as MountedView } from "@aoife/core/view";
+import type { Tree } from "@aoife/core/data";
 
 export interface ViewProps {
   tree: Tree<unknown>;
@@ -34,7 +34,7 @@ export const View = defineComponent<
     return () => h("div", { ref: host });
   },
   {
-    name: "MeridianView",
+    name: "AoifeView",
     inheritAttrs: false,
     props: ["tree"],
     emits: { message: (_message: unknown) => true },

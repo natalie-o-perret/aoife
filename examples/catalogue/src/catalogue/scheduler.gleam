@@ -1,3 +1,5 @@
+import aoife/date_picker
+import aoife/scheduler
 import catalogue/common
 import gleam/dict
 import gleam/list
@@ -6,8 +8,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/date_picker
-import meridian_ui/scheduler
 
 pub type Model {
   Model(

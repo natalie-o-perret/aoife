@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import * as ui from "@meridian-ui/react";
+import * as ui from "@aoife/react";
 
 test("the public package renders native controls without browser globals", () => {
   const html = renderToString(
@@ -32,17 +32,17 @@ test("the public package renders native controls without browser globals", () =>
     ),
   );
   for (const fragment of [
-    'class="meridian-ui caller"',
+    'class="aoife caller"',
     'data-theme="light"',
     'data-style="square"',
-    'class="panel meridian-card"',
+    'class="panel aoife-card"',
     'type="button"',
     'type="submit"',
     'disabled=""',
     'name="name"',
     'required=""',
     'value="Ada"',
-    "input meridian-textarea",
+    "input aoife-textarea",
     'value="b" selected=""',
     "badge-success",
     'role="alert"',

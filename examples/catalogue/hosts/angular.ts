@@ -8,18 +8,18 @@ import {
   signal,
 } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import { runEffect } from "@meridian-ui/core/view";
-import { View } from "@meridian-ui/angular";
+import { runEffect } from "@aoife/core/view";
+import { View } from "@aoife/angular";
 import type { Example } from "./example";
 
-const EXAMPLE = new InjectionToken<Example>("Meridian catalogue example");
+const EXAMPLE = new InjectionToken<Example>("Aoife catalogue example");
 
-// Angular owns the model. Meridian owns the DOM inside <meridian-view>.
+// Angular owns the model. Aoife owns the DOM inside <aoife-view>.
 const CatalogueExample = Component({
   selector: "catalogue-example",
   standalone: true,
   imports: [View],
-  template: '<meridian-view [tree]="tree()" (message)="dispatch($event)" />',
+  template: '<aoife-view [tree]="tree()" (message)="dispatch($event)" />',
 })(
   class {
     private readonly example = inject(EXAMPLE);

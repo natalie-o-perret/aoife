@@ -4,7 +4,7 @@ import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { dirname, resolve, relative } from "node:path";
 import { monacoSanitizer } from "./engines/monaco-sanitizer.mjs";
 
-const output = "src/meridian_ui/internal/vendor";
+const output = "src/aoife/internal/vendor";
 const check = process.argv.includes("--check");
 const packages = new Set();
 const services = "monaco-editor/languages/features";

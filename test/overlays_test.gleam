@@ -1,14 +1,14 @@
+import aoife/confirm_dialog
+import aoife/confirm_popup
+import aoife/dialog
+import aoife/drawer
+import aoife/popover
 import gleam/list
 import gleam/string
 import gleeunit/should
 import lustre/attribute as a
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/confirm_dialog
-import meridian_ui/confirm_popup
-import meridian_ui/dialog
-import meridian_ui/drawer
-import meridian_ui/popover
 
 pub fn dialogs_use_native_top_layer_lifecycle_without_pretending_open_attribute_is_modal_test() {
   let html =
@@ -73,7 +73,7 @@ pub fn drawers_cover_every_logical_side_without_copying_navigation_shell_state_t
           h.text("Drawer content"),
         ])
         |> element.to_string
-      html |> string.contains("meridian-drawer") |> should.be_true
+      html |> string.contains("aoife-drawer") |> should.be_true
       html
       |> string.contains("data-side=\"" <> side.1 <> "\"")
       |> should.be_true
@@ -103,6 +103,6 @@ pub fn popovers_preserve_native_light_dismissal_and_explicit_menu_roles_test() {
   trigger |> string.contains("aria-haspopup=\"dialog\"") |> should.be_false
   trigger |> string.contains("aria-controls=\"actions\"") |> should.be_true
   trigger
-  |> string.contains("data-meridian-opener=\"actions\"")
+  |> string.contains("data-aoife-opener=\"actions\"")
   |> should.be_true
 }

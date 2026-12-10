@@ -1,3 +1,6 @@
+import aoife/button
+import aoife/field
+import aoife/validation
 import catalogue/common
 import gleam/dict
 import gleam/list
@@ -6,9 +9,6 @@ import lustre/effect
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/button
-import meridian_ui/field
-import meridian_ui/validation
 
 pub type Model {
   Model(
@@ -119,7 +119,7 @@ pub fn form_validation_example(model: Model) -> Element(Msg) {
   h.form(
     [
       a.id("validation-form"),
-      a.class("meridian-form"),
+      a.class("aoife-form"),
       a.novalidate(True),
       e.on_submit(fn(_) { Submit }),
     ],

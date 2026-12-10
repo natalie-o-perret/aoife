@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { expect } from "playwright/test";
 
 export async function data(page, scenario) {
-  await page.waitForFunction(() => window.meridianReady);
+  await page.waitForFunction(() => window.aoifeReady);
   const bar = page.getByRole("menubar", { name: "Application", exact: true });
   const first = bar.getByRole("menuitem", { name: "New project", exact: true });
   await first.focus();
@@ -120,7 +120,7 @@ export async function data(page, scenario) {
   ).toBeFocused();
   await expect(page.getByText("Selected: One", { exact: true })).toBeVisible();
   const rows = await branch
-    .locator(":scope > li > .meridian-tree-row")
+    .locator(":scope > li > .aoife-tree-row")
     .evaluateAll((rows) =>
       rows.map((row) => ({
         top: row.getBoundingClientRect().top,
@@ -250,8 +250,8 @@ export async function data(page, scenario) {
   );
   await priority.evaluate((group) => {
     window.orderPreviews = [];
-    group.closest(".meridian-ui").addEventListener("dragover", (event) => {
-      if (event.target.closest("[data-meridian-order]") !== group) return;
+    group.closest(".aoife").addEventListener("dragover", (event) => {
+      if (event.target.closest("[data-aoife-order]") !== group) return;
       const items = [...group.querySelectorAll(":scope > [data-order-id]")];
       window.orderPreviews.push({
         dom: items.map((item) => item.dataset.orderId),
@@ -308,7 +308,7 @@ export async function data(page, scenario) {
   });
   await expect(chosen.getByText("two", { exact: true })).toBeVisible();
   await expect(
-    page.locator(".meridian-order-preview, [data-dragging]"),
+    page.locator(".aoife-order-preview, [data-dragging]"),
   ).toHaveCount(0);
   const virtual = page.getByRole("region", { name: "Large list", exact: true });
   assert.ok((await virtual.locator("li").count()) < 30);

@@ -1,6 +1,6 @@
-# Meridian for Vue 3
+# Aoife for Vue 3
 
-Vue components from the same Meridian repository and stylesheet as Lustre,
+Vue components from the same Aoife repository and stylesheet as Lustre,
 Reagent, React and Angular. Requires Vue 3.5 or newer.
 
 ## Install
@@ -8,29 +8,22 @@ Reagent, React and Angular. Requires Vue 3.5 or newer.
 Choose your package manager in an existing Vue 3.5 application:
 
 Registry publication is pending. Use the tested tarballs until release.
-See [installation](https://github.com/natalie-o-perret/meridian/blob/main/docs/installation.md).
+See [installation](https://github.com/natalie-o-perret/aoife/blob/main/docs/installation.md).
 
 ```sh
-npm install @meridian-ui/core @meridian-ui/vue
-yarn add @meridian-ui/core @meridian-ui/vue
-pnpm add @meridian-ui/core @meridian-ui/vue
-bun add @meridian-ui/core @meridian-ui/vue
+npm install @aoife/core @aoife/vue
+yarn add @aoife/core @aoife/vue
+pnpm add @aoife/core @aoife/vue
+bun add @aoife/core @aoife/vue
 ```
 
 ## Quick start
 
 ```vue
 <script setup lang="ts">
-import "@meridian-ui/core/styles.css";
+import "@aoife/core/styles.css";
 import { ref } from "vue";
-import {
-  Button,
-  Dialog,
-  Input,
-  Root,
-  Tabs,
-  type TabItem,
-} from "@meridian-ui/vue";
+import { Button, Dialog, Input, Root, Tabs, type TabItem } from "@aoife/vue";
 
 const name = ref("");
 const open = ref(false);
@@ -55,7 +48,7 @@ const items: TabItem[] = [
 
 The adapter itself uses TypeScript render functions. It needs no SFC compiler.
 Import the shared CSS once in your application, including its bundled font asset.
-Do not run the legacy Meridian mount/enhancer over Vue-owned children.
+Do not run the legacy Aoife mount/enhancer over Vue-owned children.
 
 ## Components
 
@@ -82,7 +75,7 @@ Do not run the legacy Meridian mount/enhancer over Vue-owned children.
   Hidden panels stay mounted, including local form state.
 - `CodeEditor`: controlled `modelValue` / `update:modelValue`, or `v-model`.
   Supply a `label` and optional `language`, `readOnly`, `disabled`, `lineNumbers`,
-  `wordWrap` and `minimap`. See [code editor setup](https://github.com/natalie-o-perret/meridian/blob/main/docs/frameworks.md#code-editor).
+  `wordWrap` and `minimap`. See [code editor setup](https://github.com/natalie-o-perret/aoife/blob/main/docs/frameworks.md#code-editor).
 
 Native attributes, styles, classes, events, disabled states and validation pass
 through. Vue template refs return the component instance. Its `$el` is the native

@@ -2,7 +2,7 @@
 
 ## Style the whole component
 
-- Use Meridian's shared tokens, controls and icons. Cover light/dark themes and
+- Use Aoife's shared tokens, controls and icons. Cover light/dark themes and
   style presets, not just the default appearance.
 - Style hover, focus, active, selected, expanded, disabled, read-only, loading,
   empty, invalid and error states wherever they apply.

@@ -1,1 +1,1 @@
-export { mountCodeEditor } from "@meridian-ui/core/runtime/meridian_ui/meridian_ui/code_editor_ffi.mjs";
+export { mountCodeEditor } from "@aoife/core/runtime/aoife/aoife/code_editor_ffi.mjs";

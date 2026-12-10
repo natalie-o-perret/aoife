@@ -13,14 +13,14 @@ import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from "@angular/forms";
 import {
   mountCodeEditor,
   type CodeEditor as Editor,
-} from "@meridian-ui/core/code-editor";
+} from "@aoife/core/code-editor";
 
 @Component({
-  selector: "meridian-code-editor",
+  selector: "aoife-code-editor",
   standalone: true,
   template:
-    '<div #surface></div><p class="meridian-code-editor-hint">Tab indents. Ctrl+M toggles Tab navigation (Ctrl+Shift+M on macOS).</p>',
-  host: { class: "meridian-code-editor" },
+    '<div #surface></div><p class="aoife-code-editor-hint">Tab indents. Ctrl+M toggles Tab navigation (Ctrl+Shift+M on macOS).</p>',
+  host: { class: "aoife-code-editor" },
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

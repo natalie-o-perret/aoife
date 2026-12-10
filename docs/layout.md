@@ -30,7 +30,7 @@ and close the menu when a link is activated. Icons are ordinary decorative Lustr
 elements. The shell reserves `<id>-main`, `<id>-navigation` and `<id>-tooltip`.
 It supplies a skip link, mobile modal semantics, inert background and scroll lock.
 
-Call `meridian_ui.mount(id, on_system_theme, on_desktop)` in a `before_paint`
+Call `aoife.mount(id, on_system_theme, on_desktop)` in a `before_paint`
 effect after the root renders. The desktop callback closes the mobile menu.
 Use `shell.focus_navigation(id)` after opening and `shell.focus_menu(id)` after
 closing, from `after_paint` effects.
@@ -49,7 +49,7 @@ The drawer pushes desktop content and overlays mobile content. The bar remains
 inside the mobile focus scope. Motion respects reduced-motion preferences.
 
 Initialise `mobile` with `app_layout.is_mobile()`, then use
-`meridian_ui.mount_responsive` instead of `mount` to track the 800px breakpoint.
+`aoife.mount_responsive` instead of `mount` to track the 800px breakpoint.
 Keep open state in the app, close on mobile navigation, and return focus with
 `shell.focus_menu(id)`.
 

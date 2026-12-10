@@ -1,9 +1,9 @@
+import aoife/file_tree
+import aoife/selection
+import aoife/tree
 import gleam/string
 import gleeunit/should
 import lustre/element
-import meridian_ui/file_tree
-import meridian_ui/selection
-import meridian_ui/tree
 
 pub fn file_trees_keep_empty_folders_disabled_files_and_accessible_names_test() {
   let html =
@@ -22,7 +22,7 @@ pub fn file_trees_keep_empty_folders_disabled_files_and_accessible_names_test() 
       ],
     )
     |> element.to_string
-  html |> string.contains("meridian-file-tree") |> should.be_true
+  html |> string.contains("aoife-file-tree") |> should.be_true
   html |> string.contains(">Empty folder</span>") |> should.be_true
   html |> string.contains("aria-disabled=\"true\"") |> should.be_true
   html |> string.contains("aria-expanded=\"true\"") |> should.be_true

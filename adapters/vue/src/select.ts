@@ -50,7 +50,7 @@ export const Select = defineComponent<
     };
   },
   {
-    name: "MeridianSelect",
+    name: "AoifeSelect",
     inheritAttrs: false,
     props: ["value"],
     emits: { "update:value": (_value: SelectValue) => true },

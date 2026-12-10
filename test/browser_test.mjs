@@ -6,7 +6,7 @@ import {
   focusMenu,
   focusNavigation,
   mount,
-} from "../src/meridian_ui/browser_ffi.mjs";
+} from "../src/aoife/browser_ffi.mjs";
 
 // A small DOM stand-in keeps the listener lifecycle tests dependency-free.
 function fixture(t) {
@@ -45,7 +45,7 @@ function fixture(t) {
       return { left: 20, top: 20, bottom: 40, width: 20, height: 20 };
     }
     closest(selector) {
-      if (selector === ".meridian-ui") return this.root;
+      if (selector === ".aoife") return this.root;
       if (selector === "[data-tooltip]")
         return this.dataset.tooltip ? this : null;
       return null;

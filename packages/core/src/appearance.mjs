@@ -1,4 +1,4 @@
-import { watchSystemTheme } from "../../../src/meridian_ui/theme_ffi.mjs";
+import { watchSystemTheme } from "../../../src/aoife/theme_ffi.mjs";
 
 export const classes = (base, extra) => [base, extra].filter(Boolean).join(" ");
 

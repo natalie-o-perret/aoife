@@ -1,12 +1,12 @@
+import aoife/file_tree
+import aoife/icon
+import aoife/selection
+import aoife/tree
 import gleam/string
 import gleeunit/should
 import lustre/attribute as a
 import lustre/element
 import lustre/element/html as h
-import meridian_ui/file_tree
-import meridian_ui/icon
-import meridian_ui/selection
-import meridian_ui/tree
 
 pub fn custom_icons_receive_nested_entries_and_expansion_without_changing_labels_test() {
   let entries = [
@@ -37,7 +37,7 @@ pub fn custom_icons_receive_nested_entries_and_expansion_without_changing_labels
   open |> string.contains("Open folder decoration") |> should.be_true
   open |> string.contains("data-custom-icon=\"src/app.cljs\"") |> should.be_true
   open
-  |> string.contains("aria-hidden=\"true\" class=\"meridian-file-tree-icon\"")
+  |> string.contains("aria-hidden=\"true\" class=\"aoife-file-tree-icon\"")
   |> should.be_true
   open |> string.contains(">app.cljs</span>") |> should.be_true
   open |> string.contains("aria-disabled=\"true\"") |> should.be_true

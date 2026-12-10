@@ -1,4 +1,4 @@
-import { panelId, tabId } from "@meridian-ui/core";
+import { panelId, tabId } from "@aoife/core";
 import { h } from "vue";
 import type { TabItem } from "./tab-item.js";
 
@@ -9,14 +9,14 @@ export function tabPanels(
 ) {
   return h(
     "div",
-    { class: "meridian-tab-panels" },
+    { class: "aoife-tab-panels" },
     items.map((item) =>
       h(
         "div",
         {
           key: item.value,
           id: panelId(id, item.value),
-          class: "meridian-tab-panel",
+          class: "aoife-tab-panel",
           role: "tabpanel",
           "aria-labelledby": tabId(id, item.value),
           tabindex: 0,

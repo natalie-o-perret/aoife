@@ -42,7 +42,7 @@ export async function viewportChecks(browser, name, base) {
     await context.addInitScript(
       ({ width }) => {
         localStorage.setItem(
-          "meridian-catalogue",
+          "aoife-catalogue",
           JSON.stringify({
             theme: width < 500 ? "dark" : "light",
             direction: width < 500 ? "rtl" : "ltr",
@@ -117,7 +117,7 @@ export async function viewportChecks(browser, name, base) {
           await expect(
             popup.getByRole("textbox", { name: "Hex colour", exact: true }),
           ).toBeInViewport({ ratio: 1 });
-          await popup.locator(".meridian-colour-content").evaluate((node) => {
+          await popup.locator(".aoife-colour-content").evaluate((node) => {
             node.scrollTop = node.scrollHeight;
           });
           await expect(apply).toBeInViewport({ ratio: 1 });

@@ -8,7 +8,7 @@ import {
   mountCodeEditor,
   type CodeEditor as Editor,
   type CodeEditorOptions,
-} from "@meridian-ui/core/code-editor";
+} from "@aoife/core/code-editor";
 
 const useDomEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -60,9 +60,9 @@ export function CodeEditor({
     }),
   );
   return (
-    <div {...attrs} className={`meridian-code-editor ${className}`}>
+    <div {...attrs} className={`aoife-code-editor ${className}`}>
       <div ref={host} />
-      <p className="meridian-code-editor-hint">
+      <p className="aoife-code-editor-hint">
         Tab indents. Ctrl+M toggles Tab navigation (Ctrl+Shift+M on macOS).
       </p>
     </div>

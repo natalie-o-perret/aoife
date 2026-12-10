@@ -91,7 +91,7 @@ for (const line of ledger.split("\n")) {
     name === "OrgChart"
       ? "organizationchart"
       : name.toLowerCase().replaceAll(" ", "");
-  const module = /`(meridian_ui\/[^`]+)`/.exec(coverage)?.[1];
+  const module = /`(aoife\/[^`]+)`/.exec(coverage)?.[1];
   entries.push({
     id,
     name,
@@ -136,7 +136,7 @@ await cp("site", output, {
   recursive: true,
   filter: (path) => !path.endsWith(".mjs"),
 });
-await cp("priv/meridian-ui.css", `${output}/meridian-ui.css`);
+await cp("priv/aoife.css", `${output}/aoife.css`);
 await cp("priv/fonts", `${output}/fonts`, { recursive: true });
 await cp("priv/icon-packs", `${output}/icon-packs`, { recursive: true });
 await writeFile(`${output}/catalogue.json`, JSON.stringify(entries));
@@ -160,7 +160,7 @@ for (const { id, parts = {} } of technologies.slice(1))
 for (const entry of entries) {
   const { script, clojure } = await exampleSources(
     await readFile(
-      `${project}/build/dev/javascript/meridian_catalogue/catalogue/${entry.family}.mjs`,
+      `${project}/build/dev/javascript/aoife_catalogue/catalogue/${entry.family}.mjs`,
       "utf8",
     ),
     entry.family,
@@ -185,7 +185,7 @@ const result = await build({
   plugins: [angularTemplates],
   // One compiled runtime keeps Gleam values and Lustre nodes shared across hosts.
   alias: {
-    "@meridian-ui/core/runtime": `./${project}/build/dev/javascript`,
+    "@aoife/core/runtime": `./${project}/build/dev/javascript`,
   },
   minify: true,
   metafile: true,
@@ -201,7 +201,7 @@ await build({
 });
 const styles = new Map(
   await Promise.all(
-    ["meridian-ui.css", "catalogue.css", "preview.css"].map(async (file) => [
+    ["aoife.css", "catalogue.css", "preview.css"].map(async (file) => [
       file,
       createHash("sha256")
         .update(await readFile(`${output}/${file}`))
@@ -262,10 +262,7 @@ for (const [name, entryPoint] of Object.entries(entryPoints)) {
   );
 }
 
-let notices = await readFile(
-  "src/meridian_ui/internal/vendor/LICENCES.md",
-  "utf8",
-);
+let notices = await readFile("src/aoife/internal/vendor/LICENCES.md", "utf8");
 notices += `\n\n# Manrope\n\n${await readFile("priv/fonts/OFL.txt", "utf8")}`;
 notices += `\n\n${await readFile("priv/ICON-NOTICES.md", "utf8")}`;
 notices += `\n\n${await readFile("priv/icon-packs/NOTICES.md", "utf8")}`;

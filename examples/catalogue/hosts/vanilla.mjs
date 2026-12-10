@@ -1,6 +1,6 @@
-import { mountView, runEffect } from "@meridian-ui/core/view";
+import { mountView, runEffect } from "@aoife/core/view";
 
-// Plain JavaScript owns the model. Meridian owns the DOM inside `host`.
+// Plain JavaScript owns the model. Aoife owns the DOM inside `host`.
 export function start(host, example) {
   let model = example.initial;
   const dispatch = (message) => {

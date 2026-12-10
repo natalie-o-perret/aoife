@@ -1,15 +1,15 @@
+import aoife/autocomplete
+import aoife/cascade_select
+import aoife/date_picker
+import aoife/hierarchy.{Node}
+import aoife/knob
+import aoife/slider
 import gleam/int
 import gleam/option.{None, Some}
 import gleam/string
 import gleeunit/should
 import lustre/attribute as a
 import lustre/element
-import meridian_ui/autocomplete
-import meridian_ui/cascade_select
-import meridian_ui/date_picker
-import meridian_ui/hierarchy.{Node}
-import meridian_ui/knob
-import meridian_ui/slider
 
 fn nodes() {
   [

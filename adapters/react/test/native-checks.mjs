@@ -16,11 +16,11 @@ export async function nativeChecks(page) {
   await page
     .getByRole("button", { name: "Default button", exact: true })
     .click();
-  assert.deepEqual(await page.evaluate(() => window.meridianTest.events), [
+  assert.deepEqual(await page.evaluate(() => window.aoifeTest.events), [
     "click",
   ]);
   await page.getByRole("button", { name: "Submit", exact: true }).click();
-  assert.deepEqual(await page.evaluate(() => window.meridianTest.events), [
+  assert.deepEqual(await page.evaluate(() => window.aoifeTest.events), [
     "click",
     "submit",
   ]);
@@ -30,7 +30,7 @@ export async function nativeChecks(page) {
   );
   assert.deepEqual(
     await page.evaluate(() => {
-      const refs = window.meridianTest.refs;
+      const refs = window.aoifeTest.refs;
       return Object.fromEntries(
         Object.entries(refs).map(([name, node]) => [name, node?.tagName]),
       );
@@ -50,11 +50,11 @@ export async function nativeChecks(page) {
   );
   assert.match(
     await page.getByRole("alert").getAttribute("class"),
-    /meridian-message-info/,
+    /aoife-message-info/,
   );
   assert.equal(
     await page
-      .locator(".meridian-card")
+      .locator(".aoife-card")
       .evaluate((node) => getComputedStyle(node).display),
     "block",
   );

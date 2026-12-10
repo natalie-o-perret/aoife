@@ -1,3 +1,11 @@
+import aoife/button
+import aoife/charts
+import aoife/date_picker
+import aoife/field
+import aoife/scheduler
+import aoife/task_board
+import aoife/text_editor
+import aoife/toggle_switch
 import gleam/list
 import gleam/string
 import lustre
@@ -5,14 +13,6 @@ import lustre/attribute as a
 import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event as e
-import meridian_ui/button
-import meridian_ui/charts
-import meridian_ui/date_picker
-import meridian_ui/field
-import meridian_ui/scheduler
-import meridian_ui/task_board
-import meridian_ui/text_editor
-import meridian_ui/toggle_switch
 
 pub type Model {
   Model(
@@ -179,7 +179,7 @@ fn view(model: Model) -> Element(Msg) {
   h.main(
     [
       a.id("pro-demo"),
-      a.class("meridian-ui fixture"),
+      a.class("aoife fixture"),
       a.data("theme", case model.dark {
         True -> "dark"
         False -> "light"

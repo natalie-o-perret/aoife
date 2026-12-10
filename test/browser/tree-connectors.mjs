@@ -16,7 +16,7 @@ export async function treeConnectors(tree) {
       "none",
       "last siblings have no full-height continuation",
     );
-    const row = item.locator(":scope > .meridian-tree-row");
+    const row = item.locator(":scope > .aoife-tree-row");
     await row.evaluate((el) => (el.style.minBlockSize = "96px"));
     const line = await row.evaluate((el) => {
       const style = getComputedStyle(el, "::before");
