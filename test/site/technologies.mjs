@@ -107,7 +107,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       const pending = [...entries];
       // A few independent pages keep 630 page loads per engine practical.
       const worker = async () => {
-        const page = await browser.newPage();
+        const page = await browser.newPage({ reducedMotion: "reduce" });
         for (let entry; (entry = pending.shift());) {
           const lustre = await snapshot(page, entry, "lustre");
           assert.ok(lustre.rendered, entry.id);
