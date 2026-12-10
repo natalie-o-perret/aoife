@@ -89,10 +89,12 @@ export function themeRules(style) {
     .filter((rule) => rule.foreground);
 }
 
+const themes = new WeakMap();
+
 export function applyTheme(monaco, element, dark) {
   const root = element.closest(".meridian-ui") ?? element;
   const style = element.ownerDocument.defaultView.getComputedStyle(root);
-  monaco.editor.defineTheme("meridian", {
+  const theme = {
     base: dark ? "vs-dark" : "vs",
     inherit: true,
     rules: themeRules(style),
@@ -105,6 +107,11 @@ export function applyTheme(monaco, element, dark) {
         .map(([name, token]) => [name, style.getPropertyValue(token).trim()])
         .filter(([, value]) => /^#[0-9a-f]{6}$/i.test(value)),
     ),
-  });
+  };
+  const key = JSON.stringify(theme);
+  if (themes.get(monaco) !== key) {
+    monaco.editor.defineTheme("meridian", theme);
+    themes.set(monaco, key);
+  }
   monaco.editor.setTheme("meridian");
 }
