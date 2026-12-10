@@ -60,3 +60,9 @@ without competing browser jobs. Emulation is not real-device or screen-reader te
 CI archives one verified browser build and the actual tested npm packages.
 Pages deploys the successful main build without recompiling. Browser checks use
 only local assets. Set the repository's Pages source to GitHub Actions.
+
+CI pins Ubuntu 24.04 to match the local Playwright environment, caches npm and
+browser downloads, and cancels superseded quality runs. Shared catalogue layout
+checks run once per browser, in the mobile cell. Failure screenshots have a bounded
+capture time and cannot replace the original error. The verified build excludes
+compiler-private symlinks so it can be replayed outside the original runner.
