@@ -1,4 +1,5 @@
 import { setupDialogDrag } from "../../../src/aoife/dialog_drag_ffi.mjs";
+import { sizeDialog, watchViewport } from "../../../src/aoife/overlays_ffi.mjs";
 
 const dragging = new WeakMap();
 
@@ -15,6 +16,9 @@ export function syncDialog(element, open) {
     dragging.delete(element);
   };
   dragging.set(element, dispose);
+  const resize = () => sizeDialog(element, view);
+  resize();
+  watchViewport(view, resize, controller.signal);
   setupDialogDrag(element, controller.signal);
   element.addEventListener(
     "close",

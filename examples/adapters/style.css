@@ -32,7 +32,7 @@ body {
   margin-top: 16px;
 }
 .example dialog {
-  max-width: min(520px, calc(100vw - 32px));
+  inline-size: 32.5rem;
 }
 @media (max-width: 500px) {
   .example {

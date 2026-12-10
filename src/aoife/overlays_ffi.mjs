@@ -130,7 +130,7 @@ export function preserveScroll(view, action) {
   }
 }
 
-function positionDialog(dialog, view) {
+export function sizeDialog(dialog, view) {
   const area = viewportBounds(view);
   const scale = dialog.getBoundingClientRect().width / dialog.offsetWidth || 1;
   for (const edge of ["left", "top", "right", "bottom"]) area[edge] /= scale;
@@ -144,6 +144,12 @@ function positionDialog(dialog, view) {
     "--aoife-overlay-height",
     `${Math.max(0, area.bottom - area.top - gap * 2)}px`,
   );
+  return area;
+}
+
+function positionDialog(dialog, view) {
+  const area = sizeDialog(dialog, view);
+  const drawer = dialog.classList.contains("aoife-drawer");
   dialog.style.inset = "auto";
   if (drawer) {
     const side = dialog.dataset.side;
