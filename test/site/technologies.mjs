@@ -42,9 +42,13 @@ async function snapshot(page, entry, technology) {
         chart.removeAttribute("_echarts_instance_");
         chart.replaceChildren();
       }
-      // Monaco owns generated ids and cursor DOM. Its controlled config stays comparable.
-      for (const editor of copy?.querySelectorAll("[data-code-editor]") ?? [])
+      // Monaco owns cursor DOM and runtime CSS variables, not the controlled config.
+      for (const editor of copy?.querySelectorAll("[data-code-editor]") ?? []) {
         editor.replaceChildren();
+        for (const name of [...editor.style])
+          if (name.startsWith("--vscode-") || name.startsWith("--code-editor"))
+            editor.style.removeProperty(name);
+      }
       // Overlay placement is measured from live layout on its own schedule.
       for (const overlay of copy?.querySelectorAll('[style*="inset"]') ?? [])
         overlay.style.removeProperty("inset");
