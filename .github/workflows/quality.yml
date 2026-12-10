@@ -65,32 +65,48 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
         suite:
+          - name: Catalogue mobile shard 1
+            script: test:site:browser
+            suites: ""
+            width: 320
+            shard: 1/2
+          - name: Catalogue desktop shard 1
+            script: test:site:browser
+            suites: ""
+            width: 1440
+            shard: 1/2
+          - name: Framework adapters
+            script: test:adapters:browser
+            suites: ""
+          - name: Catalogue framework parity
+            script: test:catalogue-views
+            suites: ""
+          - name: Catalogue mobile shard 2
+            script: test:site:browser
+            suites: ""
+            width: 320
+            shard: 2/2
+          - name: Catalogue desktop shard 2
+            script: test:site:browser
+            suites: ""
+            width: 1440
+            shard: 2/2
           - name: Library core
             script: test:browser
             suites: feedback,forms,panels,keyboard,overlays,selection,data
           - name: Library advanced + utilities
             script: test:browser
             suites: utilities,pro
-          - name: Catalogue desktop
-            script: test:site:browser
-            suites: ""
-            width: 1440
-          - name: Catalogue mobile
-            script: test:site:browser
-            suites: ""
-            width: 320
           - name: Native code editor
             script: test:code-editor:browser
             suites: ""
-          - name: Framework adapters
-            script: test:adapters:browser
-            suites: ""
+        browser: [chromium, firefox, webkit]
     env:
       BROWSER: ${{ matrix.browser }}
       SUITE: ${{ matrix.suite.suites }}
       WIDTH: ${{ matrix.suite.width }}
+      SHARD: ${{ matrix.suite.shard }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -125,10 +141,8 @@ jobs:
         if: matrix.suite.name == 'Framework adapters'
       - run: npm run test:views:browser
         if: matrix.suite.name == 'Framework adapters'
-      - run: npm run test:catalogue-views
-        if: matrix.suite.name == 'Framework adapters'
       - run: npm run test:site:technologies
-        if: matrix.suite.name == 'Framework adapters'
+        if: matrix.suite.name == 'Catalogue framework parity'
       - name: Keep browser timing evidence
         if: always() && (matrix.suite.name == 'Framework adapters' || matrix.suite.name == 'Native code editor')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

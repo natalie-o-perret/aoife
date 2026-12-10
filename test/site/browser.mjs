@@ -12,6 +12,7 @@ import { refinements } from "./refinements.mjs";
 import { layoutChecks } from "./layouts.mjs";
 import { openPreview as open } from "./preview-navigation.mjs";
 import { reportFailure } from "../browser/failure.mjs";
+import { catalogueShard } from "./shard.mjs";
 
 const require = createRequire(import.meta.url);
 const entries = JSON.parse(await readFile("dist/catalogue.json", "utf8"));
@@ -26,7 +27,9 @@ assert.ok(
   "Unknown browser",
 );
 const scenarios = catalogueScenarios(process.env.WIDTH);
-const sharedChecks = scenarios.some((scenario) => scenario.width === 320);
+const shard = catalogueShard(entries, process.env.SHARD);
+const sharedChecks =
+  shard.primary && scenarios.some((scenario) => scenario.width === 320);
 await mkdir("test-results", { recursive: true });
 const server = await serve("dist", "/aoife/");
 const origin = new URL(server.url).origin;
@@ -657,169 +660,189 @@ try {
             await page
               .getByRole("button", { name: "RTL", exact: true })
               .click();
-          await expect(page.locator(".docs-start-link")).toHaveAttribute(
-            "aria-current",
-            "page",
-          );
-          await expect(page.locator(".docs-setup h2")).toHaveText([
-            "1. Add the dependency",
-            "2. Load the styles",
-            "3. Render a component",
-            "4. Mount interactions",
-          ]);
-          await expect(
-            page.getByLabel("Git dependency", { exact: true }),
-          ).toContainText('ref = "main"');
-          await expect(
-            page.getByLabel("Stylesheet link", { exact: true }),
-          ).toContainText("aoife/aoife.css");
-          const starter = page.getByLabel("Component example", { exact: true });
-          assert.equal(await starter.textContent(), starterSource);
-          const starterToggle = page
-            .locator(".docs-setup .aoife-code-viewer")
-            .filter({ has: starter })
-            .locator("summary");
-          for (const [label, language, count] of [
-            ["Git dependency", "toml", 2],
-            ["Stylesheet link", "html", 1],
-          ]) {
-            const snippet = page.getByLabel(label, { exact: true });
-            await expect(snippet.locator("code")).toHaveAttribute(
-              "data-language",
-              language,
+          if (shard.primary) {
+            await expect(page.locator(".docs-start-link")).toHaveAttribute(
+              "aria-current",
+              "page",
             );
-            await expect(snippet.locator("[data-code-number]")).toHaveCount(
-              count,
-            );
-            await expect(snippet.locator(".aoife-code-string")).not.toHaveCount(
-              0,
-            );
-          }
-          await starterToggle.focus();
-          await starterToggle.press("Enter");
-          await expect(starter).toBeHidden();
-          await starterToggle.press("Space");
-          await expect(starter).toBeVisible();
-          await expect(page.locator(".docs-category-grid")).toHaveCount(0);
-          console.log(`${label}: getting started WCAG`);
-          await accessible(page, `${label} getting started`);
-          console.log(`${label}: getting started screenshot`);
-          await page.screenshot({
-            path: `test-results/site-${name}-${scenario.width}-getting-started.png`,
-            fullPage: true,
-            animations: "disabled",
-          });
-          console.log(`${label}: navigation`);
-          await page
-            .getByRole("link", { name: "Try the Button example", exact: true })
-            .click();
-          await expect(
-            page.locator('iframe[data-ready="button"]'),
-          ).toBeVisible();
-          await page.goBack();
-          await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-            "Getting started",
-          );
-          if (scenario.width < 900)
+            await expect(page.locator(".docs-setup h2")).toHaveText([
+              "1. Add the dependency",
+              "2. Load the styles",
+              "3. Render a component",
+              "4. Mount interactions",
+            ]);
+            await expect(
+              page.getByLabel("Git dependency", { exact: true }),
+            ).toContainText('ref = "main"');
+            await expect(
+              page.getByLabel("Stylesheet link", { exact: true }),
+            ).toContainText("aoife/aoife.css");
+            const starter = page.getByLabel("Component example", {
+              exact: true,
+            });
+            assert.equal(await starter.textContent(), starterSource);
+            const starterToggle = page
+              .locator(".docs-setup .aoife-code-viewer")
+              .filter({ has: starter })
+              .locator("summary");
+            for (const [label, language, count] of [
+              ["Git dependency", "toml", 2],
+              ["Stylesheet link", "html", 1],
+            ]) {
+              const snippet = page.getByLabel(label, { exact: true });
+              await expect(snippet.locator("code")).toHaveAttribute(
+                "data-language",
+                language,
+              );
+              await expect(snippet.locator("[data-code-number]")).toHaveCount(
+                count,
+              );
+              await expect(
+                snippet.locator(".aoife-code-string"),
+              ).not.toHaveCount(0);
+            }
+            await starterToggle.focus();
+            await starterToggle.press("Enter");
+            await expect(starter).toBeHidden();
+            await starterToggle.press("Space");
+            await expect(starter).toBeVisible();
+            await expect(page.locator(".docs-category-grid")).toHaveCount(0);
+            console.log(`${label}: getting started WCAG`);
+            await accessible(page, `${label} getting started`);
+            console.log(`${label}: getting started screenshot`);
+            await page.screenshot({
+              path: `test-results/site-${name}-${scenario.width}-getting-started.png`,
+              fullPage: true,
+              animations: "disabled",
+            });
+            console.log(`${label}: navigation`);
             await page
-              .getByRole("button", { name: "Components", exact: true })
+              .getByRole("link", {
+                name: "Try the Button example",
+                exact: true,
+              })
               .click();
-          const navigation = page.getByRole("navigation", {
-            name: "Components",
-            exact: true,
-          });
-          const formGroup = navigation.getByRole("button", {
-            name: "Form",
-            exact: true,
-          });
-          assert.ok(
-            await formGroup.evaluate((node) => {
-              const group = node.closest(".docs-nav-group");
-              const heading = node.getBoundingClientRect();
-              const list = group.querySelector("ul").getBoundingClientRect();
-              const icon = node
-                .querySelector(".aoife-disclosure-icon")
-                .getBoundingClientRect();
-              return getComputedStyle(node).direction === "rtl"
-                ? heading.right - list.right >= 20 &&
-                    heading.right - icon.right >= 10
-                : list.left - heading.left >= 20 &&
-                    icon.left - heading.left >= 10;
-            }),
-            "Navigation entries must be nested and chevrons inset",
-          );
-          await expect(page.locator("#direction")).toHaveCSS(
-            "align-items",
-            "center",
-          );
-          await formGroup.click();
-          await expect(page.locator("#navigation-form-content")).toBeHidden();
-          await page
-            .getByRole("searchbox", { name: "Search components", exact: true })
-            .fill("text editor");
-          await expect(page.locator(".docs-nav-link")).toHaveText([
-            "Text Editor",
-          ]);
-          await page
-            .getByRole("navigation", { name: "Components", exact: true })
-            .getByRole("link", { name: "Text Editor", exact: true })
-            .click();
-          await expect(
-            page.locator('iframe[data-ready="texteditor"]'),
-          ).toBeVisible();
-          await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-            "Text Editor",
-          );
-          if (scenario.width < 900) {
-            await expect(page.locator("#navigation-dialog")).not.toBeVisible();
-            await page
-              .getByRole("button", { name: "Components", exact: true })
-              .click();
-          }
-          await page
-            .getByRole("searchbox", { name: "Search components", exact: true })
-            .fill("nothing-matches-this");
-          await expect(page.locator("#search-status")).toContainText(
-            `0 of ${entries.length}`,
-          );
-          await page
-            .getByRole("searchbox", { name: "Search components", exact: true })
-            .fill("");
-          if (scenario.width < 900) {
+            await expect(
+              page.locator('iframe[data-ready="button"]'),
+            ).toBeVisible();
+            await page.goBack();
+            await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+              "Getting started",
+            );
+            if (scenario.width < 900)
+              await page
+                .getByRole("button", { name: "Components", exact: true })
+                .click();
+            const navigation = page.getByRole("navigation", {
+              name: "Components",
+              exact: true,
+            });
+            const formGroup = navigation.getByRole("button", {
+              name: "Form",
+              exact: true,
+            });
+            assert.ok(
+              await formGroup.evaluate((node) => {
+                const group = node.closest(".docs-nav-group");
+                const heading = node.getBoundingClientRect();
+                const list = group.querySelector("ul").getBoundingClientRect();
+                const icon = node
+                  .querySelector(".aoife-disclosure-icon")
+                  .getBoundingClientRect();
+                return getComputedStyle(node).direction === "rtl"
+                  ? heading.right - list.right >= 20 &&
+                      heading.right - icon.right >= 10
+                  : list.left - heading.left >= 20 &&
+                      icon.left - heading.left >= 10;
+              }),
+              "Navigation entries must be nested and chevrons inset",
+            );
+            await expect(page.locator("#direction")).toHaveCSS(
+              "align-items",
+              "center",
+            );
+            await formGroup.click();
+            await expect(page.locator("#navigation-form-content")).toBeHidden();
             await page
               .getByRole("searchbox", {
                 name: "Search components",
                 exact: true,
               })
-              .press("Escape");
+              .fill("text editor");
+            await expect(page.locator(".docs-nav-link")).toHaveText([
+              "Text Editor",
+            ]);
+            await page
+              .getByRole("navigation", { name: "Components", exact: true })
+              .getByRole("link", { name: "Text Editor", exact: true })
+              .click();
             await expect(
-              page.getByRole("button", { name: "Components", exact: true }),
-            ).toBeFocused();
-          }
-          if (scenario.width >= 900) {
-            await expect(page.locator("#navigation-form-content")).toBeHidden();
-            await formGroup.click();
-          }
-          active = "component interactions";
-          console.log(`${label}: ${active}`);
-          await interactions(page);
-          active = "polish checks";
-          console.log(`${label}: ${active}`);
-          await polishChecks(page, (id) => open(page, id));
-          active = "property interactions";
-          console.log(`${label}: ${active}`);
-          await propertyInteractions(page, (id) => {
-            active = `property interactions: ${id}`;
+              page.locator('iframe[data-ready="texteditor"]'),
+            ).toBeVisible();
+            await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+              "Text Editor",
+            );
+            if (scenario.width < 900) {
+              await expect(
+                page.locator("#navigation-dialog"),
+              ).not.toBeVisible();
+              await page
+                .getByRole("button", { name: "Components", exact: true })
+                .click();
+            }
+            await page
+              .getByRole("searchbox", {
+                name: "Search components",
+                exact: true,
+              })
+              .fill("nothing-matches-this");
+            await expect(page.locator("#search-status")).toContainText(
+              `0 of ${entries.length}`,
+            );
+            await page
+              .getByRole("searchbox", {
+                name: "Search components",
+                exact: true,
+              })
+              .fill("");
+            if (scenario.width < 900) {
+              await page
+                .getByRole("searchbox", {
+                  name: "Search components",
+                  exact: true,
+                })
+                .press("Escape");
+              await expect(
+                page.getByRole("button", { name: "Components", exact: true }),
+              ).toBeFocused();
+            }
+            if (scenario.width >= 900) {
+              await expect(
+                page.locator("#navigation-form-content"),
+              ).toBeHidden();
+              await formGroup.click();
+            }
+            active = "component interactions";
             console.log(`${label}: ${active}`);
-            return open(page, id);
-          });
-          active = "feedback checks";
-          console.log(`${label}: ${active}`);
-          await feedbackChecks(page, (id) => open(page, id));
-          active = "refinements";
-          console.log(`${label}: ${active}`);
-          await refinements(page, (id) => open(page, id));
-          for (const entry of entries) {
+            await interactions(page);
+            active = "polish checks";
+            console.log(`${label}: ${active}`);
+            await polishChecks(page, (id) => open(page, id));
+            active = "property interactions";
+            console.log(`${label}: ${active}`);
+            await propertyInteractions(page, (id) => {
+              active = `property interactions: ${id}`;
+              console.log(`${label}: ${active}`);
+              return open(page, id);
+            });
+            active = "feedback checks";
+            console.log(`${label}: ${active}`);
+            await feedbackChecks(page, (id) => open(page, id));
+            active = "refinements";
+            console.log(`${label}: ${active}`);
+            await refinements(page, (id) => open(page, id));
+          }
+          for (const entry of shard.entries) {
             active = entry.id;
             console.log(
               `${label} ${active}: ${entry.examples.length} presets and WCAG`,
@@ -942,60 +965,68 @@ try {
               });
             }
           }
-          await open(page, "button");
-          await open(page, "slider");
-          await page.goBack();
-          await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-            "Button",
-          );
-          await page.reload();
-          await expect(
-            page.locator('iframe[data-ready="button"]'),
-          ).toBeVisible();
-          assert.equal(
-            await page.locator("body").getAttribute("data-theme"),
-            scenario.theme,
-          );
-          assert.equal(
-            await page.locator("html").getAttribute("dir"),
-            scenario.direction,
-          );
-          const skip = page.getByRole("link", {
-            name: "Skip to content",
-            exact: true,
-          });
-          await skip.focus();
-          await skip.press("Enter");
-          await expect(page.locator("#main")).toBeFocused();
-          assert.equal(new URL(page.url()).hash, "#/lustre/components/button");
-          // The technology lives in the route, so links share it.
-          await page.evaluate(() => {
-            location.hash = "#/react/components/button";
-          });
-          await expect(page.locator("#technology")).toHaveValue("react");
-          await page.evaluate(() => {
-            const select = document.getElementById("technology");
-            select.value = "lustre";
-            select.dispatchEvent(new Event("change"));
-          });
-          assert.equal(new URL(page.url()).hash, "#/lustre/components/button");
-          await accessible(page, `${label} component shell`);
-          await page.evaluate(() => {
-            location.hash = "#/components/not-a-component";
-          });
-          await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-            "Component not found",
-          );
-          await page
-            .locator("#main")
-            .getByRole("link", { name: "Getting started", exact: true })
-            .click();
-          await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-            "Getting started",
-          );
+          if (shard.primary) {
+            await open(page, "button");
+            await open(page, "slider");
+            await page.goBack();
+            await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+              "Button",
+            );
+            await page.reload();
+            await expect(
+              page.locator('iframe[data-ready="button"]'),
+            ).toBeVisible();
+            assert.equal(
+              await page.locator("body").getAttribute("data-theme"),
+              scenario.theme,
+            );
+            assert.equal(
+              await page.locator("html").getAttribute("dir"),
+              scenario.direction,
+            );
+            const skip = page.getByRole("link", {
+              name: "Skip to content",
+              exact: true,
+            });
+            await skip.focus();
+            await skip.press("Enter");
+            await expect(page.locator("#main")).toBeFocused();
+            assert.equal(
+              new URL(page.url()).hash,
+              "#/lustre/components/button",
+            );
+            // The technology lives in the route, so links share it.
+            await page.evaluate(() => {
+              location.hash = "#/react/components/button";
+            });
+            await expect(page.locator("#technology")).toHaveValue("react");
+            await page.evaluate(() => {
+              const select = document.getElementById("technology");
+              select.value = "lustre";
+              select.dispatchEvent(new Event("change"));
+            });
+            assert.equal(
+              new URL(page.url()).hash,
+              "#/lustre/components/button",
+            );
+            await accessible(page, `${label} component shell`);
+            await page.evaluate(() => {
+              location.hash = "#/components/not-a-component";
+            });
+            await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+              "Component not found",
+            );
+            await page
+              .locator("#main")
+              .getByRole("link", { name: "Getting started", exact: true })
+              .click();
+            await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+              "Getting started",
+            );
+          }
           assert.deepEqual(errors, [], label);
           console.log(
-            `${label}: ${entries.length} routes, source, interactions, clipboard and WCAG checks PASS`,
+            `${label}${shard.suffix}: ${shard.entries.length} routes, source and WCAG checks PASS`,
           );
         } catch (error) {
           const failure = new Error(`${label} ${active}: ${error.message}`, {
@@ -1003,7 +1034,7 @@ try {
           });
           await reportFailure(
             page,
-            `test-results/site-${name}-${scenario.width}-failure.png`,
+            `test-results/site-${name}-${scenario.width}${shard.suffix}-failure.png`,
             failure,
           );
           throw failure;

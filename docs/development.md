@@ -66,3 +66,9 @@ browser downloads, and cancels superseded quality runs. Shared catalogue layout
 checks run once per browser, in the mobile cell. Failure screenshots have a bounded
 capture time and cannot replace the original error. The verified build excludes
 compiler-private symlinks so it can be replayed outside the original runner.
+
+Catalogue CI routes are partitioned with `SHARD=1/2` and `SHARD=2/2` at each
+viewport. The first shard owns navigation, interaction and shared viewport checks.
+Together they retain every route and preset. An unsharded local run still checks
+everything. Framework catalogue parity runs separately from native adapter and
+timing checks, so those jobs can use independent runners without measurement noise.
