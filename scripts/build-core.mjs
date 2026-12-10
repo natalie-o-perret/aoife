@@ -22,5 +22,6 @@ for (const name of ["index", "legacy"])
   await cp(`packages/core/src/${name}.d.ts`, `${outdir}/${name}.d.ts`);
 await cp("priv/aoife.css", `${outdir}/aoife.css`);
 await cp("priv/ICON-NOTICES.md", `${outdir}/ICON-NOTICES.md`);
+await cp("LICENSE", `${outdir}/LICENSE`);
 await cp("priv/fonts", `${outdir}/fonts`, { recursive: true });
 await buildElements(outdir);

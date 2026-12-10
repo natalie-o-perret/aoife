@@ -3,6 +3,9 @@
 The APIs are experimental. npm and Hex packages are not published yet.
 Do not treat example registry commands as an existing release.
 
+Aoife source and npm packages use the MIT licence. Bundled third-party code,
+icons and fonts retain their own licences and notices.
+
 `npm run check:versions` aligns the Gleam package, four npm packages, Core
 dependencies and the lockfile. Consumers must use matching source and npm assets.
 
@@ -14,7 +17,7 @@ The manual `Prepare npm release` workflow defaults to verification and tarballs
 only. Before enabling publication:
 
 - Confirm ownership of the `@aoife` scope
-- Choose the root licence and add its identifier to each package
+- Keep the MIT licence text in every packed npm package
 - Configure the `npm` environment's required reviewers
 - Configure trusted publishing or an `NPM_TOKEN`
 - Obtain explicit publication approval

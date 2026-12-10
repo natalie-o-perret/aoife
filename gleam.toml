@@ -1,5 +1,6 @@
 name = "aoife"
 version = "0.1.0"
+licences = ["MIT"]
 description = "Aoife components, styles and browser interactions for Lustre."
 target = "javascript"
 gleam = ">= 1.19.2"
