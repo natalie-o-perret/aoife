@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { chromium, firefox, webkit } from "playwright";
 import { serve } from "../browser/server.mjs";
+import { captureSnapshot } from "./technology-snapshot.mjs";
 
 const entries = JSON.parse(await readFile("dist/catalogue.json", "utf8"));
 const technologies = (
@@ -30,55 +31,17 @@ async function snapshot(page, entry, technology) {
   );
   if (entry.id === "codeeditor")
     await page.waitForSelector('[data-code-editor][data-editor-state="ready"]');
-  const result = await page.evaluate(async (values) => {
-    // Tooltip popovers attach to whichever root owns interactions.
-    const html = () => {
-      const copy = document.getElementById("demo-root")?.cloneNode(true);
-      for (const tooltip of copy?.querySelectorAll(".tooltip-popover") ?? [])
-        tooltip.remove();
-      // The chart engine animates its own drawing and stamps a timestamp id.
-      for (const chart of copy?.querySelectorAll("[_echarts_instance_]") ??
-        []) {
-        chart.removeAttribute("_echarts_instance_");
-        chart.replaceChildren();
-      }
-      // Monaco owns cursor DOM and runtime CSS variables, not the controlled config.
-      for (const editor of copy?.querySelectorAll("[data-code-editor]") ?? []) {
-        editor.replaceChildren();
-        for (const name of [...editor.style])
-          if (name.startsWith("--vscode-") || name.startsWith("--code-editor"))
-            editor.style.removeProperty(name);
-      }
-      // Overlay placement is measured from live layout on its own schedule.
-      for (const overlay of copy?.querySelectorAll('[style*="inset"]') ?? [])
-        overlay.style.removeProperty("inset");
-      return copy?.outerHTML;
-    };
-    // Reagent and Angular batch renders, and images change overlay sizes.
-    const settled = async () => {
-      // Off-screen lazy images never load, and Chromium never settles their decode.
-      await Promise.all(
-        [...document.images]
-          .filter((image) => image.loading !== "lazy")
-          .map((image) => image.decode().catch(() => {})),
+  const initial = await captureSnapshot(page, entry.id);
+  await page.evaluate((values) => {
+    document
+      .getElementById("demo-root")
+      ?.dispatchEvent(
+        new CustomEvent("aoife-properties", { bubbles: true, detail: values }),
       );
-      for (let frame = 0; frame < 4; frame++)
-        await new Promise(requestAnimationFrame);
-      return html();
-    };
-    const root = document.getElementById("demo-root");
-    const initial = await settled();
-    root?.dispatchEvent(
-      new CustomEvent("aoife-properties", { bubbles: true, detail: values }),
-    );
-    return {
-      ready: document.documentElement.dataset.ready,
-      technology: document.documentElement.dataset.technology,
-      rendered: Boolean(root?.children.length),
-      initial,
-      configured: await settled(),
-    };
   }, entry.examples.at(-1).values);
+  const { html, ...result } = await captureSnapshot(page, entry.id);
+  result.initial = initial.html;
+  result.configured = html;
   page.off("pageerror", listener);
   if (process.env.TRACE)
     console.error(`done ${technology} ${entry.id} ${Date.now() - started}ms`);
@@ -101,6 +64,35 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
   ",",
 )) {
   assert.ok(engines[name], `Unknown browser: ${name}`);
+  test(`${name}: snapshots await lazy icon metadata`, async () => {
+    const browser = await engines[name].launch();
+    try {
+      const page = await browser.newPage({ reducedMotion: "reduce" });
+      await page.route("**/icon-packs/emoji.txt", async (route) => {
+        const response = await route.fetch();
+        // Model the slow response that outlives the old four-frame assumption.
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        await route.fulfill({ response });
+      });
+      await page.goto(
+        `${server.url}/aoife/preview.html?component=icons&tech=lustre`,
+      );
+      await page.waitForFunction(() => document.documentElement.dataset.ready);
+      await page.evaluate(() => {
+        const root = document.getElementById("demo-root");
+        root.dispatchEvent(
+          new CustomEvent("aoife-properties", {
+            bubbles: true,
+            detail: { pack: "emoji", query: "flag" },
+          }),
+        );
+      });
+      const result = await captureSnapshot(page, "icons");
+      assert.match(result.html, /matches, [1-9]\d* icons in the pack/);
+    } finally {
+      await browser.close();
+    }
+  });
   test(`${name}: every catalogue example runs in every framework host`, async () => {
     const browser = await engines[name].launch({ headless: true });
     try {
