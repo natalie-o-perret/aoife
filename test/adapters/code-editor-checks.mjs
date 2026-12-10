@@ -18,7 +18,18 @@ export async function checkEditor(page, framework, label) {
     .poll(() => page.evaluate(() => readCode()))
     .toBe("const updated = 2;");
   const changes = await page.evaluate(() => changes);
-  await page.evaluate(() => setCode("const external = 3;"));
+  const rendered = await page.evaluate(() => {
+    setCode("const external = 3;");
+    return document
+      .querySelector(".view-lines")
+      .textContent.replaceAll("\u00a0", " ");
+  });
+  if (framework === "vanilla")
+    assert.equal(
+      rendered,
+      "const external = 3;",
+      "controlled text renders in its update frame",
+    );
   await expect(page.locator(".view-lines")).toContainText(
     "const external = 3;",
   );

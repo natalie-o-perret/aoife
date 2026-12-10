@@ -45,6 +45,7 @@ export function createEditor(monaco, host, initial, changed) {
           writing = false;
         }
         editor.restoreViewState(selection);
+        editor.render();
       }
       const root = host.closest(".aoife");
       applyTheme(monaco, host, root?.dataset.theme === "dark");
