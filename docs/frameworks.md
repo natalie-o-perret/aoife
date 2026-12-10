@@ -6,34 +6,9 @@ Reagent source live alongside it in this repository.
 
 ## Build local npm packages
 
-Use the Node version from `.nvmrc` and Gleam 1.19.2 or newer. From the repository root:
-
-```sh
-npm ci --ignore-scripts
-npm run build:adapters
-mkdir -p test-results/packages
-npm pack --workspaces --pack-destination test-results/packages
-```
-
-Install the core tarball and your framework's adapter tarball in the consuming app.
-For example, substitute the actual checkout path below:
-
-```sh
-npm install /path/to/meridian/test-results/packages/meridian-ui-core-0.1.0.tgz /path/to/meridian/test-results/packages/meridian-ui-react-0.1.0.tgz
-```
-
-Install the matching framework in the app as usual. These are local packages, not
-registry releases. Packing avoids duplicate framework instances from linked
-development directories.
-
-Import the CSS once through your bundler:
-
-```js
-import "@meridian-ui/core/styles.css";
-```
-
-The stylesheet references the font shipped beside it. Keep those relative paths
-intact when copying assets instead of using a bundler. No remote font is needed.
+See [installation](installation.md) for normal npm, Yarn, pnpm and Bun commands,
+supported peers, stylesheet loading and current tested tarballs. Registry
+publication is pending. Keep Core and adapter versions aligned.
 
 ## Pick an integration
 
@@ -45,7 +20,7 @@ intact when copying assets instead of using a bundler. No remote font is needed.
   `v-model:value` for tabs and `v-model:open` for dialogs.
 - [Angular](../adapters/angular/README.md): standalone directives on native controls
   and standalone dialog/tabs components. Native controls keep Angular form support.
-- [Lustre](../README.md#use-with-lustre): the unchanged root Gleam package.
+- [Lustre](lustre.md): the root Gleam package, copied assets and interaction mount.
 
 Each new adapter covers Root, Button, Input, Textarea, Select, Card, Badge, Message,
 Dialog, Tabs and CodeEditor. Other components are available through `View`.
@@ -168,39 +143,11 @@ use plain text. Loading or failing to load the engine does not discard edits.
 
 ## Run and verify the examples
 
-```sh
-npm run build:adapter-examples
-npm run serve:adapters
-npm run test:adapters
-npm run test:adapters:browser
-npm run test:views:browser
-npm run build:site
-npm run test:catalogue-views
-npm run test:site:technologies
-```
-
-Reagent and catalogue builds need Java 21 and Clojure CLI 1.12.5.1664. The other builds only need Node. The browser
-suite needs Playwright's Chromium, Firefox and WebKit. `BROWSER=chromium` and
-`ADAPTER=react` select a focused run after building the gallery.
-
-The suite covers native editing and validation, controlled updates, keyboard tabs,
-modal focus and Escape, unmount/remount, light/dark themes, RTL, desktop/narrow
-layouts, emulated portrait/landscape touch and automated accessibility checks. It also measures in-page click/key to
-painted updates with reduced motion, using an initial p95 budget of 100ms. These
-new integrations have no previous baseline. There is no claimed speed-up.
+Follow [development and verification](development.md). It covers builds, pinned
+tools, local examples, all three browsers and the unchanged 100ms timing budget.
+Keep real-device and manual screen-reader claims separate from automated coverage.
 
 ## Versioning and releases
 
-`npm run check:versions` keeps the Gleam package, all four npm packages, their Core
-dependencies and the lockfile aligned. Use matching source and npm assets in apps.
-
-Quality builds packages, catalogue assets and browser fixtures once. Browser jobs
-download that build instead of recompiling it. Pages uses the same successful
-`main` build. The packed-consumer test installs the tarballs kept in the
-`npm-packages` workflow artifact, outside the workspaces.
-
-The manual `Prepare npm release` workflow defaults to verification and tarballs
-only. Before enabling publication, confirm ownership of the `@meridian-ui` scope,
-choose a root licence and add its identifier to each npm package. Publication
-refuses missing licence metadata. Configure the `npm` environment with required
-reviewers and an `NPM_TOKEN`, or npm trusted publishing for this workflow.
+Use matching source and assets. See [releases](releases.md) for tested package
+artifacts, version alignment, licence/scope checks and explicit publication approval.

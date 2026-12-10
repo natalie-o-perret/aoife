@@ -1,6 +1,16 @@
 {
   "name": "@meridian-ui/vue",
   "version": "0.1.0",
+  "description": "Typed Meridian components and shared views for Vue.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/natalie-o-perret/meridian.git",
+    "directory": "adapters/vue"
+  },
+  "homepage": "https://natalie-o-perret.github.io/meridian/",
+  "bugs": {
+    "url": "https://github.com/natalie-o-perret/meridian/issues"
+  },
   "type": "module",
   "files": [
     "dist"

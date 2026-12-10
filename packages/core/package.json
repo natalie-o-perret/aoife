@@ -1,6 +1,16 @@
 {
   "name": "@meridian-ui/core",
   "version": "0.1.0",
+  "description": "Shared Meridian components, styles and browser interactions.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/natalie-o-perret/meridian.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://natalie-o-perret.github.io/meridian/",
+  "bugs": {
+    "url": "https://github.com/natalie-o-perret/meridian/issues"
+  },
   "type": "module",
   "files": [
     "dist"

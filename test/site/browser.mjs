@@ -25,9 +25,9 @@ assert.ok(
 );
 const scenarios = catalogueScenarios(process.env.WIDTH);
 await mkdir("test-results", { recursive: true });
-const server = await serve("dist", "/gleam-lustre-meridian-ui/");
+const server = await serve("dist", "/meridian/");
 const origin = new URL(server.url).origin;
-const base = `${server.url}/gleam-lustre-meridian-ui/`;
+const base = `${server.url}/meridian/`;
 
 async function accessible(frame, label) {
   await frame.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });

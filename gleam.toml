@@ -3,7 +3,7 @@ version = "0.1.0"
 description = "The small Lustre UI library behind the Meridian dashboard."
 target = "javascript"
 gleam = ">= 1.19.2"
-repository = { type = "github", user = "natalie-o-perret", repo = "gleam-lustre-meridian-ui" }
+repository = { type = "github", user = "natalie-o-perret", repo = "meridian" }
 
 [dependencies]
 gleam_stdlib = ">= 1.0.0 and < 2.0.0"

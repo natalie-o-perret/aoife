@@ -1,8 +1,7 @@
 import { snippet_markup } from "../examples/catalogue/build/dev/javascript/meridian_catalogue/catalogue_docs.mjs";
 import { hostFile } from "./technologies.mjs";
 
-const repository =
-  "https://github.com/natalie-o-perret/gleam-lustre-meridian-ui";
+const repository = "https://github.com/natalie-o-perret/meridian";
 const counterTree = `const tree = (count: number) =>
   node<number>("section", { className: "meridian-ui" }, [
     primary(
@@ -121,6 +120,11 @@ const dispose = ${technology === "angular" ? "await " : ""}start(
 /** Setup steps for the selected framework. Lustre keeps its own page. */
 export function gettingStartedMarkup(technology, name) {
   const { counter, language } = guides[technology];
+  const adapter = technology === "reagent" ? "react" : technology;
+  const packages =
+    technology === "vanilla"
+      ? "@meridian-ui/core"
+      : `@meridian-ui/core @meridian-ui/${adapter}`;
   const styles =
     technology === "reagent"
       ? snippet_markup(
@@ -136,14 +140,14 @@ export function gettingStartedMarkup(technology, name) {
   return `
     <header class="docs-component-heading">
       <p class="eyebrow">Meridian UI</p><h1>Getting started with ${name}</h1>
-      <p class="docs-lead">Build the local packages, load the styles and render a component tree that ${name} owns.</p>
+      <p class="docs-lead">Install Meridian, load the styles and render a component tree that ${name} owns.</p>
     </header>
     <div class="docs-setup">
       <section aria-labelledby="setup-packages">
-        <h2 id="setup-packages">1. Build the packages</h2>
-        <p>The npm packages are not on a registry yet. Build them from a checkout with Node from <code>.nvmrc</code> and Gleam 1.19.2 or newer, then install the core tarball and ${technology === "reagent" ? "the React adapter tarball. Add <code>adapters/reagent</code> as a local ClojureScript dependency" : "your adapter tarball"}.</p>
-        ${snippet_markup("Build local packages", "shell", "npm ci --ignore-scripts\nnpm run build:adapters\nnpm pack --workspaces --pack-destination test-results/packages")}
-        <p><a href="${repository}/blob/main/docs/frameworks.md">Read the framework guide</a> for install paths and versions.</p>
+        <h2 id="setup-packages">1. Install the packages</h2>
+        <p>Registry publication is pending. Until release, <a href="${repository}/blob/main/docs/installation.md#local-packages">install the tested local tarballs</a>. The commands below are the normal registry interface after publication. Choose one package manager in an existing ${name} application.</p>
+        ${snippet_markup("Package managers", "shell", ["npm install", "yarn add", "pnpm add", "bun add"].map((command) => `${command} ${packages}`).join("\n"))}
+        <p>Keep your framework's peer dependencies in the application. ${technology === "reagent" ? `Add the matching <a href="${repository}/blob/main/adapters/reagent/README.md#install">Reagent source dependency</a> too.` : ""} See <a href="${repository}/blob/main/docs/installation.md">installation</a> for versions and <a href="${repository}/blob/main/docs/frameworks.md">the framework guide</a> for DOM ownership.</p>
       </section>
       <section aria-labelledby="setup-styles">
         <h2 id="setup-styles">2. Load the styles</h2>

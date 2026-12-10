@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { serve } from "../browser/server.mjs";
 import { validateProperties } from "../../site/catalogue-properties.mjs";
 import { createHash } from "node:crypto";
+import { gettingStartedMarkup } from "../../site/technology-docs.mjs";
 
 const entries = JSON.parse(await readFile("dist/catalogue.json", "utf8"));
 const assets = await readdir("dist/assets", { recursive: true });
@@ -18,6 +19,27 @@ for (const [page, name] of [
   if (page === "index")
     assert.match(html, /data-preview-version="[a-f0-9]{12}"/);
 }
+
+test("framework setup documents package managers and the current tarball fallback", () => {
+  for (const [technology, packageName] of [
+    ["vanilla", "core"],
+    ["react", "react"],
+    ["reagent", "react"],
+    ["vue", "vue"],
+    ["angular", "angular"],
+  ]) {
+    const markup = gettingStartedMarkup(technology, technology);
+    const text = markup.replace(/<[^>]*>/g, "");
+    const packages = `@meridian-ui/core${packageName === "core" ? "" : ` @meridian-ui/${packageName}`}`;
+    for (const command of ["npm install", "yarn add", "pnpm add", "bun add"])
+      assert.ok(text.includes(`${command} ${packages}`), technology);
+    assert.ok(text.includes("Registry publication is pending"), technology);
+    assert.ok(
+      markup.includes("/docs/installation.md#local-packages"),
+      technology,
+    );
+  }
+});
 
 test("all JavaScript URLs are content-hashed, including lazy examples", async () => {
   for (const [name, path] of scripts) {
@@ -147,7 +169,7 @@ test("every page has a public API or platform reference, editable properties and
 });
 
 test("the site and sources are served beneath a repository prefix with correct MIME types", async () => {
-  const server = await serve("dist", "/gleam-lustre-meridian-ui/");
+  const server = await serve("dist", "/meridian/");
   try {
     for (const [path, type] of [
       ["", "text/html"],
@@ -157,9 +179,7 @@ test("the site and sources are served beneath a repository prefix with correct M
       ["source/forms.gleam", "text/plain"],
       ["licences.txt", "text/plain"],
     ]) {
-      const response = await fetch(
-        `${server.url}/gleam-lustre-meridian-ui/${path}`,
-      );
+      const response = await fetch(`${server.url}/meridian/${path}`);
       assert.equal(response.status, 200, path);
       assert.equal(response.headers.get("content-type"), type);
     }

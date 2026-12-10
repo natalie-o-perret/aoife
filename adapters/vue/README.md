@@ -3,6 +3,22 @@
 Vue components from the same Meridian repository and stylesheet as Lustre,
 Reagent, React and Angular. Requires Vue 3.5 or newer.
 
+## Install
+
+Choose your package manager in an existing Vue 3.5 application:
+
+Registry publication is pending. Use the tested tarballs until release.
+See [installation](https://github.com/natalie-o-perret/meridian/blob/main/docs/installation.md).
+
+```sh
+npm install @meridian-ui/core @meridian-ui/vue
+yarn add @meridian-ui/core @meridian-ui/vue
+pnpm add @meridian-ui/core @meridian-ui/vue
+bun add @meridian-ui/core @meridian-ui/vue
+```
+
+## Quick start
+
 ```vue
 <script setup lang="ts">
 import "@meridian-ui/core/styles.css";
@@ -66,7 +82,7 @@ Do not run the legacy Meridian mount/enhancer over Vue-owned children.
   Hidden panels stay mounted, including local form state.
 - `CodeEditor`: controlled `modelValue` / `update:modelValue`, or `v-model`.
   Supply a `label` and optional `language`, `readOnly`, `disabled`, `lineNumbers`,
-  `wordWrap` and `minimap`. See [code editor setup](../../docs/frameworks.md#code-editor).
+  `wordWrap` and `minimap`. See [code editor setup](https://github.com/natalie-o-perret/meridian/blob/main/docs/frameworks.md#code-editor).
 
 Native attributes, styles, classes, events, disabled states and validation pass
 through. Vue template refs return the component instance. Its `$el` is the native

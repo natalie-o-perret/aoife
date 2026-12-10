@@ -4,7 +4,28 @@ The `meridian-ui.reagent` namespace wraps `@meridian-ui/react` with Reagent Hicc
 It targets Reagent 1.3.0 and 2.0.1 with React 18.3.1. Use the same core stylesheet.
 No runtime shadow-cljs or re-frame dependency is required.
 
-Add this directory as a local Clojure dependency, install the npm packages
+## Install
+
+Add `adapters/reagent` as a Git Clojure dependency from
+`https://github.com/natalie-o-perret/meridian.git`, with an immutable `:git/sha`
+and `:deps/root "adapters/reagent"`.
+
+Install the matching React adapter in your application with one package manager:
+
+Registry publication is pending. Use matching tested Core/React tarballs until
+release. See [installation](https://github.com/natalie-o-perret/meridian/blob/main/docs/installation.md).
+
+```sh
+npm install @meridian-ui/core @meridian-ui/react react@18.3.1 react-dom@18.3.1
+yarn add @meridian-ui/core @meridian-ui/react react@18.3.1 react-dom@18.3.1
+pnpm add @meridian-ui/core @meridian-ui/react react@18.3.1 react-dom@18.3.1
+bun add @meridian-ui/core @meridian-ui/react react@18.3.1 react-dom@18.3.1
+```
+
+## Quick start
+
+For a local checkout, add this directory as a local Clojure dependency and install
+the npm packages
 `@meridian-ui/react`, `@meridian-ui/core`, `react` and `react-dom`, and include
 `@meridian-ui/core/styles.css` in your app. In this repository, npm workspaces
 already provide these packages after building core and React.

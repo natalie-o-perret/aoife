@@ -2,7 +2,7 @@
 
 Meridian UI provides styled Gleam and Lustre components built on native browser
 semantics. Load `priv/meridian-ui.css` once inside a `.meridian-ui` root. The same
-defaults apply in an application and in the [live catalogue](https://natalie-o-perret.github.io/gleam-lustre-meridian-ui/).
+defaults apply in an application and in the [live catalogue](https://natalie-o-perret.github.io/meridian/).
 
 - **Base**: a Meridian component with the behaviour described below.
 - **Platform**: an existing HTML or Lustre feature, demonstrated without a wrapper.

@@ -3,6 +3,22 @@
 Standalone Angular 21 directives and components, using the same Meridian core and
 stylesheet as the other adapters. No global mount is needed.
 
+## Install
+
+Choose your package manager in an existing Angular 21 application:
+
+Registry publication is pending. Use the tested tarballs until release.
+See [installation](https://github.com/natalie-o-perret/meridian/blob/main/docs/installation.md).
+
+```sh
+npm install @meridian-ui/core @meridian-ui/angular
+yarn add @meridian-ui/core @meridian-ui/angular
+pnpm add @meridian-ui/core @meridian-ui/angular
+bun add @meridian-ui/core @meridian-ui/angular
+```
+
+## Components
+
 Import `@meridian-ui/core/styles.css` once in your application's global styles.
 Import the standalone classes you use from `@meridian-ui/angular`:
 
@@ -26,7 +42,7 @@ on the actual input/select/textarea with your usual Angular forms imports.
 
 `CodeEditor` provides a `ControlValueAccessor` for `formControl`, disabled and
 touched state. Import `ReactiveFormsModule` when using reactive forms.
-See [code editor setup](../../docs/frameworks.md#code-editor).
+See [code editor setup](https://github.com/natalie-o-perret/meridian/blob/main/docs/frameworks.md#code-editor).
 
 ## Controlled components
 

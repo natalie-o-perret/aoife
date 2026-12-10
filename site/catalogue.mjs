@@ -20,8 +20,7 @@ import {
   is_dark,
 } from "../examples/catalogue/build/dev/javascript/meridian_ui/meridian_ui/theme.mjs";
 
-const repository =
-  "https://github.com/natalie-o-perret/gleam-lustre-meridian-ui";
+const repository = "https://github.com/natalie-o-perret/meridian";
 const root = document.body;
 document.getElementById("github-icon").innerHTML = github_markup();
 const closeAppearance = appearanceMenu();
@@ -508,7 +507,7 @@ function gettingStarted() {
         ${code_markup("Mount after rendering", 'let dispose = meridian_ui.mount("app-ui", fn(_) { Nil }, fn() { Nil })')}
         <p>Call <code>dispose()</code> if you shut down the app without removing its root. The two callbacks let your app react to system theme and desktop layout changes.</p>
       </section>
-      <p><a href="#/components/button">Try the Button example</a>, find a component in the navigation, or <a href="${repository}#shell-and-lifecycle">read the lifecycle guide</a>.</p>
+      <p><a href="#/components/button">Try the Button example</a>, find a component in the navigation, or <a href="${repository}/blob/main/docs/layout.md">read the lifecycle guide</a>.</p>
     </div>`;
 }
 
@@ -541,7 +540,7 @@ function component(entry) {
   const api = document.getElementById("api-source");
   api.href = entry.module
     ? `${repository}/blob/main/src/${entry.module}.gleam`
-    : `${repository}#use-it`;
+    : `${repository}/blob/main/docs/lustre.md`;
   const example = document.getElementById("example-source");
   example.href =
     technology === "lustre"
