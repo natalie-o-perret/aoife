@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { expect } from "playwright/test";
 import { pointerRipple, keyboardRipple } from "./ripple-feedback.mjs";
 import { rippleChoices } from "./ripple-choices.mjs";
+import { openPreview } from "./preview-navigation.mjs";
 
 export async function rippleChecks(browser, name, base) {
   for (const width of [1440, 390]) {
@@ -25,11 +26,7 @@ export async function rippleChecks(browser, name, base) {
         width,
       );
       await page.goto(`${base}#/components/button`);
-      const open = async (id) => {
-        await page.evaluate((id) => (location.hash = `#/components/${id}`), id);
-        await expect(page.locator(`iframe[data-ready="${id}"]`)).toBeVisible();
-        return (await page.locator("iframe").elementHandle()).contentFrame();
-      };
+      const open = (id) => openPreview(page, id);
       await open("button");
       if (width < 900) await page.locator("#open-navigation").click();
       const link = page.locator('.docs-nav-link[data-component="checkbox"]');

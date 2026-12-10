@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { expect } from "playwright/test";
+import { previewFrame } from "./preview-navigation.mjs";
 
 async function rendered(page, frame) {
   await page.locator("iframe").scrollIntoViewIfNeeded();
@@ -82,7 +83,7 @@ export async function propertyInteractions(page, open) {
     .getByRole("button", { name: "Reset example", exact: true })
     .click();
   await expect(page.locator('iframe[data-ready="button"]')).toBeVisible();
-  frame = await (await page.locator("iframe").elementHandle()).contentFrame();
+  frame = previewFrame(page);
   await expect(
     frame.getByRole("button", { name: "Create project", exact: true }),
   ).toBeEnabled();

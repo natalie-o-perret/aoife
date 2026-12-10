@@ -10,6 +10,8 @@ import { propertyChecks, propertyInteractions } from "./properties.mjs";
 import { feedbackChecks } from "./feedback.mjs";
 import { refinements } from "./refinements.mjs";
 import { layoutChecks } from "./layouts.mjs";
+import { openPreview as open } from "./preview-navigation.mjs";
+import { reportFailure } from "../browser/failure.mjs";
 
 const require = createRequire(import.meta.url);
 const entries = JSON.parse(await readFile("dist/catalogue.json", "utf8"));
@@ -24,6 +26,7 @@ assert.ok(
   "Unknown browser",
 );
 const scenarios = catalogueScenarios(process.env.WIDTH);
+const sharedChecks = scenarios.some((scenario) => scenario.width === 320);
 await mkdir("test-results", { recursive: true });
 const server = await serve("dist", "/aoife/");
 const origin = new URL(server.url).origin;
@@ -54,14 +57,6 @@ async function accessible(frame, label) {
     }));
   });
   assert.deepEqual(violations, [], label);
-}
-
-async function open(page, id) {
-  await page.evaluate((id) => {
-    location.hash = `#/components/${id}`;
-  }, id);
-  await expect(page.locator(`iframe[data-ready="${id}"]`)).toBeVisible();
-  return (await page.locator("iframe").elementHandle()).contentFrame();
 }
 
 async function setTheme(page, preference) {
@@ -617,7 +612,7 @@ try {
   for (const name of browsers) {
     const browser = await engines[name].launch();
     try {
-      await layoutChecks(browser, base);
+      if (sharedChecks) await layoutChecks(browser, base);
       for (const scenario of scenarios) {
         const context = await browser.newContext({
           viewport: { width: scenario.width, height: 1000 },
@@ -813,7 +808,11 @@ try {
           await polishChecks(page, (id) => open(page, id));
           active = "property interactions";
           console.log(`${label}: ${active}`);
-          await propertyInteractions(page, (id) => open(page, id));
+          await propertyInteractions(page, (id) => {
+            active = `property interactions: ${id}`;
+            console.log(`${label}: ${active}`);
+            return open(page, id);
+          });
           active = "feedback checks";
           console.log(`${label}: ${active}`);
           await feedbackChecks(page, (id) => open(page, id));
@@ -999,19 +998,21 @@ try {
             `${label}: ${entries.length} routes, source, interactions, clipboard and WCAG checks PASS`,
           );
         } catch (error) {
-          await page.screenshot({
-            path: `test-results/site-${name}-${scenario.width}-failure.png`,
-            fullPage: true,
-          });
-          throw new Error(`${label} ${active}: ${error.message}`, {
+          const failure = new Error(`${label} ${active}: ${error.message}`, {
             cause: error,
           });
+          await reportFailure(
+            page,
+            `test-results/site-${name}-${scenario.width}-failure.png`,
+            failure,
+          );
+          throw failure;
         } finally {
           await context.close();
         }
       }
       // Keep shared checks on the shorter mobile job without duplicating them.
-      if (scenarios.some((scenario) => scenario.width === 320)) {
+      if (sharedChecks) {
         await fallbackChecks(browser, name);
         await viewportChecks(browser, name, base);
       }

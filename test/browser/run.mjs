@@ -12,6 +12,7 @@ import { pro } from "./pro.mjs";
 import { feedback } from "./feedback.mjs";
 import { forms } from "./forms.mjs";
 import { panels } from "./panels.mjs";
+import { reportFailure } from "./failure.mjs";
 
 const require = createRequire(import.meta.url);
 const engines = { chromium, firefox, webkit };
@@ -180,10 +181,11 @@ try {
               });
             console.log(`${label}: PASS`);
           } catch (error) {
-            await page.screenshot({
-              path: `test-results/${name}-${suite.name}-${scenario.width}-${scenario.direction}.png`,
-              fullPage: true,
-            });
+            await reportFailure(
+              page,
+              `test-results/${name}-${suite.name}-${scenario.width}-${scenario.direction}-failure.png`,
+              error,
+            );
             throw error;
           } finally {
             await context.close();

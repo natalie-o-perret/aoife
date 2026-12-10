@@ -61,11 +61,7 @@ export async function layoutChecks(browser, base) {
           280,
         );
         await menu.click();
-        await page.waitForFunction(
-          () =>
-            getComputedStyle(document.querySelector(".drawer-panel"))
-              .transform === "none",
-        );
+        await expect(drawer).toHaveCSS("transform", "none");
         assert.equal(
           (await drawer.boundingBox()).y,
           (await bar.boundingBox()).y + barBox.height,
@@ -78,11 +74,7 @@ export async function layoutChecks(browser, base) {
           exact: true,
         });
         await expect(dialog).toBeVisible();
-        await page.waitForFunction(
-          () =>
-            getComputedStyle(document.querySelector(".drawer-panel"))
-              .transform === "none",
-        );
+        await expect(drawer).toHaveCSS("transform", "none");
         assert.equal(await main.evaluate((node) => node.inert), true);
         assert.equal(
           (await root.locator(".drawer-backdrop").boundingBox()).y,
