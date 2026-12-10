@@ -359,7 +359,6 @@
     border: 1px solid var(--border);
     border-radius: var(--radius, 16px);
     background: var(--panel);
-    box-shadow: var(--shadow);
     transition:
       background-color 240ms,
       border-color 240ms,
