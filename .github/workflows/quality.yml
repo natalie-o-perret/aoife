@@ -137,7 +137,7 @@ jobs:
       - run: node --test test/browser/context-menu.mjs
         if: matrix.suite.name == 'Library core'
       - run: npm run ${{ matrix.suite.script }}
-      - run: node --test test/adapters/dialog-drag-browser.mjs
+      - run: node --test test/adapters/dialog-drag-browser.mjs test/adapters/dialog-viewport-browser.mjs
         if: matrix.suite.name == 'Framework adapters'
       - run: npm run test:views:browser
         if: matrix.suite.name == 'Framework adapters'

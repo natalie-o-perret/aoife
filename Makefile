@@ -28,7 +28,7 @@ browser-test:
 	npm run test:browser
 	npm run test:site:browser
 	npm run test:adapters:browser
-	node --test test/adapters/dialog-drag-browser.mjs
+	node --test test/adapters/dialog-drag-browser.mjs test/adapters/dialog-viewport-browser.mjs
 	npm run test:views:browser
 	npm run test:code-editor:browser
 	npm run test:catalogue-views
