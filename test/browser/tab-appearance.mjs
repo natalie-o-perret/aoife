@@ -52,13 +52,21 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           await list.getByRole("tab").first().press("End");
           const last = list.getByRole("tab").last();
           await expect(last).toBeFocused();
-          const tab = await last.boundingBox(),
-            bounds = await list.boundingBox();
-          assert.ok(
-            tab.x >= bounds.x - 1 &&
-              tab.x + tab.width <= bounds.x + bounds.width + 1,
-            "keyboard navigation reveals overflowing tabs",
-          );
+          await expect
+            .poll(
+              async () => {
+                const tab = await last.boundingBox(),
+                  bounds = await list.boundingBox();
+                return Boolean(
+                  tab &&
+                  bounds &&
+                  tab.x >= bounds.x - 1 &&
+                  tab.x + tab.width <= bounds.x + bounds.width + 1,
+                );
+              },
+              { message: "keyboard navigation reveals overflowing tabs" },
+            )
+            .toBe(true);
         }
         await page.close();
       }

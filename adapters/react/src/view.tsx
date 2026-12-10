@@ -1,6 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { mountView, type View as MountedView } from "@meridian-ui/core/view";
 import type { Tree } from "@meridian-ui/core/data";
+
+const useDomEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export interface ViewProps<M> {
   tree: Tree<M>;
@@ -13,7 +16,7 @@ export function View<M>({ tree, onMessage }: ViewProps<M>) {
   const mounted = useRef<MountedView<M>>();
   const current = useRef(onMessage);
   current.current = onMessage;
-  useEffect(() => {
+  useDomEffect(() => {
     mounted.current = mountView(host.current!, tree, (message) =>
       current.current(message),
     );
@@ -22,6 +25,6 @@ export function View<M>({ tree, onMessage }: ViewProps<M>) {
       mounted.current = undefined;
     };
   }, []);
-  useEffect(() => mounted.current?.update(tree), [tree]);
+  useDomEffect(() => mounted.current?.update(tree), [tree]);
   return <div ref={host} />;
 }

@@ -1,9 +1,17 @@
-import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  type ComponentPropsWithoutRef,
+} from "react";
 import {
   mountCodeEditor,
   type CodeEditor as Editor,
   type CodeEditorOptions,
 } from "@meridian-ui/core/code-editor";
+
+const useDomEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export interface CodeEditorProps
   extends
@@ -28,7 +36,7 @@ export function CodeEditor({
   const editor = useRef<Editor>();
   const current = useRef({ onChange, onBlur });
   current.current = { onChange, onBlur };
-  useEffect(() => {
+  useDomEffect(() => {
     editor.current = mountCodeEditor(host.current!, {
       value,
       onChange: (text) => current.current.onChange?.(text),
@@ -39,7 +47,7 @@ export function CodeEditor({
       editor.current = undefined;
     };
   }, []);
-  useEffect(() =>
+  useDomEffect(() =>
     editor.current?.update({
       value,
       label,

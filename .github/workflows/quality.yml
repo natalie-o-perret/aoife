@@ -117,3 +117,14 @@ jobs:
         if: matrix.suite.name == 'Framework adapters'
       - run: npm run test:site:technologies
         if: matrix.suite.name == 'Framework adapters'
+      - name: Keep browser timing evidence
+        if: always() && (matrix.suite.name == 'Framework adapters' || matrix.suite.name == 'Native code editor')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: timings-${{ matrix.suite.name }}-${{ matrix.browser }}
+          path: |
+            test-results/adapters/*.json
+            test-results/code-editor-*.json
+          if-no-files-found: ignore
+          retention-days: 1
+          compression-level: 0
