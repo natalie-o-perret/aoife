@@ -255,10 +255,17 @@ export async function propertyInteractions(page, open) {
     exact: true,
   });
   await frame.getByRole("searchbox").fill("a");
+  await expect(frame.locator("#demo-root li")).toHaveText([
+    "Atlas",
+    "Beacon",
+    "Cascade",
+    "Harbour",
+    "Aoife",
+  ]);
   await form
     .getByRole("combobox", { name: "Text match", exact: true })
     .selectOption("starts");
-  await expect(frame.locator("#demo-root li")).toHaveText(["Atlas"]);
+  await expect(frame.locator("#demo-root li")).toHaveText(["Atlas", "Aoife"]);
 
   frame = await open("texteditor");
   const editor = frame.getByRole("textbox", {

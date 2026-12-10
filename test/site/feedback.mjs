@@ -236,7 +236,7 @@ export async function feedbackChecks(page, open) {
   await sort.click();
   await expect(request).toContainText("sort: name ascending");
   await expect(request).toContainText("offset: 0");
-  await expect(remote.locator("tbody tr").first()).toContainText("Atlas");
+  await expect(remote.locator("tbody tr").first()).toContainText("Aoife");
   await sort.click();
   await expect(remote.locator("tbody tr").first()).toContainText("Éire");
   await sort.click();
