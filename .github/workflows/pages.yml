@@ -50,6 +50,8 @@ jobs:
 
   deploy:
     needs: build
+    # Manual verification is skipped on workflow_run, so don't inherit its status.
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
