@@ -1136,6 +1136,12 @@
     flex: 1;
     min-inline-size: 0;
   }
+  .meridian-dialog-header > .icon-button {
+    min-inline-size: 42px;
+    min-block-size: 42px;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
   .meridian-dialog-content {
     display: grid;
     gap: 16px;
@@ -2153,6 +2159,9 @@
   [data-tree-boxes="false"] {
     --tree-box-colour: transparent;
   }
+  [data-tree-toggles="false"] .meridian-tree-toggle {
+    visibility: hidden;
+  }
   .meridian-tree-row::before {
     content: "";
     position: absolute;
@@ -2167,7 +2176,8 @@
     pointer-events: none;
   }
   /* Leaves have no box, so the connector runs on to the icon. */
-  .meridian-tree-row:has(> .meridian-tree-spacer)::before {
+  .meridian-tree-row:has(> .meridian-tree-spacer)::before,
+  [data-tree-toggles="false"] .meridian-tree-row::before {
     inline-size: calc(
       var(--tree-toggle-size, 32px) + var(--tree-label-padding-inline, 12px) -
         3px

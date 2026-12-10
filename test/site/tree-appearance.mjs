@@ -69,6 +69,30 @@ export async function treeAppearance(page, open) {
       .getByLabel("Accent-coloured toggles", { exact: true })
       .check();
     const decoration = table ? toggle.locator(".meridian-tree-toggle") : toggle;
+    await properties.getByLabel("Show +/- toggles", { exact: true }).uncheck();
+    await expect(decoration).toBeHidden();
+    await properties.getByLabel("Show +/- toggles", { exact: true }).check();
+    await expect(decoration).toBeVisible();
+    if (id === "filetree") {
+      const state = await expanded.getAttribute("aria-expanded");
+      const label = expanded.locator(
+        ":scope > .meridian-tree-row [data-tree-select]",
+      );
+      const activation = properties.getByRole("combobox", {
+        name: "Expand folders on",
+        exact: true,
+      });
+      await activation.selectOption("single");
+      await expect(tree).toHaveAttribute("data-tree-expand-on", "single");
+      await label.click();
+      await expect(expanded).toHaveAttribute(
+        "aria-expanded",
+        state === "true" ? "false" : "true",
+      );
+      await label.click();
+      await expect(expanded).toHaveAttribute("aria-expanded", state);
+      await activation.selectOption("double");
+    }
     await expect
       .poll(() =>
         decoration.evaluate((el) => getComputedStyle(el, "::before").width),

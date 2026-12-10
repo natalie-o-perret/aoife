@@ -53,6 +53,7 @@ const teams = [
   flag("lockTeam", "Disable Engineering"),
 ];
 const treeAppearance = [
+  flag("toggles", "Show +/- toggles", true),
   flag("lines", "Dashed tree lines", true),
   flag("boxed", "Boxed +/- toggles", true),
   flag("animate", "Expand/collapse animation", true),
@@ -91,6 +92,7 @@ const definitions = {
   ],
   treeselect: [
     label("Choose teams"),
+    choice("expandOn", "Expand folders on", "double", ["single", "double"]),
     flag("multiple", "Multiple selection", true),
     flag("empty", "Empty tree"),
     flag("expanded", "Expanded groups"),
@@ -351,6 +353,7 @@ const definitions = {
   ],
   tree: [
     label("Workspace teams"),
+    choice("expandOn", "Expand folders on", "double", ["single", "double"]),
     flag("multiple", "Multiple selection", true),
     flag("empty", "Empty tree"),
     flag("expanded", "Expanded groups"),
@@ -614,6 +617,7 @@ const definitions = {
   ],
   filetree: [
     label("Project files"),
+    choice("expandOn", "Expand folders on", "double", ["single", "double"]),
     flag("fileTypeIcons", "Custom file-type icons"),
     flag("multiple", "Multiple selection"),
     flag("empty", "Empty tree"),

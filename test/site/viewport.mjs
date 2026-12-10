@@ -64,9 +64,9 @@ export async function viewportChecks(browser, name, base) {
         await expect
           .poll(() =>
             page.locator("iframe").evaluate((frame) => {
-              const content = frame.contentDocument
-                .getElementById("demo-root")
-                .getBoundingClientRect().height;
+              const root = frame.contentDocument?.getElementById("demo-root");
+              if (!root) return false;
+              const content = root.getBoundingClientRect().height;
               const height = Math.max(
                 parseFloat(getComputedStyle(frame).minHeight) || 0,
                 Math.ceil(content),

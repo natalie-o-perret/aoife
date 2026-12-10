@@ -233,3 +233,7 @@ mutations.
 Tree, TreeSelect, FileTree and TreeTable share `tree.appearance` for independent
 dashed lines, boxed +/- toggles and expand/collapse animation. Reduced motion
 disables animation regardless of that setting.
+Tree, TreeSelect and FileTree also accept `tree.interaction` to hide disclosure
+controls and choose single- or double-click branch activation. Keyboard disclosure
+does not depend on visible controls. ContextMenu omits unavailable actions and
+does not open when no actions remain.

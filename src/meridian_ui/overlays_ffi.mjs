@@ -132,6 +132,8 @@ export function preserveScroll(view, action) {
 
 function positionDialog(dialog, view) {
   const area = viewportBounds(view);
+  const scale = dialog.getBoundingClientRect().width / dialog.offsetWidth || 1;
+  for (const edge of ["left", "top", "right", "bottom"]) area[edge] /= scale;
   const drawer = dialog.classList.contains("meridian-drawer");
   const gap = drawer ? 0 : 16;
   dialog.style.setProperty(

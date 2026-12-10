@@ -23,6 +23,7 @@ browser-check: check
 browser-test:
 	node --test test/browser/select-appearance.mjs
 	node --test test/browser/tree-interactions.mjs test/browser/tab-appearance.mjs
+	node --test test/browser/tree-activation.mjs
 	node --test test/browser/context-menu.mjs
 	npm run test:browser
 	npm run test:site:browser

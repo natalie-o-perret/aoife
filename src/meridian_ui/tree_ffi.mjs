@@ -101,6 +101,8 @@ export function setupTrees(root, signal) {
         !item ||
         !owned(item) ||
         item.getAttribute("aria-disabled") === "true" ||
+        item.closest("[data-tree-expand-on]")?.dataset.treeExpandOn ===
+          "single" ||
         event.target.closest("[data-tree-expand]")
       )
         return;
@@ -123,6 +125,20 @@ export function setupTrees(root, signal) {
       ) {
         item.focus({ preventScroll: true });
         sync(item.closest('[role="tree"]'));
+        const label = event.target.closest("[data-tree-select]");
+        if (
+          label &&
+          item.closest("[data-tree-expand-on]")?.dataset.treeExpandOn ===
+            "single" &&
+          label.parentElement.querySelector("[data-tree-expand]")
+        ) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (event.detail < 2)
+            label.dispatchEvent(
+              new view.CustomEvent("meridian-tree-activate", { bubbles: true }),
+            );
+        }
       }
     },
     { signal, capture: true },

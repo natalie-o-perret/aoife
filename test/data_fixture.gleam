@@ -259,6 +259,25 @@ fn view(model: Model) -> Element(Msg) {
         [button.view([], [h.text("Context target")])],
         commands(),
       ),
+      context_menu.view(
+        "unavailable-context",
+        "Unavailable actions",
+        model.popup == "unavailable-context",
+        model.context,
+        fn(_) { Popup("unavailable-context") },
+        Popup(""),
+        [],
+        Menu,
+        [],
+        [button.view([], [h.text("Unavailable context target")])],
+        [
+          menu.Command("locked", "Unavailable command", True, Record),
+          menu.Separator,
+          menu.Submenu("empty", "Empty submenu", False, [
+            menu.Command("nested", "Unavailable nested command", True, Record),
+          ]),
+        ],
+      ),
       file_tree.view("Project files", selection.Single, model.files, Files, [], [
         file_tree.Folder("files-src", "src", False, [
           file_tree.File("files-app", "app.gleam", False),

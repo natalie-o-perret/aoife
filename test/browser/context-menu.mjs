@@ -36,6 +36,12 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       );
       await page.mouse.up({ button: "right" });
       await expect(popup).toBeVisible();
+      await expect(
+        popup.getByRole("menuitem", {
+          name: "Unavailable command",
+          exact: true,
+        }),
+      ).toHaveCount(0);
       await expect(popup.getByRole("menuitem").first()).toBeFocused();
       await page.keyboard.press("Escape");
       await expect(popup).toBeHidden();
@@ -45,6 +51,28 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       await page.getByRole("heading").first().click();
       await expect(popup).toBeHidden();
       assert.equal(await popup.getAttribute("data-open"), "false");
+      const unavailable = page.getByRole("button", {
+        name: "Unavailable context target",
+        exact: true,
+      });
+      await unavailable.click({ button: "right" });
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          ),
+      );
+      await expect(popup).toBeHidden();
+      await expect(page.locator("#unavailable-context")).toHaveCount(0);
+      await unavailable.press("Shift+F10");
+      await page.evaluate(
+        () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          ),
+      );
+      await expect(popup).toBeHidden();
+      await expect(page.locator("#unavailable-context")).toHaveCount(0);
     } finally {
       await browser.close();
     }

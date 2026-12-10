@@ -1,3 +1,4 @@
+import gleam/dynamic/decode
 import gleam/int
 import gleam/list
 import lustre/attribute.{type Attribute} as a
@@ -14,6 +15,29 @@ pub type Model {
 pub type Action {
   Expand(String)
   Select(String)
+  Activate(String)
+}
+
+pub type Activation {
+  SingleClick
+  DoubleClick
+}
+
+/// Configure branch-label activation without changing keyboard disclosure.
+pub fn interaction(
+  show_toggles: Bool,
+  expand_on: Activation,
+) -> List(Attribute(msg)) {
+  [
+    a.data("tree-toggles", case show_toggles {
+      True -> "true"
+      False -> "false"
+    }),
+    a.data("tree-expand-on", case expand_on {
+      SingleClick -> "single"
+      DoubleClick -> "double"
+    }),
+  ]
 }
 
 /// Shared presentation attributes for Tree, TreeSelect, FileTree and TreeTable.
@@ -44,6 +68,8 @@ pub fn update(model: Model, action: Action, mode: Mode) -> Model {
       Model(..model, expanded: selection.toggle(model.expanded, id, Multiple))
     Select(id) ->
       Model(..model, selected: selection.toggle(model.selected, id, mode))
+    Activate(id) ->
+      model |> update(Select(id), mode) |> update(Expand(id), mode)
   }
 }
 
@@ -141,6 +167,15 @@ fn branches(
           h.span(
             [
               a.data("tree-select", "true"),
+              case node.disabled {
+                True -> a.none()
+                False ->
+                  event.on(
+                    "meridian-tree-activate",
+                    decode.success(on_action(Activate(node.id))),
+                  )
+                  |> event.stop_propagation
+              },
               case node.disabled {
                 True -> a.none()
                 False ->

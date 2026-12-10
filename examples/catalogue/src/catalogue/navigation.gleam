@@ -103,6 +103,7 @@ fn update(model: Model, msg: Msg) -> Model {
 fn items(props: common.Properties) -> List(menu.Item(Msg)) {
   let items = [
     menu.Command("new", "New project", False, Record),
+    menu.Separator,
     case common.flag(props, "nested", True) {
       True ->
         menu.Submenu("export", "Export", False, [
@@ -111,7 +112,6 @@ fn items(props: common.Properties) -> List(menu.Item(Msg)) {
         ])
       False -> menu.Command("export", "Export projects", False, Record)
     },
-    menu.Separator,
     menu.Command(
       "locked",
       case common.flag(props, "locked", True) {

@@ -4,7 +4,12 @@ export function setupMenus(root, signal) {
   const owned = (node) => node?.closest?.(".meridian-ui") === root;
   const openContext = (region, x, y) =>
     view.requestAnimationFrame(() => {
-      if (signal.aborted || !region.isConnected) return;
+      if (
+        signal.aborted ||
+        !region.isConnected ||
+        region.dataset.contextEmpty === "true"
+      )
+        return;
       region.dispatchEvent(
         new view.CustomEvent("meridian-context", {
           bubbles: true,

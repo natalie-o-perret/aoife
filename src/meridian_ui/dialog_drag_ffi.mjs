@@ -27,12 +27,15 @@ export function setupDialogDrag(root, signal) {
       )
         return;
       const [x, y] = offset(dialog);
+      const scale =
+        dialog.getBoundingClientRect().width / dialog.offsetWidth || 1;
       drag = {
         dialog,
         header,
         id: event.pointerId,
-        x: event.clientX - x,
-        y: event.clientY - y,
+        scale,
+        x: event.clientX - x * scale,
+        y: event.clientY - y * scale,
       };
       header.setPointerCapture?.(event.pointerId);
       event.preventDefault();
@@ -47,8 +50,8 @@ export function setupDialogDrag(root, signal) {
       const [x, y] = offset(dialog);
       const box = dialog.getBoundingClientRect();
       // Keep the whole dialog on screen so its header stays reachable.
-      const left = box.left - x;
-      const top = box.top - y;
+      const left = box.left - x * drag.scale;
+      const top = box.top - y * drag.scale;
       const nextX = Math.min(
         Math.max(event.clientX - drag.x, -left),
         view.innerWidth - left - box.width,
@@ -57,7 +60,7 @@ export function setupDialogDrag(root, signal) {
         Math.max(event.clientY - drag.y, -top),
         view.innerHeight - top - box.height,
       );
-      dialog.style.translate = `${Math.round(nextX)}px ${Math.round(nextY)}px`;
+      dialog.style.translate = `${nextX / drag.scale}px ${nextY / drag.scale}px`;
     },
     { signal },
   );

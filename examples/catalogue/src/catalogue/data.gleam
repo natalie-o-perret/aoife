@@ -200,10 +200,19 @@ fn appearance(props: common.Properties) {
         False -> "inherit"
       },
     ),
-    ..tree.appearance(
-      common.flag(props, "lines", True),
-      common.flag(props, "boxed", True),
-      common.flag(props, "animate", True),
+    ..list.append(
+      tree.appearance(
+        common.flag(props, "lines", True),
+        common.flag(props, "boxed", True),
+        common.flag(props, "animate", True),
+      ),
+      tree.interaction(
+        common.flag(props, "toggles", True),
+        case common.property(props, "expandOn", "double") {
+          "single" -> tree.SingleClick
+          _ -> tree.DoubleClick
+        },
+      ),
     )
   ]
 }

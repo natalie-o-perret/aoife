@@ -328,6 +328,9 @@ disclosures, overlays and menus. Commit emitted actions to the latest model.
 - Trees share expansion/selection state with tree selects and tree tables. Tree
   branches use a short expand/collapse animation unless reduced motion is requested.
   Double-click a branch label to toggle it. Rows do not select browser text.
+  `tree.interaction(show_toggles, tree.SingleClick | tree.DoubleClick)` configures
+  Tree, TreeSelect and FileTree label activation. Toggles remain visible and
+  double-click remains the default. Hiding them preserves arrow-key disclosure.
   Pass `tree.appearance(lines, boxed_toggles, animated)` as attributes to Tree,
   TreeSelect, FileTree or TreeTable to configure dashed lines, tiny +/- boxes and
   animation independently. These options default to enabled. Dashed guides also
@@ -335,6 +338,8 @@ disclosures, overlays and menus. Commit emitted actions to the latest model.
   `tree.view_with` accepts a node-render callback for custom non-interactive
   content. Include its visible label for keyboard typeahead and accessible naming.
   Tree tables retain native table navigation and disclosure buttons.
+  Context menus omit disabled actions and empty submenus. If no enabled action
+  remains, no custom menu opens, including from Shift+F10.
 - Tables accept typed column comparators, stable row keys and caller-rendered
   cells, including editors. `table.view` filters, sorts and pages local data.
   `table.page` renders an already-filtered remote page and total.

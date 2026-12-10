@@ -1,5 +1,6 @@
 import gleam/dynamic/decode
 import gleam/int
+import gleam/list
 import lustre/attribute.{type Attribute} as a
 import lustre/element.{type Element}
 import lustre/element/html as h
@@ -24,9 +25,14 @@ pub fn view(
   children: List(Element(msg)),
   items: List(menu.Item(msg)),
 ) -> Element(msg) {
+  let items = available(items)
   h.div(
     [
       a.data("meridian-context", id),
+      a.data("context-empty", case items {
+        [] -> "true"
+        _ -> "false"
+      }),
       event.on(
         "meridian-context",
         decode.at(["detail"], {
@@ -40,19 +46,46 @@ pub fn view(
     ],
     [
       h.div([], children),
-      menu.popup(
-        id,
-        label,
-        visible,
-        on_close,
-        open,
-        on_action,
-        [
-          a.data("context-x", int.to_string(position.x)),
-          a.data("context-y", int.to_string(position.y)),
-        ],
-        items,
-      ),
+      case items {
+        [] -> element.none()
+        _ ->
+          menu.popup(
+            id,
+            label,
+            visible,
+            on_close,
+            open,
+            on_action,
+            [
+              a.data("context-x", int.to_string(position.x)),
+              a.data("context-y", int.to_string(position.y)),
+            ],
+            items,
+          )
+      },
     ],
   )
+}
+
+fn available(items: List(menu.Item(msg))) -> List(menu.Item(msg)) {
+  items
+  |> list.filter_map(fn(item) {
+    case item {
+      menu.Command(_, _, True, _) | menu.Submenu(_, _, True, _) -> Error(Nil)
+      menu.Submenu(id, label, False, children) ->
+        case available(children) {
+          [] -> Error(Nil)
+          children -> Ok(menu.Submenu(id, label, False, children))
+        }
+      _ -> Ok(item)
+    }
+  })
+  |> list.fold([], fn(kept, item) {
+    case item, kept {
+      menu.Separator, [] | menu.Separator, [menu.Separator, ..] -> kept
+      _, _ -> [item, ..kept]
+    }
+  })
+  |> list.drop_while(fn(item) { item == menu.Separator })
+  |> list.reverse
 }
