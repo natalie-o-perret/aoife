@@ -58,9 +58,7 @@ export async function viewportChecks(browser, name, base) {
       for (const [id, label, close] of examples) {
         await page.goto(`${base}#/components/${id}`);
         await expect(page.locator(`iframe[data-ready="${id}"]`)).toBeVisible();
-        const frame = await (
-          await page.locator("iframe").elementHandle()
-        ).contentFrame();
+        const frame = page.frameLocator("iframe");
         await expect
           .poll(() =>
             page.locator("iframe").evaluate((frame) => {
