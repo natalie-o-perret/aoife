@@ -247,7 +247,7 @@ test("tooltips have independent IDs and cleanup preserves existing descriptions 
   assert.equal(trigger.getAttribute("aria-describedby"), "existing-help");
 });
 
-test("hover hints open in 100ms without restarting inside the control", (t) => {
+test("hover hints open in 500ms without restarting inside the control", (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   const f = fixture(t);
   const root = f.root("one");
@@ -260,7 +260,7 @@ test("hover hints open in 100ms without restarting inside the control", (t) => {
     Object.assign(new Event("pointerout"), { relatedTarget: trigger }),
   );
   f.hint(root, trigger, "pointerover");
-  t.mock.timers.tick(49);
+  t.mock.timers.tick(449);
   assert.equal(tip.hidden, true);
   t.mock.timers.tick(1);
   assert.equal(tip.hidden, false);
@@ -274,7 +274,7 @@ test("hover hints open in 100ms without restarting inside the control", (t) => {
   root.dispatchEvent(new Event("pointerout"));
   t.mock.timers.tick(25);
   f.hint(root, trigger, "pointerover");
-  t.mock.timers.tick(99);
+  t.mock.timers.tick(499);
   assert.equal(tip.hidden, true);
   t.mock.timers.tick(1);
   assert.equal(tip.hidden, false);
@@ -295,11 +295,11 @@ test("keyboard hints preempt hover and disconnected hover targets can retry", (t
   root.dispatchEvent(new Event("focusout"));
   trigger.isConnected = false;
   f.hint(root, trigger, "pointerover");
-  t.mock.timers.tick(100);
+  t.mock.timers.tick(500);
   assert.equal(tip.hidden, true);
   trigger.isConnected = true;
   f.hint(root, trigger, "pointerover");
-  t.mock.timers.tick(100);
+  t.mock.timers.tick(500);
   assert.equal(tip.hidden, false);
 });
 
@@ -312,7 +312,7 @@ test("blank tooltips and hints cleared during the hover delay never open", (t) =
   const tip = root.children[0];
   f.hint(root, trigger, "pointerover");
   trigger.dataset.tooltip = " \n ";
-  t.mock.timers.tick(100);
+  t.mock.timers.tick(500);
   assert.equal(tip.hidden, true);
   assert.equal(trigger.getAttribute("aria-describedby"), null);
   f.hint(root, trigger);
