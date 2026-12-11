@@ -67,7 +67,7 @@ into the selected value.
 same custom content, including tags. Search still uses the option's label, form
 submission uses its value, and filtered-out selections stay selected.
 
-Tooltips open after 100ms of hover, or immediately on keyboard focus. Moving
+Tooltips open after 500ms of hover, or immediately on keyboard focus. Moving
 within the same control doesn't restart the hover delay. A short fade respects
 reduced-motion preferences, and the hide grace period lets you move onto the hint.
 

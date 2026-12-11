@@ -112,7 +112,7 @@ export function setupTooltips(root, signal) {
   const options = { signal };
   root.addEventListener(
     "pointerover",
-    (event) => show(event.target, 100),
+    (event) => show(event.target, 500),
     options,
   );
   root.addEventListener("focusin", (event) => show(event.target, 0), options);
