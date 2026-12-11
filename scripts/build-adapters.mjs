@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { cp } from "node:fs/promises";
 import { build } from "esbuild";
 import "./build-core.mjs";
 
@@ -31,4 +32,5 @@ for (const name of ["react", "vue", "angular"]) {
     jsx: "automatic",
     allowOverwrite: angular,
   });
+  await cp("LICENSE", `adapters/${name}/dist/LICENSE`);
 }

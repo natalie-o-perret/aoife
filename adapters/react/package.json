@@ -1,6 +1,7 @@
 {
   "name": "@aoife/react",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Typed Aoife components and shared views for React.",
   "repository": {
     "type": "git",

@@ -1,6 +1,7 @@
 {
   "name": "@aoife/core",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Shared Aoife components, styles and browser interactions.",
   "repository": {
     "type": "git",
