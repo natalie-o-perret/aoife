@@ -14,7 +14,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
 )) {
   const engine = engines[name];
   assert.ok(engine, `Unknown browser: ${name}`);
-  test(`${name}: selected and active picker options stay distinct`, async () => {
+  test(`${name}: picker selection and disabled option appearance`, async () => {
     const browser = await engine.launch();
     try {
       for (const theme of ["light", "dark"]) {
@@ -26,7 +26,8 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
             contentType: "text/html",
             body: `<html lang="en"><link rel="stylesheet" href="/priv/aoife.css">
             <main class="aoife" data-theme="${theme}" style="padding:24px;min-height:500px">
-            <select aria-label="Technology"><option>React</option><option selected>Reagent</option><option>Vue</option></select>
+            <select aria-label="Technology"><option>React</option><option selected>Reagent</option><option>Vue</option>
+            <option disabled>Unavailable</option><optgroup label="Later" disabled><option>Grouped unavailable</option></optgroup></select>
             </main><script type="module">
             import { setupAutocompletes } from '/src/aoife/autocomplete_ffi.mjs';
             setupAutocompletes(document.querySelector('main'), new AbortController().signal)();
@@ -36,11 +37,19 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         await page.goto(`${server.url}/test/select-probe.html`);
         await page.waitForFunction(() => window.ready);
         const picker = page.getByRole("combobox", { name: "Technology" });
-        if (
-          !(await page.evaluate(() =>
-            CSS.supports("appearance", "base-select"),
-          ))
-        ) {
+        const nativePicker = await page.evaluate(() =>
+          CSS.supports("appearance", "base-select"),
+        );
+        const disabledColours = await page.locator("main").evaluate((root) => {
+          const swatch = document.createElement("span");
+          swatch.style.cssText = "color:var(--muted);background:var(--panel)";
+          root.append(swatch);
+          const style = getComputedStyle(swatch);
+          const colours = [style.color, style.backgroundColor];
+          swatch.remove();
+          return colours;
+        });
+        if (!nativePicker) {
           await picker.click();
           const popup = page.getByRole("listbox", { name: "Options" });
           const selected = popup.getByRole("option", {
@@ -89,6 +98,44 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           await expect(popup).toHaveCount(0);
           await expect(picker).toBeFocused();
         }
+        const value = await picker.inputValue();
+        await picker.click();
+        const options = nativePicker
+          ? picker
+          : page.getByRole("listbox", { name: "Options" });
+        for (const label of ["Unavailable", "Grouped unavailable"]) {
+          const disabled = options.getByRole("option", {
+            name: new RegExp(`^${label}(?: Later)?$`),
+          });
+          await expect(disabled).toBeDisabled();
+          await disabled.hover({ force: true });
+          if (nativePicker) {
+            assert.equal(
+              await disabled.evaluate((el) => getComputedStyle(el).cursor),
+              "not-allowed",
+            );
+            await expect(disabled).toHaveCSS("color", disabledColours[0]);
+            await expect(disabled).toHaveCSS(
+              "background-color",
+              disabledColours[1],
+            );
+          } else {
+            assert.equal(
+              await disabled.evaluate((el) => getComputedStyle(el).opacity),
+              "0.5",
+            );
+          }
+          await disabled.click({ force: true });
+          await expect(picker).toHaveValue(value);
+        }
+        await page.screenshot({
+          path: `test-results/select-disabled-${name}-${theme}.png`,
+        });
+        await page.keyboard.press("Escape");
+        await picker.click();
+        await page.keyboard.press("End");
+        await page.keyboard.press("Enter");
+        await expect(picker).toHaveValue("Vue");
         await page.close();
       }
     } finally {
