@@ -109,6 +109,14 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           });
           await expect(disabled).toBeDisabled();
           await disabled.hover({ force: true });
+          await expect(disabled).toHaveCSS("opacity", "0.5");
+          assert.notEqual(
+            await disabled.evaluate(
+              (el) => getComputedStyle(el, "::after").maskImage,
+            ),
+            "none",
+            "disabled options have a lock marker as well as a colour change",
+          );
           if (nativePicker) {
             assert.equal(
               await disabled.evaluate((el) => getComputedStyle(el).cursor),
