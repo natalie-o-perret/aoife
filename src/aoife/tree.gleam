@@ -3,6 +3,7 @@ import aoife/selection.{type Mode, Multiple}
 import gleam/dynamic/decode
 import gleam/int
 import gleam/list
+import gleam/string
 import lustre/attribute.{type Attribute} as a
 import lustre/element.{type Element}
 import lustre/element/html as h
@@ -60,6 +61,26 @@ pub fn appearance(
       False -> "false"
     }),
   ]
+}
+
+/// Custom decorative glyphs for collapsed and expanded branches, including tree tables.
+pub fn glyphs(collapsed: String, expanded: String) -> List(Attribute(msg)) {
+  [
+    a.style("--tree-expand-symbol", css_string(collapsed)),
+    a.style("--tree-collapse-symbol", css_string(expanded)),
+  ]
+}
+
+fn css_string(value: String) -> String {
+  let value =
+    value
+    |> string.replace("\\", "\\\\")
+    |> string.replace("\"", "\\\"")
+    |> string.replace("\n", "\\a ")
+    |> string.replace("\r", "\\d ")
+    |> string.replace("\u{000c}", "\\c ")
+    |> string.replace("\u{0000}", "\u{fffd}")
+  "\"" <> value <> "\""
 }
 
 pub fn update(model: Model, action: Action, mode: Mode) -> Model {

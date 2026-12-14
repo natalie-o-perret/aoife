@@ -250,21 +250,36 @@ function setupTreeTables(root, signal, motion) {
       if (motion.matches || table.closest('[data-tree-animate="false"]'))
         return;
       stop();
+      const rows = [...table.tBodies[0].rows];
+      const parent = toggle.closest("tr");
+      const removed = [];
+      if (toggle.getAttribute("aria-expanded") === "true")
+        for (
+          let index = rows.indexOf(parent) + 1;
+          index < rows.length;
+          index++
+        ) {
+          const row = rows[index];
+          if (Number(row.dataset.treeDepth) <= Number(parent.dataset.treeDepth))
+            break;
+          removed.push({
+            id: row.dataset.treeRow,
+            index,
+            copy: row.cloneNode(true),
+          });
+        }
       pending.set(table, {
         id: toggle.dataset.treeTableToggle,
         expanded: toggle.getAttribute("aria-expanded"),
-        rows: [...table.tBodies[0].rows].map((row, index) => ({
-          id: row.dataset.treeRow,
-          index,
-          copy: row.cloneNode(true),
-        })),
+        ids: new Set(rows.map((row) => row.dataset.treeRow)),
+        removed,
       });
     },
     { signal, capture: true },
   );
   const animate = (node, frames) => {
     const animation = node.animate(frames, {
-      duration: 120,
+      duration: 80,
       easing: "ease-out",
     });
     animations.add(animation);
@@ -287,14 +302,15 @@ function setupTreeTables(root, signal, motion) {
         continue;
       const body = table.tBodies[0];
       const rows = [...body.rows];
+      const ids = new Set(rows.map((row) => row.dataset.treeRow));
       for (const row of rows)
-        if (!previous.rows.some((old) => old.id === row.dataset.treeRow))
+        if (!previous.ids.has(row.dataset.treeRow))
           animate(row, [
             { opacity: 0, translate: "0 -4px" },
             { opacity: 1, translate: "0 0" },
           ]);
-      for (const { id, index, copy } of previous.rows) {
-        if (rows.some((row) => row.dataset.treeRow === id)) continue;
+      for (const { id, index, copy } of previous.removed) {
+        if (ids.has(id)) continue;
         copy.removeAttribute("data-tree-row");
         copy.setAttribute("aria-hidden", "true");
         copy.inert = true;

@@ -57,7 +57,13 @@ const treeAppearance = [
   flag("lines", "Dashed tree lines", true),
   flag("boxed", "Boxed +/- toggles", true),
   flag("animate", "Expand/collapse animation", true),
-  choice("toggleGlyphs", "Toggle glyphs", "signs", ["signs", "arrows"]),
+  choice("toggleGlyphs", "Toggle glyphs", "signs", [
+    "signs",
+    "arrows",
+    "custom",
+  ]),
+  text("expandGlyph", "Custom collapsed glyph", "▶", "⊞"),
+  text("collapseGlyph", "Custom expanded glyph", "▼", "⊟"),
   number("toggleBoxSize", "Toggle box size (px)", 16, 8, 24, 12),
   number("toggleBorder", "Toggle border width (px)", 1, 0, 3, 2),
   flag("toggleAccent", "Accent-coloured toggles"),
@@ -334,6 +340,14 @@ const definitions = {
     ...stages,
   ],
   table: [
+    flag("reorder", "Reorder columns", true),
+    text(
+      "frozenStart",
+      "Frozen start columns (IDs, comma-separated)",
+      "",
+      "name",
+    ),
+    text("frozenEnd", "Frozen end columns (IDs, comma-separated)", "", "notes"),
     choice("mode", "Data source", "client", ["client", "server"]),
     label("Projects"),
     text("query", "Filter", "", "a"),
@@ -363,8 +377,17 @@ const definitions = {
   ],
   treetable: [
     label("Workspace hierarchy"),
+    text(
+      "frozenStart",
+      "Frozen start columns (IDs, comma-separated)",
+      "",
+      "name",
+    ),
+    text("frozenEnd", "Frozen end columns (IDs, comma-separated)", "", "id"),
     flag("empty", "Empty tree"),
-    flag("expanded", "Expanded groups"),
+    flag("expanded", "Expanded groups", true),
+    choice("icons", "Node icons", "types", ["types", "uniform", "none"]),
+    flag("checkboxes", "Selection checkboxes", true),
     flag("statusColumn", "Status column"),
     ...teams,
     ...treeAppearance,
@@ -867,7 +890,12 @@ const definitions = {
     ),
   ],
   icons: [
-    choice("pack", "Icon pack", "aoife", ["aoife", "tabler", "emoji"]),
+    choice("pack", "Icon pack", "aoife", [
+      "aoife",
+      "tabler",
+      "emoji",
+      "devicon",
+    ]),
     choice("style", "Icon treatment", "auto", [
       "auto",
       "outline",
@@ -940,6 +968,9 @@ export function propertiesFor(id) {
           ...(id === "table" && ["fail", "latency"].includes(property.name)
             ? { mode: "server" }
             : {}),
+          ...(["expandGlyph", "collapseGlyph"].includes(property.name)
+            ? { toggleGlyphs: "custom" }
+            : {}),
           [property.name]: property.alternate,
         },
       })),
@@ -969,31 +1000,4 @@ export function propertiesFor(id) {
   };
 }
 
-export function validateProperties(properties, values) {
-  if (!values || typeof values !== "object" || Array.isArray(values))
-    return null;
-  const allowed = new Map(
-    properties.map((property) => [property.name, property]),
-  );
-  for (const [name, value] of Object.entries(values)) {
-    const property = allowed.get(name);
-    if (!property || typeof value !== "string" || value.length > 10000)
-      return null;
-    if (property.type === "boolean" && !["true", "false"].includes(value))
-      return null;
-    if (property.type === "choice" && !property.options.includes(value))
-      return null;
-    if (
-      property.type === "number" &&
-      (!/^-?\d+(?:\.\d+)?$/.test(value) ||
-        Number(value) < property.min ||
-        Number(value) > property.max ||
-        Math.abs(
-          (Number(value) - property.min) / property.step -
-            Math.round((Number(value) - property.min) / property.step),
-        ) > 1e-7)
-    )
-      return null;
-  }
-  return values;
-}
+export { validateProperties } from "./property-validation.mjs";

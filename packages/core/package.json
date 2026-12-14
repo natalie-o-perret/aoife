@@ -58,6 +58,7 @@
     "./gleam/*": "./dist/runtime/gleam_stdlib/gleam/*.mjs",
     "./runtime/*": "./dist/runtime/*",
     "./styles.css": "./dist/aoife.css",
-    "./fonts/*": "./dist/fonts/*"
+    "./fonts/*": "./dist/fonts/*",
+    "./icon-packs/*": "./dist/icon-packs/*"
   }
 }

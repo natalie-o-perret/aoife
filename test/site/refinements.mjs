@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { expect } from "playwright/test";
 import { treeAppearance } from "./tree-appearance.mjs";
+import { columnOrder } from "./column-order.mjs";
 import { editorChecks } from "./editor.mjs";
 import { codeEditorChecks } from "./code-editor.mjs";
 import { appearanceChecks } from "./appearance.mjs";
@@ -104,6 +105,7 @@ export async function refinements(page, open) {
     .toBe("languages-suggestions");
 
   await treeAppearance(page, open);
+  await columnOrder(page, open);
   frame = await open("paginator");
   const pageNumber = frame.getByRole("combobox", {
     name: "Go to page",

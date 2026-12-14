@@ -8,8 +8,13 @@ JavaScript, React, Reagent, Vue and Angular.
 | [Component reference](COMPONENTS.md)
 
 Aoife includes 106 catalogue entries, a lazy local Monaco editor and about
-10,000 pack icons. Applications own their data, state, validation and networking.
+11,000 pack icons. Applications own their data, state, validation and networking.
 Controls preserve native form values, keyboard editing and browser fallbacks.
+TreeTable supports custom node labels and icons, with a five-level file hierarchy
+in the catalogue, checkbox selection, sibling sorting and drag-and-drop column reordering.
+Table includes a mixed-state select-page checkbox. Both tables support chosen
+frozen start/end columns through `aoife/frozen_columns`.
+Devicon provides language and tool logos, including F#, Kotlin, Java and Clojure.
 
 ## Install
 

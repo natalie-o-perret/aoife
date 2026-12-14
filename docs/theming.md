@@ -11,6 +11,29 @@ root, including `--accent`, `--accent-soft`, `--bg`, `--panel`, `--ink`, `--mute
 stylesheet. Manrope has an [OFL licence](../priv/fonts/OFL.txt) and a system
 sans-serif fallback. Application branding, extra fonts and icons remain caller-owned.
 
+## Language and file icons
+
+The optional Devicon pack includes over 1,200 local language and tool logos.
+`file_icon.view(filename, attrs)` recognises common source extensions, including
+`.fs`, `.fsi`, `.fsx`, `.kt`, `.kts`, `.clj`, `.java`, `.cs`, `.js` and `.ts`.
+Unknown types use the curated file icon. All file icons are decorative, so keep
+the filename visible. `icon_pack.view(icon_pack.Devicon, "fsharp", attrs)` selects
+a logo directly. The Icons catalogue can search the complete pack.
+
+For Lustre, load `priv/icon-packs/devicon.css` beside `priv/aoife.css`.
+For npm consumers:
+
+```ts
+import "@aoife/core/icon-packs/devicon.css";
+```
+
+Keep the pack's SVG directory beside its stylesheet when copying assets.
+Each image downloads only when displayed. The pack's MIT attribution is included
+in `icon-packs/NOTICES.md`. Logos retain their original colours and are not
+recoloured by appearance presets.
+Monochrome Markdown, JSON and Rust marks have a light backing to remain visible
+on dark surfaces.
+
 Cards have 24px default padding. Panels with their own headers manage content
 spacing separately. Override these values with application CSS when needed.
 

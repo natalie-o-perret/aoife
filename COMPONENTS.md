@@ -81,7 +81,7 @@ runs in all six technologies, with generated source and API references.
 | [Table](src/aoife/table.gleam)                      | Base   | `aoife/table`, three-state sorting, filtering, selection, keyed editors and caller-owned remote requests with loading/error states |
 | [Timeline](src/aoife/timeline.gleam)                | Base   | `aoife/timeline`, both orientations, start/end/alternate alignment and custom marker, opposite and content renderers               |
 | [Tree](src/aoife/tree.gleam)                        | Base   | `aoife/tree`, validated hierarchy, expansion, selection, keyboard navigation and custom node-render callback                       |
-| [TreeTable](src/aoife/tree_table.gleam)             | Base   | `aoife/tree_table`, hierarchical rows and native disclosure buttons, not a simulated treegrid                                      |
+| [TreeTable](src/aoife/tree_table_interactive.gleam) | Base   | `aoife/tree_table_interactive`, hierarchical checkbox selection, sibling sorting, column reordering and native disclosure buttons  |
 | [VirtualScroller](src/aoife/virtual_scroller.gleam) | Base   | `aoife/virtual_scroller`, fixed-height windowing, overscan, measured viewport and native scrolling                                 |
 
 ### Panel (10)
@@ -233,6 +233,25 @@ mutations.
 Tree, TreeSelect, FileTree and TreeTable share `tree.appearance` for independent
 dashed lines, boxed +/- toggles and expand/collapse animation. Reduced motion
 disables animation regardless of that setting.
+TreeTable's `view_with` accepts caller-rendered, non-interactive node labels,
+including decorative icons. The catalogue shows five nested levels and file-type,
+uniform or hidden icons. The original `view` keeps plain text labels.
+`tree_table_interactive` adds caller-owned expansion, enabled-leaf selection,
+sorting and column order. Parent and select-all checkboxes include collapsed
+descendants and report mixed states. Disabled branches are excluded. Sorting
+stays within each sibling group. Drag headers to reorder columns with mouse,
+pen or touch. Alt+Shift+Left/Right is the keyboard alternative, with no extra
+buttons. The built-in Name column reserves the ID `name`.
+Table supports the same interaction through `column_order.attributes(on_move)`.
+Both tables accept `frozen_columns.attributes(start_ids, end_ids)` with matching
+`frozen_columns.arrange` ordering. Frozen columns follow RTL and retain selection
+checkboxes beside the start group. Table's header checkbox selects its current
+page, preserves selections on other pages and shows partial selection.
+The caller stores the column order and applies `column_order.move` or
+`column_order.arrange`. Reordering preserves native editor values and does not
+change the sort or remote request.
+`file_icon.view` chooses language logos by extension, including F#, Kotlin,
+Clojure, Java, Gleam and common web languages. Unknown types keep a file icon.
 Tree, TreeSelect and FileTree also accept `tree.interaction` to hide disclosure
 controls and choose single- or double-click branch activation. Keyboard disclosure
 does not depend on visible controls. ContextMenu omits unavailable actions and

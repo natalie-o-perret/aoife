@@ -32,6 +32,43 @@ Desktop dialog headers can be dragged. Positions clamp and reset on close.
 Context menus omit disabled actions, empty submenus and redundant separators.
 If no action remains, no custom menu opens, including from Shift+F10.
 
+## Column dragging
+
+Table and TreeTable share header drag-and-drop, including touch and pen input.
+Dragging shows the drop position and scrolls horizontally near the table's edges.
+Escape cancels. Alt+Shift+Left/Right moves the focused header logically, including
+RTL, without adding move buttons. A normal heading click still sorts.
+
+TreeTable enables this through `tree_table_interactive.view`. For Table, pass
+`column_order.attributes(on_move)` to `table.view`, `table.page`, `table.remote`
+or `table.read_only`. The callback receives the column ID and destination index.
+Keep IDs unique and store their order in caller state. Apply the action with
+`column_order.move(ids, id, position, fn(id) { id })`, then render using
+`column_order.arrange(columns, ids, fn(column) { column.id })`.
+
+Reordering stays within one table. It preserves keyed editors and row selection,
+and does not change sorting, pagination or a remote request.
+The entire dragged column uses the same 50% opacity as draggable list items.
+The grabbing cursor appears only after horizontal dragging starts.
+
+## Frozen columns and page selection
+
+Pass `frozen_columns.attributes(start_ids, end_ids)` to a table's attributes and
+apply `frozen_columns.arrange(columns, start_ids, end_ids, key)` after normal
+ordering. For TreeTable, arrange the complete IDs, including `name`, and store
+them in its model's `columns`. Start wins for IDs listed on both sides. Unknown
+IDs are ignored. IDs stay caller-owned and no column is duplicated.
+
+Frozen cells use logical sticky offsets, so start/end follow RTL. Width changes
+update offsets. The selection column stays with a frozen start group. Reordering
+is limited to the same frozen group, so dragging cannot silently unfreeze a
+column. Keep enough unfrozen space visible on narrow screens.
+
+Table's header checkbox selects or clears the current rendered page through
+`SelectAll(ids)`. Partial page selection shows a mixed checkbox. Selections on
+other pages remain unchanged. An empty page disables the checkbox. Server-wide
+selection still belongs to the caller, since unloaded row IDs are unknown.
+
 ## Trees and file explorers
 
 Tree, TreeSelect and FileTree share caller-owned expansion and selection.
@@ -46,6 +83,8 @@ guides, boxed +/- controls and animation for trees and tree tables.
 `tree.view_with` accepts decorative node content. Retain the visible label for
 typeahead and accessible naming. Tree tables retain native table navigation and
 explicit disclosure buttons.
+Leaves keep their hierarchy depth but reserve no empty toggle slot. Their dashed
+connector stops at the icon or label rather than leaving a blank toggle-sized gap.
 
 `file_tree.view(label, mode, model, on_action, attrs, entries)` adds file/folder
 icons. Supply `File` and `Folder` entries with globally unique IDs. Empty folders
@@ -59,6 +98,9 @@ icons by original entry and folder state. Return non-interactive decoration.
 For compact desktop trees, set `--tree-row-height`, `--tree-toggle-size`,
 `--tree-label-padding-block` and `--tree-label-padding-inline`. Retain larger touch
 targets. Glyphs use quoted `--tree-expand-symbol` / `--tree-collapse-symbol` values.
+Pass `tree.glyphs(collapsed, expanded)` for custom characters. It safely quotes
+the CSS strings and works with Tree, TreeSelect, FileTree and TreeTable. In the
+catalogue, choose `custom` under Toggle glyphs and edit the two glyph fields.
 Use `--tree-toggle-box-size`, `--tree-toggle-font-size`, `--tree-toggle-colour`,
 `--tree-toggle-border-width`, `--tree-toggle-radius` and `--tree-box-colour` for
 the remaining decoration. Keyboard semantics do not change.

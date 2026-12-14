@@ -6,6 +6,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 const packs = {
   tabler: { source: "@iconify-json/tabler", colour: false },
   emoji: { source: "@iconify-json/fluent-emoji-flat", colour: true },
+  devicon: { source: "@iconify-json/devicon", colour: true },
 };
 const check = process.argv.includes("--check");
 assert.ok(

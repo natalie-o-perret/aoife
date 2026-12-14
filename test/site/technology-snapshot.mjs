@@ -15,6 +15,19 @@ export async function captureSnapshot(page, component) {
     await expect(page.getByRole("status")).toHaveText(
       /^\d+ of \d+ (?:icons|matches, [1-9]\d* icons in the pack)$/,
     );
+  const column = page
+    .locator('[data-aoife-column-order="true"] th[data-column-id]')
+    .first();
+  if (await column.count())
+    await expect
+      .poll(() =>
+        column.evaluate((node) =>
+          (node.querySelector("button") ?? node).getAttribute(
+            "aria-keyshortcuts",
+          ),
+        ),
+      )
+      .toContain("Alt");
   return page.evaluate(() => {
     const root = document.getElementById("demo-root");
     const copy = root?.cloneNode(true);

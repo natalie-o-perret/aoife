@@ -24,4 +24,5 @@ await cp("priv/aoife.css", `${outdir}/aoife.css`);
 await cp("priv/ICON-NOTICES.md", `${outdir}/ICON-NOTICES.md`);
 await cp("LICENSE", `${outdir}/LICENSE`);
 await cp("priv/fonts", `${outdir}/fonts`, { recursive: true });
+await cp("priv/icon-packs", `${outdir}/icon-packs`, { recursive: true });
 await buildElements(outdir);

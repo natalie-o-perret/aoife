@@ -39,4 +39,39 @@ export async function infrastructureIcons(page, frame) {
     "data-icon-style",
     "duotone",
   );
+  await form
+    .getByRole("combobox", { name: "Icon pack", exact: true })
+    .selectOption("devicon");
+  for (const language of ["fsharp", "kotlin", "clojure", "java"]) {
+    const search = form.getByRole("textbox", {
+      name: "Search icons",
+      exact: true,
+    });
+    await search.fill(language);
+    await search.press("Tab");
+    const icon = frame.locator(`.aoife-pack-devicon-${language}`);
+    await expect(icon).toBeVisible();
+    await expect
+      .poll(() =>
+        icon.evaluate((node) => getComputedStyle(node).backgroundImage),
+      )
+      .toContain(`/${language}.svg`);
+  }
+  await form
+    .getByRole("combobox", { name: "Icon pack", exact: true })
+    .selectOption("emoji");
+  const search = form.getByRole("textbox", {
+    name: "Search icons",
+    exact: true,
+  });
+  await search.fill("cat");
+  await search.press("Tab");
+  await expect
+    .poll(() =>
+      frame
+        .locator(".aoife-pack-icon[data-colour]")
+        .first()
+        .evaluate((node) => getComputedStyle(node).backgroundImage),
+    )
+    .toContain(".svg");
 }

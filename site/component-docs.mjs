@@ -1,4 +1,4 @@
-import { validateProperties } from "./catalogue-properties.mjs";
+import { validateProperties } from "./property-validation.mjs";
 import {
   panel_markup,
   table_markup,

@@ -721,7 +721,17 @@
     forced-color-adjust: none;
   }
   .aoife-pack-icon[data-colour] {
-    background: transparent center / contain no-repeat;
+    background-color: transparent;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+  /* Keep monochrome logos legible on dark surfaces without recolouring them. */
+  .aoife-pack-devicon-markdown[data-colour],
+  .aoife-pack-devicon-json[data-colour],
+  .aoife-pack-devicon-rust[data-colour] {
+    background-color: #fff;
+    border-radius: 2px;
   }
   .aoife-slider-field {
     position: relative;
@@ -2158,8 +2168,13 @@
     pointer-events: none;
   }
   /* Leaves have no box, so the connector runs on to the icon. */
-  .aoife-tree-row:has(> .aoife-tree-spacer)::before,
-  [data-tree-toggles="false"] .aoife-tree-row::before {
+  .aoife-tree-row:has(> .aoife-tree-spacer)::before {
+    inline-size: calc(
+      var(--tree-label-padding-inline, 12px) - var(--tree-connector-start, 0px)
+    );
+  }
+  [data-tree-toggles="false"]
+    .aoife-tree-row:has(> .aoife-tree-toggle)::before {
     inline-size: calc(
       var(--tree-toggle-size, 32px) + var(--tree-label-padding-inline, 12px) -
         3px
@@ -2222,8 +2237,7 @@
     color: var(--accent);
   }
   .aoife-tree-spacer {
-    inline-size: var(--tree-toggle-size, 32px);
-    flex-shrink: 0;
+    display: none;
   }
   .aoife-tree-toggle {
     position: relative;
@@ -2265,11 +2279,101 @@
     align-items: center;
     gap: 8px;
   }
-  .aoife-tree-table-toggle {
-    padding-inline: 0;
+  .aoife-tree-table .aoife-tree-table-toggle {
+    justify-content: start;
+    inline-size: 100%;
+    min-height: var(--tree-row-height, 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    text-align: start;
+    transition: none;
+  }
+  .aoife-tree-table
+    .aoife-tree-table-toggle:is(:hover, :active):not(:disabled) {
+    background: transparent;
+    transform: none;
+  }
+  .aoife-table-scroll .aoife-tree-table tbody :is(th, td) {
+    padding-block: 4px;
+    font-size: inherit;
+    font-weight: inherit;
   }
   .aoife-tree-table-toggle:focus-visible {
     outline-offset: -2px;
+  }
+  .aoife-tree-table-label > .aoife-pack-icon {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+  .aoife-tree-table-heading {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .aoife-tree-table-heading .aoife-table-sort {
+    min-height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: transparent;
+  }
+  [data-aoife-column-order="true"] th[data-column-id] {
+    position: relative;
+    user-select: none;
+    touch-action: pan-y;
+  }
+  [data-aoife-column-order="true"] th[data-column-id]:focus-visible {
+    outline-offset: -2px;
+  }
+  [data-aoife-column-order="true"] [data-column-dragging] {
+    opacity: 0.5;
+  }
+  [data-aoife-column-order="true"] th[data-column-dragging],
+  [data-aoife-column-order="true"] th[data-column-dragging] button {
+    cursor: grabbing;
+  }
+  [data-aoife-column-order="true"] th[data-column-drop]::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inline-size: 0;
+    border-inline-start: 2px solid var(--accent);
+    pointer-events: none;
+  }
+  [data-column-drop="before"]::after {
+    inset-inline-start: 0;
+  }
+  [data-column-drop="after"]::after {
+    inset-inline-end: 0;
+  }
+  .aoife-table-scroll :is(th, td)[data-column-frozen] {
+    position: sticky;
+    z-index: 1;
+    background: var(--panel);
+  }
+  .aoife-table-scroll thead [data-column-frozen] {
+    z-index: 2;
+    background: var(--bg);
+  }
+  .aoife-table-scroll [data-column-frozen="start"] {
+    inset-inline-start: var(--aoife-frozen-offset);
+  }
+  .aoife-table-scroll [data-column-frozen="end"] {
+    inset-inline-end: var(--aoife-frozen-offset);
+  }
+  .aoife-table-scroll tr[data-selected="true"] [data-column-frozen] {
+    background: var(--accent-soft);
+  }
+  .aoife-tree-table .aoife-tree-table-selection {
+    inline-size: 1%;
+  }
+  .aoife-tree-table tr[data-selected="true"] {
+    background: var(--accent-soft);
   }
   .aoife-tree-table :is(.aoife-tree-toggle, .aoife-tree-spacer) {
     flex: 0 0 var(--tree-toggle-size, 24px);
@@ -2279,21 +2383,44 @@
   .aoife-tree-table tbody th {
     position: relative;
   }
-  .aoife-tree-table tbody tr:not([data-tree-depth="0"]) > th::before,
-  .aoife-tree-table tbody tr:not([data-tree-depth="0"]) > th::after {
+  .aoife-tree-table tbody th::before,
+  .aoife-tree-table tbody th::after {
     content: "";
     position: absolute;
-    inset-inline-start: calc(24px + (var(--tree-depth) - 1) * 16px);
+    inset-inline-start: calc(8px + var(--tree-depth) * 1rem);
     border-inline-start: var(--tree-line-width, 1px) dashed var(--border);
+    pointer-events: none;
   }
-  .aoife-tree-table tbody tr:not([data-tree-depth="0"]) > th::before {
+  .aoife-tree-table tbody th::before {
     inset-block: 0;
   }
-  .aoife-tree-table tbody tr:not([data-tree-depth="0"]) > th::after {
+  .aoife-tree-table tbody tr[data-tree-last="true"] > th::before {
+    inset-block-end: 50%;
+  }
+  .aoife-tree-table-guide {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(8px + var(--tree-guide-depth) * 1rem);
+    border-inline-start: var(--tree-line-width, 1px) dashed var(--border);
+    pointer-events: none;
+  }
+  .aoife-tree-table tbody th::after {
     inset-block-start: 50%;
-    inline-size: 16px;
+    inline-size: calc(
+      4px + var(--tree-toggle-size, 24px) / 2 -
+        var(--tree-toggle-box-size, 16px) / 2
+    );
     border-inline-start: 0;
     border-block-start: var(--tree-line-width, 1px) dashed var(--border);
+  }
+  .aoife-tree-table tbody th:has(.aoife-tree-spacer)::after {
+    inline-size: 4px;
+  }
+  [data-tree-toggles="false"]
+    .aoife-tree-table
+    tbody
+    th:has(.aoife-tree-toggle)::after {
+    inline-size: calc(12px + var(--tree-toggle-size, 24px));
   }
   .aoife-tree-row [data-tree-select] {
     padding: var(--tree-label-padding-block, 8px)

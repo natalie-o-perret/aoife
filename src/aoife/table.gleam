@@ -3,6 +3,7 @@ import aoife/checkbox
 import aoife/field
 import aoife/filter_service
 import aoife/icon
+import aoife/internal/table_selection
 import aoife/message
 import aoife/paginator
 import aoife/selection
@@ -40,6 +41,7 @@ pub type Action {
   Search(String)
   SortBy(String)
   Select(String)
+  SelectAll(List(String))
   Page(Int)
   Size(Int)
 }
@@ -86,6 +88,8 @@ pub fn update(model: Model, action: Action) -> Model {
         selected: selection.toggle(model.selected, id, selection.Multiple),
       )
     Page(page) -> Model(..model, page: int.max(page, 0))
+    SelectAll(ids) ->
+      Model(..model, selected: table_selection.toggle(model.selected, ids))
     Size(size) -> Model(..model, size: int.max(size, 1), page: 0)
   }
 }
@@ -100,7 +104,16 @@ pub fn rows(
     list.filter(items, fn(row) {
       filter_service.text(search(row), model.query, filter_service.Contains)
     })
-  case model.sort {
+  sort_rows(items, model.sort, columns)
+}
+
+/// Sort rows without filtering or pagination. Hierarchies apply this per sibling group.
+pub fn sort_rows(
+  items: List(row),
+  sort: Option(Sort),
+  columns: List(Column(row, msg)),
+) -> List(row) {
+  case sort {
     None -> items
     Some(sort) ->
       case list.find(columns, fn(column) { column.id == sort.column }) {
@@ -240,53 +253,68 @@ fn page_with(
         h.table([], [
           h.caption([], [h.text(label)]),
           h.thead([], [
-            h.tr([], [
-              h.th([a.scope("col")], [h.text("Select")]),
+            keyed.element("tr", [], [
+              #(
+                "selection",
+                h.th([a.scope("col")], [
+                  table_selection.header(
+                    label,
+                    model.selected,
+                    list.map(items, key),
+                    fn(ids) { on_action(SelectAll(ids)) },
+                  ),
+                ]),
+              ),
               ..list.map(columns, fn(column) {
                 let sorted = case model.sort {
                   Some(Sort(id, direction)) if id == column.id -> Some(direction)
                   _ -> None
                 }
-                h.th(
-                  [
-                    a.scope("col"),
-                    case sorted {
-                      None -> a.none()
-                      Some(Ascending) -> a.attribute("aria-sort", "ascending")
-                      Some(Descending) -> a.attribute("aria-sort", "descending")
-                    },
-                  ],
-                  [
-                    case column {
-                      Column(_, _, None, _) | ServerColumn(_, _, False, _) ->
-                        h.text(column.label)
-                      _ ->
-                        button.text(
-                          [
-                            a.class("aoife-table-sort"),
-                            tooltip.hint(case sorted {
-                              Some(Descending) ->
-                                "Restore original order for " <> column.label
-                              Some(Ascending) ->
-                                "Sort " <> column.label <> " descending"
-                              None -> "Sort " <> column.label <> " ascending"
-                            }),
-                            event.on_click(on_action(SortBy(column.id))),
-                          ],
-                          [
-                            h.text(column.label),
-                            icon.view(
-                              case sorted {
-                                Some(Ascending) -> icon.SortAscending
-                                Some(Descending) -> icon.SortDescending
-                                None -> icon.Sort
-                              },
-                              [a.class("aoife-sort-direction")],
-                            ),
-                          ],
-                        )
-                    },
-                  ],
+                #(
+                  "column:" <> column.id,
+                  h.th(
+                    [
+                      a.scope("col"),
+                      a.data("column-id", column.id),
+                      case sorted {
+                        None -> a.none()
+                        Some(Ascending) -> a.attribute("aria-sort", "ascending")
+                        Some(Descending) ->
+                          a.attribute("aria-sort", "descending")
+                      },
+                    ],
+                    [
+                      case column {
+                        Column(_, _, None, _) | ServerColumn(_, _, False, _) ->
+                          h.text(column.label)
+                        _ ->
+                          button.text(
+                            [
+                              a.class("aoife-table-sort"),
+                              tooltip.hint(case sorted {
+                                Some(Descending) ->
+                                  "Restore original order for " <> column.label
+                                Some(Ascending) ->
+                                  "Sort " <> column.label <> " descending"
+                                None -> "Sort " <> column.label <> " ascending"
+                              }),
+                              event.on_click(on_action(SortBy(column.id))),
+                            ],
+                            [
+                              h.text(column.label),
+                              icon.view(
+                                case sorted {
+                                  Some(Ascending) -> icon.SortAscending
+                                  Some(Descending) -> icon.SortDescending
+                                  None -> icon.Sort
+                                },
+                                [a.class("aoife-sort-direction")],
+                              ),
+                            ],
+                          )
+                      },
+                    ],
+                  ),
                 )
               })
             ]),
@@ -298,7 +326,8 @@ fn page_with(
               let id = key(row)
               #(
                 id,
-                h.tr(
+                keyed.element(
+                  "tr",
                   [
                     a.data("selected", case list.contains(model.selected, id) {
                       True -> "true"
@@ -306,21 +335,24 @@ fn page_with(
                     }),
                   ],
                   [
-                    h.td([], [
-                      checkbox.view(
-                        "Select " <> id,
-                        case list.contains(model.selected, id) {
-                          True -> "Deselect " <> id
-                          False -> "Select " <> id
-                        },
-                        [
-                          a.checked(list.contains(model.selected, id)),
-                          event.on_check(fn(_) { on_action(Select(id)) }),
-                        ],
-                      ),
-                    ]),
+                    #(
+                      "selection",
+                      h.td([], [
+                        checkbox.view(
+                          "Select " <> id,
+                          case list.contains(model.selected, id) {
+                            True -> "Deselect " <> id
+                            False -> "Select " <> id
+                          },
+                          [
+                            a.checked(list.contains(model.selected, id)),
+                            event.on_check(fn(_) { on_action(Select(id)) }),
+                          ],
+                        ),
+                      ]),
+                    ),
                     ..list.map(columns, fn(column) {
-                      h.td([], [column.cell(row)])
+                      #("column:" <> column.id, h.td([], [column.cell(row)]))
                     })
                   ],
                 ),
@@ -368,10 +400,16 @@ pub fn read_only(
       h.table([], [
         h.caption([], [h.text(label)]),
         h.thead([], [
-          h.tr(
+          keyed.element(
+            "tr",
             [],
             list.map(columns, fn(column) {
-              h.th([a.scope("col")], [h.text(column.label)])
+              #(
+                column.id,
+                h.th([a.scope("col"), a.data("column-id", column.id)], [
+                  h.text(column.label),
+                ]),
+              )
             }),
           ),
         ]),
@@ -381,9 +419,12 @@ pub fn read_only(
           list.map(items, fn(row) {
             #(
               key(row),
-              h.tr(
+              keyed.element(
+                "tr",
                 [],
-                list.map(columns, fn(column) { h.td([], [column.cell(row)]) }),
+                list.map(columns, fn(column) {
+                  #(column.id, h.td([], [column.cell(row)]))
+                }),
               ),
             )
           }),

@@ -120,7 +120,8 @@ fn pack_names(model: Model, msg: Msg) -> effect.Effect(Msg) {
       let pack =
         common.property(props, "pack", common.property(model.props, "pack", ""))
       case
-        { pack == "tabler" || pack == "emoji" } && pack != model.pack_names.0
+        list.contains(["tabler", "emoji", "devicon"], pack)
+        && pack != model.pack_names.0
       {
         True ->
           effect.from(fn(dispatch) {
@@ -287,6 +288,7 @@ pub fn icons_example(model: Model) -> Element(Msg) {
   case common.property(model.props, "pack", "aoife") {
     "tabler" -> pack_icons(model, icon_pack.Tabler, "tabler")
     "emoji" -> pack_icons(model, icon_pack.Emoji, "emoji")
+    "devicon" -> pack_icons(model, icon_pack.Devicon, "devicon")
     _ -> curated_icons(model)
   }
 }

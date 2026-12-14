@@ -3,7 +3,7 @@ import {
   mountResponsive,
   watchViewport,
 } from "../examples/catalogue/build/dev/javascript/aoife/aoife/browser_ffi.mjs";
-import { validateProperties } from "./catalogue-properties.mjs";
+import { validateProperties } from "./property-validation.mjs";
 import { responsiveFrames } from "./preview-frames.mjs";
 import { applyPalette, validColour, validPrimary } from "./palette.mjs";
 import { applySurface } from "./surface-palette.mjs";
@@ -178,8 +178,10 @@ try {
     );
   }
   // Pack stylesheets map icon names to their lazily loaded SVG files.
-  if (id === "icons")
-    for (const pack of ["tabler", "emoji"]) {
+  if (id === "icons" || id === "treetable")
+    for (const pack of id === "icons"
+      ? ["tabler", "emoji", "devicon"]
+      : ["devicon"]) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
       link.href = `./icon-packs/${pack}.css`;

@@ -17,6 +17,13 @@ export async function treeConnectors(tree) {
       "last siblings have no full-height continuation",
     );
     const row = item.locator(":scope > .aoife-tree-row");
+    assert.equal(
+      await row
+        .locator(".aoife-tree-spacer")
+        .evaluate((node) => getComputedStyle(node).display),
+      "none",
+      "leaf indentation includes depth, not an unused toggle slot",
+    );
     await row.evaluate((el) => (el.style.minBlockSize = "96px"));
     const line = await row.evaluate((el) => {
       const style = getComputedStyle(el, "::before");

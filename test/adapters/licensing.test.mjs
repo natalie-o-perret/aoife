@@ -18,6 +18,7 @@ test("release packages declare MIT and include its complete licence text", async
   const packages = JSON.parse(
     execFileSync("npm", ["pack", "--workspaces", "--dry-run", "--json"], {
       encoding: "utf8",
+      maxBuffer: 4 * 1024 * 1024,
     }),
   );
   assert.equal(packages.length, 4);

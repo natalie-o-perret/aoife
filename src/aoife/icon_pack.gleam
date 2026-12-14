@@ -5,12 +5,13 @@ import lustre/element.{type Element}
 import lustre/element/html as h
 
 /// Exhaustive packs beside the curated `aoife/icon` set: about 6,900
-/// Tabler line icons and 3,100 colour Fluent emoji. Link the pack's stylesheet,
-/// `icon-packs/tabler.css` or `icon-packs/emoji.css` from this package's `priv`,
+/// Tabler line icons, Fluent emoji and Devicon language/tool logos.
+/// Link `icon-packs/tabler.css`, `emoji.css` or `devicon.css` from `priv`,
 /// next to `aoife.css`. Each icon file only downloads when it's shown.
 pub type Pack {
   Tabler
   Emoji
+  Devicon
 }
 
 /// Decorative icon by pack name, such as `view(Tabler, "rocket", [])`.
@@ -41,6 +42,7 @@ fn base(
   let #(id, colour) = case pack {
     Tabler -> #("tabler", False)
     Emoji -> #("emoji", True)
+    Devicon -> #("devicon", True)
   }
   // Names become class names, so only pack-name characters survive.
   let name =

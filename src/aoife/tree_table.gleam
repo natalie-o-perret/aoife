@@ -1,11 +1,12 @@
-import aoife/button
 import aoife/hierarchy.{type Node}
+import aoife/internal/tree_table_view
+import gleam/dict
 import gleam/int
 import gleam/list
+import gleam/result
 import lustre/attribute.{type Attribute} as a
 import lustre/element.{type Element}
 import lustre/element/html as h
-import lustre/event
 
 pub type Column(msg) {
   Column(label: String, cell: fn(Node) -> Element(msg))
@@ -20,97 +21,46 @@ pub fn view(
   columns: List(Column(msg)),
   nodes: List(Node),
 ) -> Element(msg) {
-  h.div(
+  view_with(label, expanded, on_toggle, attrs, columns, nodes, fn(node) {
+    h.text(node.label)
+  })
+}
+
+/// Render non-interactive node content, including its visible label.
+pub fn view_with(
+  label: String,
+  expanded: List(String),
+  on_toggle: fn(String) -> msg,
+  attrs: List(Attribute(msg)),
+  columns: List(Column(msg)),
+  nodes: List(Node),
+  render: fn(Node) -> Element(msg),
+) -> Element(msg) {
+  let entries = hierarchy.entries(nodes, expanded)
+  let guides = tree_table_view.guides(entries)
+  tree_table_view.table(
+    label,
+    attrs,
     [
-      a.class("aoife-table-scroll"),
-      a.tabindex(0),
-      a.role("region"),
-      a.aria_label(label),
-      ..attrs
+      #("name", h.th([a.scope("col")], [h.text("Name")])),
+      ..list.index_map(columns, fn(column, index) {
+        #(int.to_string(index), h.th([a.scope("col")], [h.text(column.label)]))
+      })
     ],
-    [
-      h.table([a.class("aoife-tree-table")], [
-        h.caption([], [h.text(label)]),
-        h.thead([], [
-          h.tr([], [
-            h.th([a.scope("col")], [h.text("Name")]),
-            ..list.map(columns, fn(column) {
-              h.th([a.scope("col")], [h.text(column.label)])
-            })
-          ]),
+    list.map(entries, fn(entry) {
+      #(
+        entry.node.id,
+        h.tr(tree_table_view.row_attributes(entry), [
+          tree_table_view.name_cell(
+            entry,
+            dict.get(guides, entry.node.id) |> result.unwrap([]),
+            expanded,
+            on_toggle,
+            render,
+          ),
+          ..list.map(columns, fn(column) { h.td([], [column.cell(entry.node)]) })
         ]),
-        h.tbody(
-          [],
-          list.map(hierarchy.entries(nodes, expanded), fn(entry) {
-            h.tr(
-              [
-                a.data("tree-row", entry.node.id),
-                a.data("tree-depth", int.to_string(entry.level - 1)),
-                a.style("--tree-depth", int.to_string(entry.level - 1)),
-              ],
-              [
-                h.th(
-                  [
-                    a.scope("row"),
-                    a.style(
-                      "padding-inline-start",
-                      "calc(12px + " <> int.to_string(entry.level - 1) <> "rem)",
-                    ),
-                  ],
-                  [
-                    case entry.node.children {
-                      [] ->
-                        h.span([a.class("aoife-tree-table-label")], [
-                          h.span(
-                            [
-                              a.class("aoife-tree-spacer"),
-                              a.aria_hidden(True),
-                            ],
-                            [],
-                          ),
-                          h.text(entry.node.label),
-                        ])
-                      _ ->
-                        button.text(
-                          [
-                            a.class("aoife-tree-table-toggle"),
-                            a.data("tree-table-toggle", entry.node.id),
-                            a.disabled(entry.node.disabled),
-                            a.aria_expanded(list.contains(
-                              expanded,
-                              entry.node.id,
-                            )),
-                            event.on_click(on_toggle(entry.node.id)),
-                          ],
-                          [
-                            h.span(
-                              [
-                                a.class("aoife-tree-toggle"),
-                                a.aria_hidden(True),
-                              ],
-                              [
-                                h.text(
-                                  case list.contains(expanded, entry.node.id) {
-                                    True -> "-"
-                                    False -> "+"
-                                  },
-                                ),
-                              ],
-                            ),
-                            h.text(entry.node.label),
-                          ],
-                        )
-                    },
-                  ],
-                ),
-                ..list.map(columns, fn(column) {
-                  h.td([], [column.cell(entry.node)])
-                })
-              ],
-            )
-          }),
-        ),
-      ]),
-    ],
+      )
+    }),
   )
 }

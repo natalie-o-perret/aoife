@@ -15,10 +15,21 @@ test("packed adapters install, import, render and typecheck outside the workspac
     execFileSync(
       "npm",
       ["pack", "--workspaces", "--json", "--pack-destination", tarballs],
-      { encoding: "utf8" },
+      { encoding: "utf8", maxBuffer: 4 * 1024 * 1024 },
     ),
   );
   assert.equal(packages.length, 4);
+  const core = packages.find((pkg) => pkg.name === "@aoife/core");
+  for (const asset of [
+    "devicon.css",
+    "devicon/fsharp.svg",
+    "devicon/kotlin.svg",
+    "NOTICES.md",
+  ])
+    assert.ok(
+      core.files.some((file) => file.path === `dist/icon-packs/${asset}`),
+      asset,
+    );
   assert.ok(
     packages
       .find((pkg) => pkg.name === "@aoife/core")

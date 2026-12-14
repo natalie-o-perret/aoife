@@ -16,6 +16,7 @@ import { setupCodeViewers } from "./code_viewer_ffi.mjs";
 import { setupAutocompletes } from "./autocomplete_ffi.mjs";
 import { setupRatingDrag } from "./rating_drag_ffi.mjs";
 import { setupDialogDrag } from "./dialog_drag_ffi.mjs";
+import { setupColumnOrder } from "./column_order_loader_ffi.mjs";
 
 export function keyDestination(key, index, count, orientation, rtl = false) {
   if (!count) return -1;
@@ -55,6 +56,7 @@ export function setupWidgets(root, signal) {
   const syncEffects = setupEffects(root, signal);
   const syncTrees = setupTrees(root, signal);
   const syncData = setupData(root, signal);
+  const syncColumns = setupColumnOrder(root, signal);
   const syncMenus = setupMenus(root, signal);
   const syncToasts = setupToasts(root, signal);
   const syncDatePickers = setupDatePickers(root, signal);
@@ -270,6 +272,7 @@ export function setupWidgets(root, signal) {
     syncEffects();
     syncTrees();
     syncData();
+    syncColumns();
     syncMenus();
     syncToasts();
     syncDatePickers();

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { expect } from "playwright/test";
+import { treeTableContent } from "./tree-table-content.mjs";
+import { treeGlyphs } from "./tree-glyphs.mjs";
 
 export async function treeAppearance(page, open) {
   for (const [id, name] of [
@@ -14,6 +16,7 @@ export async function treeAppearance(page, open) {
       exact: true,
     });
     const table = id === "treetable";
+    if (table) await treeTableContent(frame, properties);
     const tree = frame.locator(
       table
         ? ".aoife-table-scroll"
@@ -128,6 +131,7 @@ export async function treeAppearance(page, open) {
     );
     assert.equal(custom.border, "2px");
     assert.notEqual(custom.colour, "transparent");
+    await treeGlyphs(properties, toggle, expanded, decoration);
     await toggle.scrollIntoViewIfNeeded();
     const initial = await expanded.getAttribute("aria-expanded");
     await toggle.click();

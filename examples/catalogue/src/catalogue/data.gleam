@@ -1,10 +1,13 @@
 import aoife/badge
 import aoife/button
 import aoife/card
+import aoife/column_order
 import aoife/data_view
 import aoife/field
+import aoife/file_icon
 import aoife/file_tree
 import aoife/filter_service
+import aoife/frozen_columns
 import aoife/hierarchy
 import aoife/icon
 import aoife/order_list
@@ -18,7 +21,7 @@ import aoife/timeline
 import aoife/toggle_switch
 import aoife/tree
 import aoife/tree_select
-import aoife/tree_table
+import aoife/tree_table_interactive as tree_table
 import aoife/virtual_scroller
 import catalogue/common
 import gleam/dict
@@ -37,7 +40,9 @@ pub type Model {
   Model(
     tree: tree.Model,
     files: tree.Model,
+    hierarchy: tree_table.Model,
     table: table.Model,
+    table_columns: List(String),
     order: List(String),
     target: List(String),
     page: Int,
@@ -56,7 +61,9 @@ pub type Model {
 pub type Msg {
   Tree(tree.Action)
   Files(tree.Action)
+  Hierarchy(tree_table.Action)
   Table(table.Action)
+  Columns(String, Int)
   Order(order_list.Action)
   Pick(pick_list.Action)
   Page(Int)
@@ -79,7 +86,9 @@ pub fn example(component: String) {
     Model(
       tree.Model([], []),
       tree.Model(["src"], []),
+      tree_table.Model([], [], None, []),
       table.Model("", None, [], 0, 3),
+      ["name", "notes"],
       ["Design", "Build", "Review"],
       [],
       0,
@@ -138,10 +147,13 @@ fn items(model: Model, ids: List(String)) -> List(order_list.Item(Msg)) {
   })
 }
 
-fn nodes(props: common.Properties) -> List(hierarchy.Node) {
+fn nodes(
+  props: common.Properties,
+  roots: List(hierarchy.Node),
+) -> List(hierarchy.Node) {
   common.items(
     props,
-    list.map(common.nodes(), fn(node) {
+    list.map(roots, fn(node) {
       hierarchy.Node(
         ..node,
         disabled: node.id == "engineering"
@@ -153,6 +165,71 @@ fn nodes(props: common.Properties) -> List(hierarchy.Node) {
       )
     }),
   )
+}
+
+fn table_nodes() -> List(hierarchy.Node) {
+  [
+    hierarchy.Node("root-readme", "README.md", False, []),
+    hierarchy.Node("root-config", "gleam.toml", False, []),
+    hierarchy.Node("root-image", "workspace.png", False, []),
+    hierarchy.Node("root-html", "index.html", False, []),
+    hierarchy.Node("root-css", "styles.css", False, []),
+    hierarchy.Node("root-csharp", "Program.cs", False, []),
+    hierarchy.Node("root-java", "Main.java", False, []),
+    hierarchy.Node("root-clojure", "core.clj", False, []),
+    hierarchy.Node("root-js", "app.js", False, []),
+    hierarchy.Node("root-ts", "app.ts", False, []),
+    hierarchy.Node("root-fsharp", "Program.fs", False, []),
+    hierarchy.Node("root-kotlin", "Main.kt", False, []),
+    hierarchy.Node("design", "Design", False, [
+      hierarchy.Node("design-system", "Design system", False, [
+        hierarchy.Node("components", "Components", False, [
+          hierarchy.Node("button", "Button", False, [
+            hierarchy.Node("button-source", "Button.gleam", False, []),
+            hierarchy.Node("button-test", "button_test.gleam", False, []),
+          ]),
+        ]),
+        hierarchy.Node("palette", "palette.svg", False, []),
+        hierarchy.Node("preview", "preview.png", False, []),
+      ]),
+    ]),
+    hierarchy.Node("engineering", "Engineering", False, [
+      hierarchy.Node("services", "Services", False, [
+        hierarchy.Node("storage", "Storage", False, [
+          hierarchy.Node("catalogue", "Catalogue", False, [
+            hierarchy.Node("schema", "schema.sql", False, []),
+            hierarchy.Node("readme", "README.md", False, []),
+          ]),
+          hierarchy.Node("config", "config.json", False, []),
+          hierarchy.Node("archive", "backup.zip", False, []),
+        ]),
+      ]),
+    ]),
+  ]
+}
+
+fn table_content(
+  node: hierarchy.Node,
+  expanded: List(String),
+  props: common.Properties,
+) -> Element(Msg) {
+  let style = common.property(props, "icons", "types")
+  h.span([a.class("aoife-tree-table-label")], [
+    case style, node.children {
+      "none", _ -> h.text("")
+      "types", [] -> file_icon.view(node.label, [])
+      _, [] -> icon.view(icon.File, [])
+      _, _ ->
+        icon.view(
+          case list.contains(expanded, node.id) {
+            True -> icon.FolderOpen
+            False -> icon.Folder
+          },
+          [],
+        )
+    },
+    h.text(node.label),
+  ])
 }
 
 fn node_content(
@@ -175,16 +252,17 @@ fn node_content(
 }
 
 fn appearance(props: common.Properties) {
-  let arrows = common.property(props, "toggleGlyphs", "signs") == "arrows"
-  [
-    a.style("--tree-expand-symbol", case arrows {
-      True -> "\"▸\""
-      False -> "\"+\""
-    }),
-    a.style("--tree-collapse-symbol", case arrows {
-      True -> "\"▾\""
-      False -> "\"−\""
-    }),
+  let #(collapsed, expanded) = case
+    common.property(props, "toggleGlyphs", "signs")
+  {
+    "arrows" -> #("▸", "▾")
+    "custom" -> #(
+      common.property(props, "expandGlyph", "▶"),
+      common.property(props, "collapseGlyph", "▼"),
+    )
+    _ -> #("+", "−")
+  }
+  list.append(tree.glyphs(collapsed, expanded), [
     a.style(
       "--tree-toggle-box-size",
       int.to_string(common.number(props, "toggleBoxSize", 16)) <> "px",
@@ -214,7 +292,7 @@ fn appearance(props: common.Properties) {
         },
       ),
     )
-  ]
+  ])
 }
 
 fn names() {
@@ -250,7 +328,8 @@ fn update(model: Model, msg: Msg) -> Model {
             selection.Multiple,
           ),
           expanded: case dict.get(props, "expanded") {
-            Ok("true") -> ["design", "engineering"]
+            Ok("true") ->
+              hierarchy.all(table_nodes()) |> list.map(fn(node) { node.id })
             Ok("false") -> []
             _ -> model.tree.expanded
           },
@@ -265,6 +344,15 @@ fn update(model: Model, msg: Msg) -> Model {
             Ok("true") -> ["src", "src/components", "test"]
             Ok("false") -> []
             _ -> model.files.expanded
+          },
+        ),
+        hierarchy: tree_table.Model(
+          ..model.hierarchy,
+          expanded: case dict.get(props, "expanded") {
+            Ok("true") ->
+              hierarchy.all(table_nodes()) |> list.map(fn(node) { node.id })
+            Ok("false") -> []
+            _ -> model.hierarchy.expanded
           },
         ),
         table: table.Model(
@@ -292,7 +380,30 @@ fn update(model: Model, msg: Msg) -> Model {
           common.mode(model.props, selection.Single),
         ),
       )
+    Hierarchy(action) ->
+      Model(
+        ..model,
+        hierarchy: tree_table.update(
+          model.hierarchy,
+          action,
+          nodes(model.props, table_nodes()),
+          [
+            "name",
+            ..list.map(tree_columns(model.props), fn(column) { column.id })
+          ],
+        ),
+      )
     Table(action) -> Model(..model, table: table.update(model.table, action))
+    Columns(id, position) ->
+      Model(
+        ..model,
+        table_columns: column_order.move(
+          model.table_columns,
+          id,
+          position,
+          fn(id) { id },
+        ),
+      )
     Order(order_list.Move(id, position)) ->
       Model(
         ..model,
@@ -502,7 +613,7 @@ pub fn organization_chart(model: Model) -> Element(Msg) {
   org_chart.view(
     common.property(model.props, "label", "Organisation"),
     [],
-    nodes(model.props),
+    nodes(model.props, common.nodes()),
     fn(node) { node_content(node, model.props) },
   )
 }
@@ -566,6 +677,16 @@ pub fn table_example(model: Model) -> Element(Msg) {
       ])
     }),
   ]
+  let columns =
+    column_order.arrange(columns, model.table_columns, fn(column) { column.id })
+  let #(start, end) = frozen(model.props)
+  let columns =
+    frozen_columns.arrange(columns, start, end, fn(column) { column.id })
+  let attrs = case common.flag(model.props, "reorder", True) {
+    True -> column_order.attributes(Columns)
+    False -> []
+  }
+  let attrs = list.append(attrs, frozen_columns.attributes(start, end))
   case server_mode(model) {
     True -> {
       let request = table.request(model.table)
@@ -582,7 +703,7 @@ pub fn table_example(model: Model) -> Element(Msg) {
           model.loading,
           model.error,
           Table,
-          [],
+          attrs,
           model.records,
           fn(name) { name },
           columns,
@@ -623,7 +744,7 @@ pub fn table_example(model: Model) -> Element(Msg) {
         label,
         model.table,
         Table,
-        [],
+        attrs,
         common.items(model.props, names()),
         fn(name) { name },
         fn(name) { name },
@@ -688,7 +809,7 @@ pub fn tree_example(model: Model) -> Element(Msg) {
     model.tree,
     Tree,
     appearance(model.props),
-    nodes(model.props),
+    nodes(model.props, common.nodes()),
     fn(node) { node_content(node, model.props) },
   )
 }
@@ -701,34 +822,96 @@ pub fn tree_select_example(model: Model) -> Element(Msg) {
     model.tree,
     Tree,
     common.attrs(model.props, appearance(model.props)),
-    nodes(model.props),
+    nodes(model.props, common.nodes()),
   )
 }
 
 pub fn tree_table_example(model: Model) -> Element(Msg) {
-  tree_table.view(
-    common.property(model.props, "label", "Workspace hierarchy"),
-    model.tree.expanded,
-    fn(id) { Tree(tree.Expand(id)) },
-    appearance(model.props),
-    [
-      tree_table.Column("Identifier", fn(node) { h.text(node.id) }),
-      ..case common.flag(model.props, "statusColumn", False) {
-        True -> [
-          tree_table.Column("Status", fn(node) {
-            badge.view(badge.Success, [], [
-              h.text(case node.disabled {
-                True -> "Locked"
-                False -> "Active"
-              }),
-            ])
-          }),
-        ]
-        False -> []
+  let #(start, end) = frozen(model.props)
+  let available = [
+    "name",
+    ..list.map(tree_columns(model.props), fn(column) { column.id })
+  ]
+  let order =
+    tree_table.column_order(available, model.hierarchy.columns)
+    |> frozen_columns.arrange(start, end, fn(id) { id })
+  common.stack([
+    tree_table.view(
+      common.property(model.props, "label", "Workspace hierarchy"),
+      tree_table.Model(..model.hierarchy, columns: order),
+      Hierarchy,
+      list.append(
+        appearance(model.props),
+        frozen_columns.attributes(start, end),
+      ),
+      tree_columns(model.props),
+      nodes(model.props, table_nodes()),
+      fn(node) { table_content(node, model.hierarchy.expanded, model.props) },
+      common.flag(model.props, "checkboxes", True),
+    ),
+    h.p([a.role("status")], [
+      h.text(
+        int.to_string(list.length(model.hierarchy.selected))
+        <> " files selected",
+      ),
+    ]),
+  ])
+}
+
+fn frozen(props: common.Properties) -> #(List(String), List(String)) {
+  let parse = fn(name) {
+    common.property(props, name, "")
+    |> string.split(",")
+    |> list.map(string.trim)
+    |> list.filter(fn(id) { id != "" })
+    |> list.unique
+  }
+  #(parse("frozenStart"), parse("frozenEnd"))
+}
+
+fn node_kind(node: hierarchy.Node) -> String {
+  case node.children {
+    [] ->
+      case file_icon.language(node.label) {
+        Some(language) -> language
+        None -> "file"
       }
-    ],
-    nodes(model.props),
-  )
+    _ -> "directory"
+  }
+}
+
+fn tree_columns(
+  props: common.Properties,
+) -> List(table.Column(hierarchy.Node, Msg)) {
+  [
+    table.Column(
+      "kind",
+      "Kind",
+      Some(fn(left, right) { string.compare(node_kind(left), node_kind(right)) }),
+      fn(node) { h.text(node_kind(node)) },
+    ),
+    table.Column(
+      "id",
+      "Identifier",
+      Some(fn(left: hierarchy.Node, right: hierarchy.Node) {
+        string.compare(left.id, right.id)
+      }),
+      fn(node) { h.text(node.id) },
+    ),
+    ..case common.flag(props, "statusColumn", False) {
+      True -> [
+        table.Column("status", "Status", None, fn(node: hierarchy.Node) {
+          badge.view(badge.Success, [], [
+            h.text(case node.disabled {
+              True -> "Locked"
+              False -> "Active"
+            }),
+          ])
+        }),
+      ]
+      False -> []
+    }
+  ]
 }
 
 pub fn virtual_scroller_example(model: Model) -> Element(Msg) {

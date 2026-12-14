@@ -26,3 +26,17 @@ test("preview property messages reject unknown names, types, choices and bounds"
     assert.equal(validateProperties(count, { total: value }), null);
   assert.throws(() => propertiesFor("missing"), /Missing preview properties/);
 });
+
+test("custom tree-glyph presets activate custom glyph mode", () => {
+  for (const id of ["tree", "treeselect", "filetree", "treetable"]) {
+    const { properties, examples } = propertiesFor(id);
+    for (const name of ["expandGlyph", "collapseGlyph"]) {
+      const property = properties.find((property) => property.name === name);
+      const example = examples.find(
+        (example) => example.name === property.label,
+      );
+      assert.equal(example.values.toggleGlyphs, "custom");
+      assert.equal(example.values[name], property.alternate);
+    }
+  }
+});
