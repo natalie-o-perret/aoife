@@ -24,6 +24,7 @@ browser-test:
 	node --test test/browser/select-appearance.mjs
 	node --test test/browser/tree-interactions.mjs test/browser/tab-appearance.mjs
 	node --test --test-concurrency=1 test/browser/tree-table-appearance.mjs test/browser/tree-table-motion.mjs
+	node --test test/browser/table-header-style.mjs
 	node --test test/browser/column-order.mjs
 	node --test test/browser/frozen-columns.mjs
 	node --test test/browser/table-empty.mjs
