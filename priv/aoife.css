@@ -2314,14 +2314,6 @@
     align-items: center;
     gap: 4px;
   }
-  .aoife-tree-table-heading .aoife-table-sort {
-    min-height: 28px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    color: inherit;
-    background: transparent;
-  }
   [data-aoife-column-order="true"] th[data-column-id] {
     position: relative;
     user-select: none;

@@ -38,6 +38,8 @@ Table and TreeTable share header drag-and-drop, including touch and pen input.
 Dragging shows the drop position and scrolls horizontally near the table's edges.
 Escape cancels. Alt+Shift+Left/Right moves the focused header logically, including
 RTL, without adding move buttons. A normal heading click still sorts.
+TreeTable uses Table's sort-button styling and next-action tooltips. Compact
+tree-row styling does not change the header's padding, hover or focus treatment.
 
 TreeTable enables this through `tree_table_interactive.view`. For Table, pass
 `column_order.attributes(on_move)` to `table.view`, `table.page`, `table.remote`

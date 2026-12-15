@@ -134,6 +134,8 @@ jobs:
         if: matrix.suite.name == 'Library core'
       - run: node --test --test-concurrency=1 test/browser/tree-table-appearance.mjs test/browser/tree-table-motion.mjs
         if: matrix.suite.name == 'Library core'
+      - run: node --test test/browser/table-header-style.mjs
+        if: matrix.suite.name == 'Library core'
       - run: node --test test/browser/column-order.mjs test/browser/frozen-columns.mjs test/browser/table-empty.mjs
         if: matrix.suite.name == 'Library core'
       - run: node --test test/browser/tree-activation.mjs

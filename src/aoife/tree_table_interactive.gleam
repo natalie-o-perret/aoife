@@ -6,6 +6,7 @@ import aoife/icon
 import aoife/internal/tree_table_selection as selection
 import aoife/internal/tree_table_view as rendering
 import aoife/table
+import aoife/tooltip
 import gleam/dict
 import gleam/json
 import gleam/list
@@ -299,6 +300,13 @@ fn heading(
             button.text(
               [
                 a.class("aoife-table-sort"),
+                tooltip.hint(case direction {
+                  Some(table.Descending) ->
+                    "Restore original order for " <> column.label
+                  Some(table.Ascending) ->
+                    "Sort " <> column.label <> " descending"
+                  None -> "Sort " <> column.label <> " ascending"
+                }),
                 event.on_click(on_action(SortBy(column.id))),
               ],
               [
