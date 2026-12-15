@@ -17,6 +17,7 @@ import { setupAutocompletes } from "./autocomplete_ffi.mjs";
 import { setupRatingDrag } from "./rating_drag_ffi.mjs";
 import { setupDialogDrag } from "./dialog_drag_ffi.mjs";
 import { setupColumnOrder } from "./column_order_loader_ffi.mjs";
+import { syncTableEmpty } from "./table_empty_ffi.mjs";
 
 export function keyDestination(key, index, count, orientation, rtl = false) {
   if (!count) return -1;
@@ -265,6 +266,7 @@ export function setupWidgets(root, signal) {
   root.addEventListener("lostpointercapture", stop, { signal });
   signal.addEventListener("abort", release, { once: true });
   const sync = () => {
+    syncTableEmpty(root);
     syncOverlays();
     syncForms();
     syncKnobs();

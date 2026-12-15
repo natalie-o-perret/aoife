@@ -3,6 +3,7 @@ import aoife/checkbox
 import aoife/field
 import aoife/filter_service
 import aoife/icon
+import aoife/internal/table_empty
 import aoife/internal/table_selection
 import aoife/message
 import aoife/paginator
@@ -21,6 +22,12 @@ import lustre/event
 pub type Direction {
   Ascending
   Descending
+}
+
+/// Custom empty-state text for Table or TreeTable. Requires the browser enhancer.
+/// Without enhancement, the native fallback remains "No data".
+pub fn empty_message(text: String) -> Attribute(msg) {
+  table_empty.message(text)
 }
 
 pub type Sort {
@@ -363,7 +370,7 @@ fn page_with(
       ],
     ),
     case items, show_empty {
-      [], True -> h.p([a.role("status")], [h.text("No results")])
+      [], True -> table_empty.view()
       _, _ -> element.none()
     },
     paginator.with_sizes(
@@ -430,6 +437,10 @@ pub fn read_only(
           }),
         ),
       ]),
+      case items {
+        [] -> table_empty.view()
+        _ -> element.none()
+      },
     ],
   )
 }

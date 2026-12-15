@@ -2495,6 +2495,11 @@
   .aoife-table-sort {
     gap: 8px;
   }
+  [data-aoife-table-empty="true"] {
+    padding: 24px 12px;
+    color: var(--muted);
+    text-align: center;
+  }
   .aoife-sort-direction {
     min-inline-size: 1em;
     text-align: center;
@@ -2556,11 +2561,32 @@
     box-shadow: var(--shadow);
   }
   .aoife-order-list > [data-dragging="true"],
-  .aoife-order-list > .aoife-order-preview {
+  .aoife-order-list > .aoife-order-preview,
+  .aoife-column-drag-preview {
     opacity: 0.5;
     border-style: dashed;
     border-color: var(--accent);
     background: var(--accent-soft);
+  }
+  .aoife-column-drag-preview {
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    inset: auto;
+    z-index: 1000;
+    overflow: hidden;
+    border-width: 1px;
+    border-radius: var(--radius, 9px);
+    box-shadow: var(--shadow);
+    opacity: 0.85;
+    color: var(--ink);
+    font: inherit;
+    pointer-events: none;
+  }
+  .aoife-column-drag-preview.aoife-table-scroll :is(thead, th) {
+    position: static;
+    border: 0;
+    background: transparent;
   }
   .aoife-order-list > li::marker,
   .aoife-timeline > li::marker {

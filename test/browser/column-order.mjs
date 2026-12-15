@@ -18,6 +18,7 @@ async function fixture(page) {
   await page.evaluate(async () => {
     const { setupColumnOrder } =
       await import("/src/aoife/column_order_ffi.mjs");
+    const { setupTooltips } = await import("/src/aoife/tooltip_ffi.mjs");
     window.moves = [];
     window.sorts = 0;
     const root = document.querySelector(".aoife");
@@ -28,6 +29,10 @@ async function fixture(page) {
       .querySelector("button")
       .addEventListener("click", () => window.sorts++);
     const controller = new AbortController();
+    root.id = "column-root";
+    root.querySelector("button").dataset.tooltip = "Sort A";
+    const removeTooltips = setupTooltips(root, controller.signal);
+    controller.signal.addEventListener("abort", removeTooltips, { once: true });
     window.syncColumns = setupColumnOrder(root, controller.signal);
     window.abortColumns = () => controller.abort();
     window.syncColumns();
@@ -44,6 +49,13 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
       await fixture(page);
       const a = page.locator('#one [data-column-id="a"]');
       const b = page.locator('#one [data-column-id="b"]');
+      const preview = page.locator(".aoife-column-drag-preview");
+      await expect(preview).toHaveCount(0);
+      await a.evaluate((node) => {
+        node.id = "column-a";
+        node.querySelector("button").id = "sort-a";
+        node.querySelector("button").name = "sort-a";
+      });
       assert.equal(
         await a
           .getByRole("button")
@@ -51,11 +63,15 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         "pointer",
         "sortable headers keep their normal cursor at rest",
       );
+      await a.getByRole("button").focus();
+      await expect(page.getByRole("tooltip")).toBeVisible();
       await a.getByRole("button").dragTo(b);
+      await expect(page.getByRole("tooltip")).toBeHidden();
       assert.deepEqual(await page.evaluate(() => moves), [
         { id: "a", position: 1, table: "one" },
       ]);
       assert.equal(await page.evaluate(() => sorts), 0);
+      await expect(preview).toHaveCount(0);
       await a.getByRole("button").click();
       assert.equal(
         await page.evaluate(() => sorts),
@@ -96,10 +112,53 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         await a.evaluate((node) => getComputedStyle(node).cursor),
         "grabbing",
       );
+      await expect(preview).toBeVisible();
+      assert.equal(
+        await preview
+          .locator("thead")
+          .evaluate((node) => getComputedStyle(node).backgroundColor),
+        "rgba(0, 0, 0, 0)",
+        "the cloned header does not cover the tinted preview background",
+      );
+      assert.deepEqual(
+        await preview.evaluate((node) => {
+          const style = getComputedStyle(node);
+          return [
+            node.inert,
+            node.getAttribute("aria-hidden"),
+            style.borderStyle,
+            style.opacity,
+            style.pointerEvents,
+          ];
+        }),
+        [true, "true", "dashed", "0.85", "none"],
+      );
+      await expect(
+        preview.locator("[id], [name], [data-column-id], tbody"),
+      ).toHaveCount(0);
+      await expect(
+        page.locator("#column-a, #sort-a, [name=sort-a]"),
+      ).toHaveCount(2);
+      const initialPreview = await preview.boundingBox();
+      await page.mouse.move(
+        bounds.x + bounds.width + 60,
+        bounds.y + bounds.height / 2 + 10,
+      );
+      const movedPreview = await preview.boundingBox();
+      assert.ok(
+        Math.abs(movedPreview.x - initialPreview.x - 40) <= 1,
+        "preview follows horizontal pointer movement",
+      );
+      assert.ok(
+        Math.abs(movedPreview.y - initialPreview.y - 10) <= 1,
+        "preview follows vertical pointer movement",
+      );
       await page.keyboard.press("Escape");
       await page.mouse.up();
       await expect(
-        page.locator("[data-column-dragging], [data-column-drop]"),
+        page.locator(
+          "[data-column-dragging], [data-column-drop], .aoife-column-drag-preview",
+        ),
       ).toHaveCount(0);
       assert.equal(
         await page.evaluate(() => moves.length),
@@ -136,7 +195,18 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         "data-column-id",
         "a",
       );
+      await expect(preview).toHaveCount(0);
+      await a.hover();
+      const abortBounds = await a.boundingBox();
+      await page.mouse.down();
+      await page.mouse.move(
+        abortBounds.x + abortBounds.width / 2 + 20,
+        abortBounds.y + abortBounds.height / 2,
+      );
+      await expect(preview).toBeVisible();
       await page.evaluate(() => abortColumns());
+      await page.mouse.up();
+      await expect(preview).toHaveCount(0);
       await expect(key).not.toHaveAttribute("aria-keyshortcuts", /.+/);
       await key.press("Alt+Shift+ArrowLeft");
       assert.equal(
@@ -180,6 +250,7 @@ if (
         type: "touchMove",
         touchPoints: point(c),
       });
+      await expect(page.locator(".aoife-column-drag-preview")).toBeVisible();
       await session.send("Input.dispatchTouchEvent", {
         type: "touchEnd",
         touchPoints: [],
@@ -188,6 +259,7 @@ if (
         .poll(() => page.evaluate(() => moves))
         .toEqual([{ id: "a", position: 2, table: "one" }]);
       assert.equal(await page.evaluate(() => sorts), 0);
+      await expect(page.locator(".aoife-column-drag-preview")).toHaveCount(0);
     } finally {
       await browser.close();
     }

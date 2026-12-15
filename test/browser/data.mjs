@@ -99,7 +99,10 @@ export async function data(page, scenario) {
   await branch.evaluate((branch) => {
     window.treeAnimations = [];
     window.treeObserver = new MutationObserver(() =>
-      window.treeAnimations.push(branch.getAnimations().length),
+      window.treeAnimations.push({
+        expanded: !branch.hidden,
+        count: branch.getAnimations().length,
+      }),
     );
     window.treeObserver.observe(branch, {
       attributes: true,
@@ -138,10 +141,10 @@ export async function data(page, scenario) {
   });
   assert.ok(animations.length >= 2);
   assert.ok(
-    animations.every((count) =>
-      scenario.motion === "reduce" ? count === 0 : count > 0,
+    animations.every(({ expanded, count }) =>
+      scenario.motion === "reduce" || !expanded ? count === 0 : count > 0,
     ),
-    "Tree expansion and collapse must animate unless motion is reduced",
+    "expansion fades unless motion is reduced, collapse is immediate",
   );
   const editing = page.getByRole("region", {
     name: "Editable owners",

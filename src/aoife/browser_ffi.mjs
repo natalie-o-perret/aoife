@@ -28,6 +28,7 @@ export const widgetAttributes = [
   "data-aoife-autocomplete",
   "data-aoife-page",
   "data-tree-animate",
+  "data-aoife-table-empty-message",
   "min",
   "max",
   "step",

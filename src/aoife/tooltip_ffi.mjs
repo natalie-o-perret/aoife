@@ -141,6 +141,8 @@ export function setupTooltips(root, signal) {
   );
   root.addEventListener("focusout", hide, options);
   root.addEventListener("click", hide, options);
+  root.addEventListener("dragstart", hide, options);
+  root.addEventListener("aoife-drag-start", hide, options);
   root.addEventListener("transitionend", position, options);
   document.addEventListener(
     "keydown",

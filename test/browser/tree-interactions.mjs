@@ -92,6 +92,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
           const toggle = item.querySelector("[data-tree-expand]");
           const samples = [],
             durations = [];
+          let animatesHeight = false;
           for (let index = 0; index < 21; index++) {
             const changed = new Promise((resolve) => {
               const observer = new MutationObserver(() => {
@@ -107,6 +108,11 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
             toggle.click();
             await changed;
             const animations = branch.getAnimations();
+            animatesHeight ||= animations.some((animation) =>
+              animation.effect
+                .getKeyframes()
+                .some((frame) => "height" in frame),
+            );
             durations.push(
               ...animations.map(
                 (animation) => animation.effect.getTiming().duration,
@@ -122,6 +128,7 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
             first: samples[0],
             p95: samples.slice(1).sort((a, b) => a - b)[18],
             durations,
+            animatesHeight,
           };
         });
         console.log(
@@ -130,6 +137,11 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         assert.ok(
           result.durations.every((duration) => duration <= 80),
           "tree animation must finish within 80ms",
+        );
+        assert.equal(
+          result.animatesHeight,
+          false,
+          "disclosure must not animate layout height",
         );
         if (motion === "reduce") assert.equal(result.durations.length, 0);
       } finally {

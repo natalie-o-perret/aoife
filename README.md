@@ -14,6 +14,8 @@ TreeTable supports custom node labels and icons, with a five-level file hierarch
 in the catalogue, checkbox selection, sibling sorting and drag-and-drop column reordering.
 Table includes a mixed-state select-page checkbox. Both tables support chosen
 frozen start/end columns through `aoife/frozen_columns`.
+Empty tables show "No data". `table.empty_message(text)` customises the message
+for both table types when the browser enhancer is mounted.
 Devicon provides language and tool logos, including F#, Kotlin, Java and Clojure.
 
 ## Install

@@ -687,6 +687,10 @@ pub fn table_example(model: Model) -> Element(Msg) {
     False -> []
   }
   let attrs = list.append(attrs, frozen_columns.attributes(start, end))
+  let attrs = [
+    table.empty_message(common.property(model.props, "emptyMessage", "No data")),
+    ..attrs
+  ]
   case server_mode(model) {
     True -> {
       let request = table.request(model.table)
@@ -840,10 +844,17 @@ pub fn tree_table_example(model: Model) -> Element(Msg) {
       common.property(model.props, "label", "Workspace hierarchy"),
       tree_table.Model(..model.hierarchy, columns: order),
       Hierarchy,
-      list.append(
-        appearance(model.props),
-        frozen_columns.attributes(start, end),
-      ),
+      [
+        table.empty_message(common.property(
+          model.props,
+          "emptyMessage",
+          "No data",
+        )),
+        ..list.append(
+          appearance(model.props),
+          frozen_columns.attributes(start, end),
+        )
+      ],
       tree_columns(model.props),
       nodes(model.props, table_nodes()),
       fn(node) { table_content(node, model.hierarchy.expanded, model.props) },

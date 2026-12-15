@@ -53,7 +53,18 @@ export async function frozenColumns(frame, properties, last) {
         }),
       )
       .toBeLessThan(1);
-    const before = await header.boundingBox();
+    const position = () =>
+      header.evaluate((node) => {
+        const box = node.getBoundingClientRect();
+        const scroll = node
+          .closest(".aoife-table-scroll")
+          .getBoundingClientRect();
+        const rtl = getComputedStyle(node).direction === "rtl";
+        const fromRight = (node.dataset.columnFrozen === "end") !== rtl;
+        // Sticky columns follow their viewport, not the parent iframe's page position.
+        return fromRight ? scroll.right - box.right : box.left - scroll.left;
+      });
+    const before = await position();
     await frame
       .locator(".aoife-table-scroll")
       .evaluate(
@@ -61,7 +72,7 @@ export async function frozenColumns(frame, properties, last) {
           (node.scrollLeft =
             getComputedStyle(node).direction === "rtl" ? -80 : 80),
       );
-    const after = await header.boundingBox();
+    const after = await position();
     assert.ok(
       await frame
         .locator(".aoife-table-scroll")
@@ -69,8 +80,8 @@ export async function frozenColumns(frame, properties, last) {
       "the table actually scrolled",
     );
     assert.ok(
-      Math.abs(before.x - after.x) < 1,
-      `${side} column stays fixed: ${before.x} -> ${after.x}`,
+      Math.abs(before - after) < 1,
+      `${side} column stays fixed in its viewport: ${before} -> ${after}`,
     );
     await field.fill("");
     await field.press("Tab");

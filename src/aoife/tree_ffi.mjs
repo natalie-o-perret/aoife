@@ -7,10 +7,6 @@ export function setupTrees(root, signal) {
   const settle = (branch, state) => {
     state.animation?.cancel();
     state.animation = undefined;
-    branch.style.removeProperty("display");
-    branch.style.removeProperty("overflow");
-    branch.inert = false;
-    branch.removeAttribute("aria-hidden");
   };
   const animate = (branch) => {
     const expanded = !branch.hidden;
@@ -25,31 +21,17 @@ export function setupTrees(root, signal) {
       if (still && state.animation) settle(branch, state);
       return;
     }
-    const interrupted = state.animation
-      ? branch.getBoundingClientRect().height
-      : null;
-    branch.style.setProperty("display", "grid", "important");
-    const from = interrupted ?? (state.expanded ? branch.scrollHeight : 0);
     state.animation?.cancel();
     state.expanded = expanded;
-    if (still || typeof branch.animate !== "function") {
+    if (still || !expanded || typeof branch.animate !== "function") {
       settle(branch, state);
       return;
     }
-    branch.inert = !expanded;
-    if (!expanded) branch.setAttribute("aria-hidden", "true");
-    else branch.removeAttribute("aria-hidden");
-    branch.style.overflow = "hidden";
-    const animation = branch.animate(
-      [
-        { height: `${from}px`, opacity: from ? 1 : 0 },
-        {
-          height: `${expanded ? branch.scrollHeight : 0}px`,
-          opacity: expanded ? 1 : 0,
-        },
-      ],
-      { duration: 80, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" },
-    );
+    // Let native hidden change layout immediately, without per-frame reflow.
+    const animation = branch.animate([{ opacity: 0.6 }, { opacity: 1 }], {
+      duration: 60,
+      easing: "ease-out",
+    });
     state.animation = animation;
     animation.onfinish = () => {
       if (state.animation === animation) settle(branch, state);
