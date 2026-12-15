@@ -142,6 +142,7 @@ fn branches(
   on_action: fn(Action) -> msg,
   render: fn(Node) -> Element(msg),
 ) -> List(Element(msg)) {
+  let count = list.length(nodes)
   list.index_map(nodes, fn(node, index) {
     let expanded = list.contains(model.expanded, node.id)
     h.li(
@@ -152,7 +153,7 @@ fn branches(
         a.aria_disabled(node.disabled),
         a.attribute("aria-level", int.to_string(level)),
         a.attribute("aria-posinset", int.to_string(index + 1)),
-        a.attribute("aria-setsize", int.to_string(list.length(nodes))),
+        a.attribute("aria-setsize", int.to_string(count)),
         case node.children {
           [] -> a.none()
           _ -> a.aria_expanded(expanded)
@@ -210,10 +211,11 @@ fn branches(
         case node.children {
           [] -> element.none()
           children ->
-            h.ul(
-              [a.role("group"), a.hidden(!expanded)],
-              branches(children, level + 1, node.id, model, on_action, render),
-            )
+            h.ul([a.role("group"), a.hidden(!expanded)], case expanded {
+              True ->
+                branches(children, level + 1, node.id, model, on_action, render)
+              False -> []
+            })
         },
       ],
     )

@@ -40,3 +40,12 @@ test("custom tree-glyph presets activate custom glyph mode", () => {
     }
   }
 });
+
+test("empty-message presets display the actual empty state", () => {
+  for (const id of ["table", "treetable"]) {
+    const example = propertiesFor(id).examples.find(
+      (example) => example.name === "Empty message",
+    );
+    assert.equal(example.values.empty, "true");
+  }
+});

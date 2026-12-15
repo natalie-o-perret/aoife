@@ -213,7 +213,7 @@ pub fn remote_tables_render_server_rows_without_filtering_sorting_or_slicing_the
     |> element.to_string
   loading |> string.contains("aria-busy=\"true\"") |> should.be_true
   loading |> string.contains("Loading Remote...") |> should.be_true
-  loading |> string.contains("No results") |> should.be_false
+  loading |> string.contains("No data") |> should.be_false
   let failed =
     table.remote(
       "Remote",
@@ -230,7 +230,7 @@ pub fn remote_tables_render_server_rows_without_filtering_sorting_or_slicing_the
     |> element.to_string
   failed |> string.contains("role=\"alert\"") |> should.be_true
   failed |> string.contains("&lt;failed&gt;") |> should.be_true
-  failed |> string.contains("No results") |> should.be_false
+  failed |> string.contains("No data") |> should.be_false
 }
 
 pub fn reference_tables_keep_native_headers_custom_cells_and_scroll_access_test() {

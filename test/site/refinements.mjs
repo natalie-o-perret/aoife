@@ -106,6 +106,7 @@ export async function refinements(page, open) {
 
   await treeAppearance(page, open);
   await columnOrder(page, open);
+  await tableEmptyStates(page, open);
   frame = await open("paginator");
   const pageNumber = frame.getByRole("combobox", {
     name: "Go to page",
@@ -304,3 +305,4 @@ export async function refinements(page, open) {
     assert.ok(difference <= 1, `${selector}: equal header insets`);
   }
 }
+import { tableEmptyStates } from "./table-empty.mjs";

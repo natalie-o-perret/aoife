@@ -1,4 +1,5 @@
 import { setupFrozenColumns } from "./frozen_columns_ffi.mjs";
+import { columnDragPreview } from "./column_drag_preview_ffi.mjs";
 
 const selector = "thead th[data-column-id]";
 const shortcuts = "Alt+Shift+ArrowLeft Alt+Shift+ArrowRight";
@@ -49,6 +50,7 @@ export function setupColumnOrder(root, signal) {
     clearTarget();
     drag = null;
     view.cancelAnimationFrame(frame);
+    state.preview?.remove();
     for (const cell of state.cells) delete cell.dataset.columnDragging;
     if (state.started) suppressed = state.header;
     if (state.header.hasPointerCapture?.(state.pointerId))
@@ -131,6 +133,10 @@ export function setupColumnOrder(root, signal) {
           preventScroll: true,
         });
         drag.header.setPointerCapture(event.pointerId);
+        drag.preview = columnDragPreview(root, drag.header, drag.startX);
+        drag.group.dispatchEvent(
+          new view.Event("aoife-drag-start", { bubbles: true }),
+        );
         drag.cells = [...drag.table.rows]
           .map((row) => row.cells[drag.header.cellIndex])
           .filter(Boolean);
@@ -138,6 +144,7 @@ export function setupColumnOrder(root, signal) {
         tick();
       }
       event.preventDefault();
+      drag.preview.style.translate = `${drag.x - drag.startX}px ${drag.y - drag.startY}px`;
       target();
     },
     { signal, passive: false },

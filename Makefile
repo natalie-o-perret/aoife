@@ -26,6 +26,7 @@ browser-test:
 	node --test --test-concurrency=1 test/browser/tree-table-appearance.mjs test/browser/tree-table-motion.mjs
 	node --test test/browser/column-order.mjs
 	node --test test/browser/frozen-columns.mjs
+	node --test test/browser/table-empty.mjs
 	node --test test/browser/tree-activation.mjs
 	node --test test/browser/context-menu.mjs
 	npm run test:browser

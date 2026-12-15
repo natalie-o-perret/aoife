@@ -247,6 +247,7 @@ Both tables accept `frozen_columns.attributes(start_ids, end_ids)` with matching
 `frozen_columns.arrange` ordering. Frozen columns follow RTL and retain selection
 checkboxes beside the start group. Table's header checkbox selects its current
 page, preserves selections on other pages and shows partial selection.
+Empty tables expose a status message, customised through `table.empty_message`.
 The caller stores the column order and applies `column_order.move` or
 `column_order.arrange`. Reordering preserves native editor values and does not
 change the sort or remote request.

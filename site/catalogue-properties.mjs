@@ -340,6 +340,7 @@ const definitions = {
     ...stages,
   ],
   table: [
+    text("emptyMessage", "Empty message", "No data", "No projects found"),
     flag("reorder", "Reorder columns", true),
     text(
       "frozenStart",
@@ -376,6 +377,7 @@ const definitions = {
     ...treeAppearance,
   ],
   treetable: [
+    text("emptyMessage", "Empty message", "No data", "No files found"),
     label("Workspace hierarchy"),
     text(
       "frozenStart",
@@ -971,6 +973,7 @@ export function propertiesFor(id) {
           ...(["expandGlyph", "collapseGlyph"].includes(property.name)
             ? { toggleGlyphs: "custom" }
             : {}),
+          ...(property.name === "emptyMessage" ? { empty: "true" } : {}),
           [property.name]: property.alternate,
         },
       })),

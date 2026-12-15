@@ -49,6 +49,8 @@ Keep IDs unique and store their order in caller state. Apply the action with
 Reordering stays within one table. It preserves keyed editors and row selection,
 and does not change sorting, pagination or a remote request.
 The entire dragged column uses the same 50% opacity as draggable list items.
+An inert header preview follows the pointer, using the list previews' dashed
+accent border and tinted background. Only the header is cloned, not its rows.
 The grabbing cursor appears only after horizontal dragging starts.
 
 ## Frozen columns and page selection
@@ -69,9 +71,18 @@ Table's header checkbox selects or clears the current rendered page through
 other pages remain unchanged. An empty page disables the checkbox. Server-wide
 selection still belongs to the caller, since unloaded row IDs are unknown.
 
+Empty Table and TreeTable views display a native "No data" status. Pass
+`table.empty_message("No matching projects")` in their attributes to customise it
+with the browser enhancer. Text is never interpreted as HTML. Without JavaScript,
+the fallback remains "No data". Loading and error states do not show empty messages.
+
 ## Trees and file explorers
 
 Tree, TreeSelect and FileTree share caller-owned expansion and selection.
+Disclosure changes layout immediately. Expanding only fades the branch briefly,
+without measuring or animating its height. Collapse is immediate.
+Closed branches do not render their descendants. Expansion and selection stay in
+caller state, so reopening restores them without keeping hidden rows mounted.
 Branch labels toggle on double-click by default without selecting browser text.
 Reduced motion disables the short disclosure animation.
 

@@ -1,5 +1,6 @@
 import aoife/button
 import aoife/hierarchy.{type Entry, type Node}
+import aoife/internal/table_empty
 import gleam/dict.{type Dict}
 import gleam/int
 import gleam/list
@@ -29,6 +30,10 @@ pub fn table(
         h.thead([], [keyed.element("tr", [], headings)]),
         keyed.element("tbody", [], rows),
       ]),
+      case rows {
+        [] -> table_empty.view()
+        _ -> element.none()
+      },
     ],
   )
 }
