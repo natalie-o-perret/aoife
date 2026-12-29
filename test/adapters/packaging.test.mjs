@@ -72,7 +72,7 @@ test("packed adapters install, import, render and typecheck outside the workspac
     [
       "install",
       "--ignore-scripts",
-      "--prefer-offline",
+      "--prefer-online",
       "--no-audit",
       "--no-fund",
       "--no-package-lock",

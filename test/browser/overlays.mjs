@@ -155,6 +155,7 @@ export async function overlays(page, scenario) {
     exact: true,
   });
   await expect(popup).toBeVisible();
+  await expect(popup).toHaveCSS("position", "fixed");
   const box = await popup.boundingBox();
   assert.ok(
     box.x >= 0 &&
@@ -180,6 +181,7 @@ export async function overlays(page, scenario) {
     exact: true,
   });
   await expect(confirmPopup).toBeVisible();
+  await expect(confirmPopup).toHaveCSS("position", "fixed");
   await expect(
     confirmPopup.getByRole("button", { name: "Cancel", exact: true }),
   ).toBeFocused();

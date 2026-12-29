@@ -1,9 +1,12 @@
 import { normalise } from "./filter_ffi.mjs";
+import { groupSelectOptions } from "./select_groups_ffi.mjs";
 import {
   positionOverlay,
   watchViewport,
   viewportBounds,
 } from "./overlays_ffi.mjs";
+
+let next = 0;
 
 export function matchingSuggestions(options, query) {
   query = normalise(query.trim());
@@ -15,7 +18,7 @@ export function matchingSuggestions(options, query) {
   );
 }
 
-export function setupAutocompletes(root, signal) {
+export function setupAutocompletes(root, signal, select) {
   const doc = root.ownerDocument;
   const view = doc.defaultView;
   if (typeof view.HTMLElement?.prototype.showPopover !== "function")
@@ -37,15 +40,16 @@ export function setupAutocompletes(root, signal) {
     "data-aoife-select-ready",
   ];
   const owned = (input) =>
-    (input?.matches?.("input[data-aoife-autocomplete]") ||
-      fallbackSelect(input)) &&
-    input.closest(".aoife") === root;
+    select
+      ? input === select && fallbackSelect(input)
+      : (input?.matches?.("input[data-aoife-autocomplete]") ||
+          fallbackSelect(input)) &&
+        input.closest(".aoife") === root;
   const usable = (input) =>
     owned(input) &&
     !input.matches(":disabled, [readonly]") &&
     !input.closest("[hidden], [inert]");
   let current;
-  let next = 0;
   const element = (tag, className, text = "") => {
     const node = doc.createElement(tag);
     node.className = className;
@@ -134,35 +138,33 @@ export function setupAutocompletes(root, signal) {
     current.index = -1;
     input.removeAttribute("aria-activedescendant");
     let enabledIndex = 0;
-    popup.replaceChildren(
-      ...visible.map((option, index) => {
-        const row = element("div", "aoife-autocomplete-option");
-        row.id = `${popup.id}-${index}`;
-        if (option.disabled) row.setAttribute("aria-disabled", "true");
-        else row.dataset.suggestionIndex = String(enabledIndex++);
-        row.setAttribute("role", "option");
-        row.setAttribute(
-          "aria-selected",
-          String(select && option.index === input.selectedIndex),
-        );
+    const rows = visible.map((option, index) => {
+      const row = element("div", "aoife-autocomplete-option");
+      row.id = `${popup.id}-${index}`;
+      if (option.disabled) row.setAttribute("aria-disabled", "true");
+      else row.dataset.suggestionIndex = String(enabledIndex++);
+      row.setAttribute("role", "option");
+      row.setAttribute(
+        "aria-selected",
+        String(select && option.index === input.selectedIndex),
+      );
+      row.append(
+        element(
+          "span",
+          "aoife-autocomplete-value",
+          select ? option.label : option.value,
+        ),
+      );
+      const description =
+        !select && option.label !== option.value ? option.label : "";
+      if (description)
         row.append(
-          element(
-            "span",
-            "aoife-autocomplete-value",
-            select ? option.label : option.value,
-          ),
+          element("span", "aoife-autocomplete-description", description),
         );
-        const description = select
-          ? option.group
-          : option.label !== option.value
-            ? option.label
-            : "";
-        if (description)
-          row.append(
-            element("span", "aoife-autocomplete-description", description),
-          );
-        return row;
-      }),
+      return row;
+    });
+    popup.replaceChildren(
+      ...(select ? groupSelectOptions(doc, visible, rows) : rows),
     );
     if (!visible.length) {
       const empty = element(
@@ -437,9 +439,9 @@ export function setupAutocompletes(root, signal) {
       close();
     for (const [input, original] of ready)
       if (!input.isConnected || !owned(input)) restore(input, original);
-    for (const input of root.querySelectorAll(
-      "input[data-aoife-autocomplete], select",
-    )) {
+    for (const input of select
+      ? [select]
+      : root.querySelectorAll("input[data-aoife-autocomplete], select")) {
       if (
         !owned(input) ||
         (!fallbackSelect(input) &&

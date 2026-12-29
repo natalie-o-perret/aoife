@@ -27,6 +27,16 @@
       "import": "./dist/legacy.js",
       "default": "./dist/legacy.js"
     },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "import": "./dist/select.js",
+      "default": "./dist/select.js"
+    },
+    "./scrollbars": {
+      "types": "./dist/scrollbars.d.ts",
+      "import": "./dist/scrollbars.mjs",
+      "default": "./dist/scrollbars.mjs"
+    },
     "./data": {
       "types": "./dist/data.d.ts",
       "import": "./dist/data.mjs",

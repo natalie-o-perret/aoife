@@ -3,7 +3,7 @@ import { classes } from "@aoife/core";
 
 export type InputProps = ComponentPropsWithoutRef<"input">;
 export type TextareaProps = ComponentPropsWithoutRef<"textarea">;
-export type SelectProps = ComponentPropsWithoutRef<"select">;
+export { Select, type SelectProps } from "./select.js";
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { className, ...props },
@@ -20,14 +20,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         ref={ref}
         className={classes("input aoife-textarea", className)}
       />
-    );
-  },
-);
-
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  function Select({ className, ...props }, ref) {
-    return (
-      <select {...props} ref={ref} className={classes("input", className)} />
     );
   },
 );

@@ -25,6 +25,27 @@ export async function forms(page, touch) {
   assert.equal(await name.inputValue(), "Ada λ");
   assert.equal(await notes.inputValue(), "Native\ntext editing");
   assert.equal(await choice.inputValue(), selected);
+  if (!(await page.evaluate(() => CSS.supports("appearance", "base-select")))) {
+    await choice.click();
+    await page
+      .getByRole("listbox", { name: "Options" })
+      .waitFor({ timeout: 5000 });
+    assert.equal(
+      await choice.getAttribute("data-aoife-select-ready"),
+      "true",
+      "framework selects use the shared themed picker",
+    );
+    await choice.press("Home");
+    await choice.press("Enter");
+    assert.equal(
+      await choice.inputValue(),
+      await choice.locator("option").first().getAttribute("value"),
+    );
+    await choice.click();
+    await choice.press("End");
+    await choice.press("Enter");
+    assert.equal(await choice.inputValue(), selected);
+  }
   assert.deepEqual(
     await name.evaluate((node) => Object.fromEntries(new FormData(node.form))),
     { name: "Ada λ", choice: selected, notes: "Native\ntext editing" },

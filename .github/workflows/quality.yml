@@ -128,7 +128,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-ubuntu-24.04-${{ runner.arch }}-${{ matrix.browser }}-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node --test test/browser/select-appearance.mjs
+      - run: node --test test/browser/select-appearance.mjs test/browser/select-control.mjs test/browser/scrollbar-hover.mjs
         if: matrix.suite.name == 'Library core'
       - run: node --test test/browser/tree-interactions.mjs test/browser/tab-appearance.mjs
         if: matrix.suite.name == 'Library core'

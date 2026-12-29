@@ -3,6 +3,7 @@ import { build } from "esbuild";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { dirname, resolve, relative } from "node:path";
 import { monacoSanitizer } from "./engines/monaco-sanitizer.mjs";
+import { scrollbarDom } from "./engines/scrollbar-dom.mjs";
 
 const output = "src/aoife/internal/vendor";
 const check = process.argv.includes("--check");
@@ -11,6 +12,7 @@ const services = "monaco-editor/languages/features";
 const bundles = [
   ...["mask", "charts", "calendar", "editor"].map((name) => [name, name]),
   ["monaco", "monaco/editor"],
+  ["scrollbars", "scrollbars/scrollbars"],
   // Workers become string modules, so apps need no worker URL bundler support.
   ...Object.entries({
     editor: "monaco-editor/editor/editor.worker.js",
@@ -34,7 +36,7 @@ for (const [entry, name] of bundles) {
     // Monaco's codicon font travels inside its stylesheet.
     loader: { ".ttf": "dataurl" },
     metafile: true,
-    plugins: [monacoSanitizer],
+    plugins: [monacoSanitizer, scrollbarDom],
     write: false,
     outfile: `${output}/${name}.mjs`,
   });
@@ -84,13 +86,20 @@ for (const path of [...packages].sort()) {
       /^(licen[cs]e|notice|copying|thirdpartynotices)([.-]|$)/i.test(name),
     )
     .sort();
+  const notices = names.map((name) => [name, resolve(path, name)]);
+  // OverlayScrollbars' npm tarball omits its upstream MIT licence file.
+  if (!notices.length && metadata.name === "overlayscrollbars")
+    notices.push([
+      "LICENSE",
+      resolve("scripts/engines/overlayscrollbars-LICENSE.txt"),
+    ]);
   assert.ok(
-    names.length,
+    notices.length,
     `${relative(process.cwd(), path)} has no licence notice`,
   );
   licences += `\n## ${metadata.name} ${metadata.version} (${metadata.license})\n`;
-  for (const name of names)
-    licences += `\n### ${name}\n\n\`\`\`text\n${(await readFile(resolve(path, name), "utf8")).trim()}\n\`\`\`\n`;
+  for (const [name, file] of notices)
+    licences += `\n### ${name}\n\n\`\`\`text\n${(await readFile(file, "utf8")).trim()}\n\`\`\`\n`;
 }
 if (check)
   assert.equal(

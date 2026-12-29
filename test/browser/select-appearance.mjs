@@ -52,6 +52,15 @@ for (const name of (process.env.BROWSER ?? "chromium,firefox,webkit").split(
         if (!nativePicker) {
           await picker.click();
           const popup = page.getByRole("listbox", { name: "Options" });
+          await expect(
+            popup.getByRole("group", { name: "Later" }).getByRole("option"),
+          ).toHaveCount(1);
+          await expect(popup.locator(".aoife-select-group-label")).toHaveText([
+            "Later",
+          ]);
+          await expect(
+            popup.locator(".aoife-autocomplete-description"),
+          ).toHaveCount(0);
           const selected = popup.getByRole("option", {
             name: "Reagent",
             exact: true,

@@ -3976,6 +3976,11 @@
   .aoife-select-popup .aoife-autocomplete-value {
     font-weight: inherit;
   }
+  .aoife-select-group-label {
+    padding: 6px 12px;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
   .aoife-select-popup .aoife-autocomplete-option[data-active="true"] {
     color: var(--accent);
     background: color-mix(in srgb, var(--accent) 8%, var(--panel));
@@ -4452,6 +4457,22 @@
   }
 }
 @media (forced-colors: none) {
+  .aoife-scrollbar.os-scrollbar {
+    user-select: none;
+    --os-size: 8px;
+    --os-padding-perpendicular: 0;
+    --os-padding-axis: 0;
+    --os-handle-border-radius: 999px;
+    --os-handle-bg: var(--scrollbar-thumb);
+    --os-handle-bg-hover: var(--scrollbar-hover);
+    --os-handle-bg-active: CanvasText;
+    --os-handle-perpendicular-size: 50%;
+    --os-handle-perpendicular-size-hover: 75%;
+    --os-handle-perpendicular-size-active: 100%;
+  }
+  .aoife-scrollbar.os-scrollbar .os-scrollbar-handle {
+    transition: none;
+  }
   /* Firefox 154 reports selector(::-webkit-scrollbar) as supported but never renders it. */
   @supports (-moz-appearance: none) {
     :where(.aoife, .aoife *, .aoife-page) {

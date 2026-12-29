@@ -68,9 +68,13 @@ colours suppress the effect. The catalogue starts with ripple disabled.
 ## Page scrollbars
 
 For a full-page application, optionally put `class="aoife-page"` on `<html>`.
-This gives native scrollbars the shared theme and an 8px grab area. It follows
+This gives scrollbars the shared theme and an 8px grab area. It follows
 dark mode when any UI root is dark, so omit it when embedding independently themed
 roots. Modern CSS nesting and `:has()` are required.
 
-Scrollbar visibility follows browser/OS preferences. Aoife does not replace
-native scrolling with a simulated overlay scrollbar.
+Mounted roots use OverlayScrollbars on desktop Firefox so thumbs widen from 4px
+to 6px on hover, matching Chromium's native styling. Scrolling, wheel input and
+keyboard movement stay native. Content is not moved into generated wrappers.
+The engine loads locally on demand. Forced colours and touch-only devices keep
+native scrollbars, as do text inputs, textareas and editable surfaces.
+Unmounting restores native scrollbar presentation and removes observers.

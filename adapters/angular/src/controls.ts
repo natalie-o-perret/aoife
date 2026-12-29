@@ -1,4 +1,11 @@
-import { Directive } from "@angular/core";
+import {
+  afterEveryRender,
+  DestroyRef,
+  Directive,
+  ElementRef,
+  inject,
+} from "@angular/core";
+import { mountSelect } from "@aoife/core/select";
 
 @Directive({
   selector: "input[aoifeInput]",
@@ -19,4 +26,14 @@ export class Textarea {}
   standalone: true,
   host: { class: "input" },
 })
-export class Select {}
+export class Select {
+  constructor() {
+    const element = inject<ElementRef<HTMLSelectElement>>(ElementRef);
+    let mounted: ReturnType<typeof mountSelect> | undefined;
+    afterEveryRender(() => {
+      mounted ??= mountSelect(element.nativeElement);
+      mounted.update();
+    });
+    inject(DestroyRef).onDestroy(() => mounted?.dispose());
+  }
+}

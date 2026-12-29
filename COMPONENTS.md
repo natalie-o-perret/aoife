@@ -86,18 +86,18 @@ runs in all six technologies, with generated source and API references.
 
 ### Panel (10)
 
-| Component                                 | Status | Aoife coverage                                                                                             |
-| ----------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------- |
-| [Accordion](src/aoife/accordion.gleam)    | Base   | `aoife/accordion`, controlled single/multiple panels, disabled items and keyboard navigation               |
-| [Card](src/aoife/card.gleam)              | Base   | `aoife/card`, semantic content containers                                                                  |
-| [Divider](src/aoife/divider.gleam)        | Base   | `aoife/divider`, horizontal, vertical and labelled separators                                              |
-| [Fieldset](src/aoife/fieldset.gleam)      | Base   | `aoife/fieldset`, native legend/disabled semantics and controlled disclosure                               |
-| [Panel](src/aoife/panel.gleam)            | Base   | `aoife/panel`, headings, independent actions and controlled disclosure                                     |
-| [ScrollArea](src/aoife/scroll_area.gleam) | Base   | `aoife/scroll_area`, labelled two-axis scrolling with keyboard access. Scrollbar visibility follows the OS |
-| [Splitter](src/aoife/splitter.gleam)      | Base   | `aoife/splitter`, pointer/keyboard resizing, clamped bounds, RTL and inert collapsed panes                 |
-| [Stepper](src/aoife/stepper.gleam)        | Base   | `aoife/stepper`, controlled steps, completion state and linear prerequisites                               |
-| [Tabs](src/aoife/tabs.gleam)              | Base   | `aoife/tabs`, automatic/manual activation, both orientations, roving focus and retained panels             |
-| [Toolbar](src/aoife/toolbar.gleam)        | Base   | `aoife/toolbar`, labelled groups, disabled-item skipping and orientation-aware keyboard navigation         |
+| Component                                 | Status | Aoife coverage                                                                                     |
+| ----------------------------------------- | ------ | -------------------------------------------------------------------------------------------------- |
+| [Accordion](src/aoife/accordion.gleam)    | Base   | `aoife/accordion`, controlled single/multiple panels, disabled items and keyboard navigation       |
+| [Card](src/aoife/card.gleam)              | Base   | `aoife/card`, semantic content containers                                                          |
+| [Divider](src/aoife/divider.gleam)        | Base   | `aoife/divider`, horizontal, vertical and labelled separators                                      |
+| [Fieldset](src/aoife/fieldset.gleam)      | Base   | `aoife/fieldset`, native legend/disabled semantics and controlled disclosure                       |
+| [Panel](src/aoife/panel.gleam)            | Base   | `aoife/panel`, headings, independent actions and controlled disclosure                             |
+| [ScrollArea](src/aoife/scroll_area.gleam) | Base   | `aoife/scroll_area`, labelled two-axis scrolling, keyboard access and themed scrollbars            |
+| [Splitter](src/aoife/splitter.gleam)      | Base   | `aoife/splitter`, pointer/keyboard resizing, clamped bounds, RTL and inert collapsed panes         |
+| [Stepper](src/aoife/stepper.gleam)        | Base   | `aoife/stepper`, controlled steps, completion state and linear prerequisites                       |
+| [Tabs](src/aoife/tabs.gleam)              | Base   | `aoife/tabs`, automatic/manual activation, both orientations, roving focus and retained panels     |
+| [Toolbar](src/aoife/toolbar.gleam)        | Base   | `aoife/toolbar`, labelled groups, disabled-item skipping and orientation-aware keyboard navigation |
 
 ### Overlay (7)
 
@@ -226,7 +226,8 @@ are manual by default and require a half-width drag to change slides. Rich-text
 HTML export runs in the browser. These limits are part of the components'
 documented behaviour, not hidden catalogue-only substitutions.
 Rich select templates render where customisable native selects are supported.
-Mounted single selects use themed text-label menus in other engines, retaining
+Mounted single selects, including framework adapters, use themed text-label menus
+in other engines, retaining
 native values, constraints and keyboard navigation. Multiple/listbox selects stay
 native. FileTree renders caller-owned entries without filesystem access or file
 mutations.

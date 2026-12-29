@@ -33,6 +33,14 @@ export async function captureSnapshot(page, component) {
     const copy = root?.cloneNode(true);
     for (const tooltip of copy?.querySelectorAll(".tooltip-popover") ?? [])
       tooltip.remove();
+    for (const bar of copy?.querySelectorAll(".os-scrollbar") ?? [])
+      bar.remove();
+    for (const node of copy ? [copy, ...copy.querySelectorAll("*")] : [])
+      for (const name of [
+        "data-overlayscrollbars",
+        "data-overlayscrollbars-viewport",
+      ])
+        node.removeAttribute(name);
     // Engines own generated drawing, cursor DOM and runtime CSS variables.
     for (const chart of copy?.querySelectorAll("[_echarts_instance_]") ?? []) {
       chart.removeAttribute("_echarts_instance_");

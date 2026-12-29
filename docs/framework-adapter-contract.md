@@ -17,11 +17,16 @@ Additional components are welcome only when needed by these working examples.
 Root supports theme light/dark/system and appearance rounded/square/playful/fantasy.
 It renders `.aoife[data-theme=light|dark][data-style=appearance]`.
 System theme uses core observeTheme and disposes its subscription.
+Root mounts the scoped scrollbar controller and disposes it on unmount.
+It preserves owned content nodes and keeps native editable surfaces untouched.
 
 Button uses `.button`, with variants default/primary/text/icon adding the existing
 primary-button/text-button/icon-button class. Type defaults to button, never submit.
 Input uses `.input`. Textarea also uses `.aoife-textarea`.
-Select is a native select, not the DOM-mutating enhanced picker.
+Select keeps its native element, options, form values and validation.
+Where customisable native pickers are unavailable, mount only its shared themed
+popup. Dispose it on unmount and synchronise controlled updates after rendering.
+Never run the whole-root enhancer over framework-owned children.
 Card is a section with `.panel.aoife-card`.
 Badge uses `.badge.badge-{success|warning|danger|accent}`.
 Message uses `.aoife-message.aoife-message-{info|success|warning|danger}`,

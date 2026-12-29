@@ -24,7 +24,9 @@ publication is pending. Keep Core and adapter versions aligned.
 
 Each new adapter covers Root, Button, Input, Textarea, Select, Card, Badge, Message,
 Dialog, Tabs and CodeEditor. Other components are available through `View`.
-New selects remain native rather than invoking the DOM-mutating enhanced picker.
+Select retains its native element, refs and form behaviour. Browsers without
+customisable native selects use the shared themed popup, including disabled-option
+locks and keyboard navigation. Multiple selects and listboxes stay native.
 
 Applications own selected tabs, dialog state, form values and business logic.
 Dialog headers support desktop pointer dragging, clamp to the viewport and reset
@@ -41,6 +43,9 @@ integrations, with no framework-specific palette.
 
 `@aoife/core` exports the small shared theme, tab, dialog and overlay helpers.
 It can be imported without a browser. DOM helpers need actual browser elements.
+`mountSelect(element)` from `@aoife/core/select` scopes the themed fallback to one
+native select and returns `update()` and `dispose()`. Framework adapters manage
+that lifecycle automatically without mounting the whole-root enhancer.
 Use `@aoife/core/legacy` for existing data-attribute interactions:
 
 ```js

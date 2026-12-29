@@ -2,11 +2,15 @@ import {
   defineComponent,
   h,
   mergeProps,
+  onBeforeUnmount,
+  onMounted,
+  onUpdated,
   ref,
   vModelSelect,
   withDirectives,
   type SelectHTMLAttributes,
 } from "vue";
+import { mountSelect } from "@aoife/core/select";
 import { selectOptions } from "./select-options.js";
 
 export type SelectValue = string | readonly string[];
@@ -20,6 +24,10 @@ export const Select = defineComponent<
 >(
   (props, { attrs, slots, emit }) => {
     const element = ref<HTMLSelectElement>();
+    let mounted: ReturnType<typeof mountSelect> | undefined;
+    onMounted(() => (mounted = mountSelect(element.value!)));
+    onUpdated(() => mounted?.update());
+    onBeforeUnmount(() => mounted?.dispose());
     const update = () => {
       const select = element.value!;
       emit(
