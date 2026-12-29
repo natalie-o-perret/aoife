@@ -18,6 +18,7 @@ import { setupRatingDrag } from "./rating_drag_ffi.mjs";
 import { setupDialogDrag } from "./dialog_drag_ffi.mjs";
 import { setupColumnOrder } from "./column_order_loader_ffi.mjs";
 import { syncTableEmpty } from "./table_empty_ffi.mjs";
+import { mountScrollbars } from "./scrollbars_loader_ffi.mjs";
 
 export function keyDestination(key, index, count, orientation, rtl = false) {
   if (!count) return -1;
@@ -50,6 +51,8 @@ export function clampPercent(value, minimum = 0, maximum = 100) {
 export function setupWidgets(root, signal) {
   const doc = root.ownerDocument;
   const view = doc.defaultView;
+  const scrollbars = mountScrollbars(root);
+  signal.addEventListener("abort", () => scrollbars.dispose(), { once: true });
   const syncOverlays = setupOverlays(root, signal);
   const syncForms = setupForms(root, signal);
   const syncKnobs = setupKnobs(root, signal);

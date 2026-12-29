@@ -1,4 +1,5 @@
 import { cpus, platform, release } from "node:os";
+import { benchmarkResults } from "./benchmark-results.mjs";
 
 export const machine = {
   node: process.version,
@@ -40,6 +41,14 @@ export async function benchmark(page) {
           () => document.querySelector("dialog").open,
         ],
       ];
+      const select = document.querySelector("select[data-aoife-select-ready]");
+      if (select)
+        for (const action of ["select-open", "select-close"])
+          actions.push([
+            action,
+            select,
+            () => select.getAttribute("aria-expanded"),
+          ]);
       for (const [action, target, read] of actions) {
         target.scrollIntoView({
           block: "center",
@@ -77,22 +86,5 @@ export async function benchmark(page) {
     }
     return results;
   });
-  const result = {};
-  for (const action of new Set(samples.map((sample) => sample.action))) {
-    const rows = samples.filter((sample) => sample.action === action);
-    const warm = rows
-      .filter((sample) => !sample.cold)
-      .map((sample) => sample.milliseconds)
-      .sort((a, b) => a - b);
-    const p95 = warm[Math.ceil(warm.length * 0.95) - 1];
-    result[action] = {
-      cold: rows[0].milliseconds,
-      p50: warm[9],
-      p95,
-      max: warm.at(-1),
-      samples: warm.length,
-      raw: rows,
-    };
-  }
-  return result;
+  return benchmarkResults(samples);
 }

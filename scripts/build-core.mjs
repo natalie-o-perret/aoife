@@ -9,6 +9,7 @@ await build({
   entryPoints: {
     index: "packages/core/src/index.mjs",
     legacy: "packages/core/src/legacy.mjs",
+    select: "packages/core/src/select.mjs",
   },
   outdir,
   bundle: true,
@@ -18,7 +19,7 @@ await build({
   minify: true,
   legalComments: "external",
 });
-for (const name of ["index", "legacy"])
+for (const name of ["index", "legacy", "select"])
   await cp(`packages/core/src/${name}.d.ts`, `${outdir}/${name}.d.ts`);
 await cp("priv/aoife.css", `${outdir}/aoife.css`);
 await cp("priv/ICON-NOTICES.md", `${outdir}/ICON-NOTICES.md`);

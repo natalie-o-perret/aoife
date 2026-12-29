@@ -55,6 +55,8 @@ export async function buildElements(outdir) {
     "view.mjs",
     "view.d.ts",
     "view-lifecycle.mjs",
+    "scrollbars.mjs",
+    "scrollbars.d.ts",
     "code-editor.mjs",
     "code-editor.d.ts",
   ])

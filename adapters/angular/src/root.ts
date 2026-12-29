@@ -1,5 +1,16 @@
-import { Directive, computed, effect, input, signal } from "@angular/core";
+import {
+  Directive,
+  computed,
+  effect,
+  input,
+  signal,
+  afterNextRender,
+  DestroyRef,
+  ElementRef,
+  inject,
+} from "@angular/core";
 import { observeTheme, type Appearance, type Theme } from "@aoife/core";
+import { mountScrollbars } from "@aoife/core/scrollbars";
 
 @Directive({
   selector: "[aoifeRoot]",
@@ -20,6 +31,12 @@ export class Root {
   });
 
   constructor() {
+    const element = inject<ElementRef<HTMLElement>>(ElementRef);
+    let scrollbars: ReturnType<typeof mountScrollbars> | undefined;
+    afterNextRender(() => {
+      scrollbars = mountScrollbars(element.nativeElement);
+    });
+    inject(DestroyRef).onDestroy(() => scrollbars?.dispose());
     effect((onCleanup) => {
       if (this.theme() === "system") {
         onCleanup(observeTheme((theme) => this.systemTheme.set(theme)));

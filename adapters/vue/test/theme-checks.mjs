@@ -6,6 +6,7 @@ export async function trackThemes(page) {
     const match = window.matchMedia.bind(window);
     window.matchMedia = (query) => {
       const media = match(query);
+      if (query !== "(prefers-color-scheme: dark)") return media;
       const add = media.addEventListener.bind(media);
       const remove = media.removeEventListener.bind(media);
       media.addEventListener = (type, ...args) => {

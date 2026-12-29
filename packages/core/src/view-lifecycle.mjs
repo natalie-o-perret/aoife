@@ -10,12 +10,7 @@ export function viewLifecycle(host) {
     if (!active || syncing) return;
     syncing = true;
     try {
-      const next = new Set(
-        [...host.querySelectorAll(".aoife")].filter((root) => {
-          const parent = root.parentElement.closest(".aoife");
-          return !parent || (parent !== host && !host.contains(parent));
-        }),
-      );
+      const next = new Set(host.querySelectorAll(".aoife"));
       if (host.matches(".aoife")) next.add(host);
       for (const [root, entry] of roots) {
         if (!next.has(root)) {

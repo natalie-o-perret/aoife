@@ -60,6 +60,10 @@ Native adapters provide common controls, dialogs, tabs and CodeEditor. Their
 `View` boundary makes every canonical catalogue component available without
 pretending that each one is a separate native framework implementation.
 Never run the legacy DOM enhancer over framework-owned children.
+Single selects use the shared themed popup in Firefox and WebKit while keeping
+native form values and validation. Chromium keeps its styled native picker.
+Desktop Firefox also gets the same scrollbar hover widening through a locally
+bundled engine. Touch-only devices and forced colours retain native scrollbars.
 
 ## Documentation
 
